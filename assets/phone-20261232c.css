@@ -1,0 +1,89 @@
+/* her word (phone): the bar shows every chip whole from any page, the dropped
+   bar opens with every section whole, and the notes cloud is drawn to its words */
+@media (max-width:899px){
+  /* her word: the cloud keeps the exact shape it always had; it is only made
+     bigger, whole, so its own words sit inside it and stay readable */
+  .jr-cloud{
+    aspect-ratio:4/3;max-width:100%;display:grid;place-content:center;
+    padding:12% 11% 13%;
+  }
+  .jr-cloud .jr-notes-t{font-size:clamp(.86rem,3.4vw,.98rem);margin:0 0 .3rem}
+  .jr-cloud .jr-notes-b{
+    font-size:clamp(.9rem,4.4vw,1.15rem);line-height:1.7;
+    max-width:100%;margin-inline:auto;text-align:center;
+  }
+  .jc-pin{top:6%;width:15px;height:21px}
+}
+@media (max-width:400px){
+  .jr-cloud{padding:12% 10%}
+  .jr-cloud .jr-notes-b{font-size:.92rem;line-height:1.68}
+}
+@media (max-width:560px){
+  .hd .nav{gap:0!important;justify-content:space-between!important;flex-wrap:nowrap!important;
+    padding:.1rem 4px .2rem!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}
+  .hd .nav a{flex:0 1 auto!important;min-width:0!important;font-size:.68rem!important;
+    padding:.3rem .1rem!important;letter-spacing:-.02em!important;white-space:nowrap!important}
+  .hd .nav-glow{font-size:.68rem!important;padding:.3rem .2rem!important;letter-spacing:-.02em!important}
+}
+@media (max-width:400px){
+  .hd .nav{padding:.1rem 0 .2rem!important}
+  .hd .nav a,.hd .nav-glow{font-size:.63rem!important;padding:.28rem .05rem!important;letter-spacing:-.035em!important}
+}
+
+
+/* البار التاني لما يفتح: كل العناوين تبان مع بعض، مش سطر بيتسحب */
+@media (max-width:899px){
+  .subnav.open .subnav-in{flex-wrap:wrap!important;justify-content:center!important;
+    gap:.28rem .4rem!important;overflow:visible!important;padding:.1rem .55rem .6rem!important;max-width:100%!important}
+  .subnav.open .subnav-in a{font-size:.68rem!important;padding:.3rem .5rem!important;white-space:nowrap!important}
+  .subnav.open .subnav-lab{flex:0 0 100%!important;text-align:center!important;font-size:.66rem!important;
+    opacity:.72;margin:0 0 .15rem!important;padding:0!important;border:0!important}
+}
+
+/* اللاب: نفس السحابة على قد الكلام بالظبط، مش مفرودة على مساحة كبيرة */
+@media (min-width:900px){
+  .jr-cloud{max-width:480px!important;aspect-ratio:4/3;display:grid;place-content:center;
+    padding:11% 10% 12%!important}
+  .jr-cloud .jr-notes-t{font-size:.95rem!important;margin:0 0 .28rem!important}
+  .jr-cloud .jr-notes-b{font-size:1rem!important;line-height:1.7!important;max-width:100%!important}
+}
+
+/* ملاحظات للمريض: نص عادي على الصفحة، مافيش إطار ولا حدود ولا سحابة —
+   الدبوس فوقه ووراه هالة ناعمة خفيفة بس */
+.jr-cloud{
+  position:relative!important;display:block!important;
+  width:auto!important;max-width:min(100%,330px)!important;
+  margin:3.3rem auto .4rem!important;
+  padding:.55rem .3rem 0!important;
+  box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+  aspect-ratio:auto!important;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.5));
+}
+.jr-cloud-bg{display:none!important}
+.jr-cloud::before{content:none!important;display:none!important}
+.jr-cloud-in{padding:0!important;position:relative!important;z-index:1!important}
+.jr-cloud .jr-notes-t{font-size:.9rem!important;margin:0 0 .45rem!important;justify-content:center}
+.jr-cloud .jr-notes-b{font-size:.78rem!important;line-height:1.95!important;
+  max-width:100%!important;margin:0 auto!important;text-align:center}
+.jc-pin{top:-40px!important;width:32px!important;height:45px!important}
+
+/* موبايل: كارت واحد في الصف وكلام ما يتقصّش في أي سكشن */
+@media (max-width:899px){
+  .jc-grid{grid-template-columns:1fr!important}
+  .jr-card.jc-card{padding:1rem 1rem 1.05rem!important}
+  .jr-card.jc-card .jr-t h3,.svc-tile h3,.pr-g summary,.bstep h3,.qa summary,
+  .jr-card h3,.qa summary span{
+    white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+    overflow-wrap:break-word!important}
+}
+
+@media (min-width:900px){
+  .jr-cloud{max-width:min(100%,430px)!important;margin:3.6rem auto .6rem!important;
+    padding:.7rem .4rem 0!important}
+  .jr-cloud .jr-notes-t{font-size:.98rem!important;margin-bottom:.55rem!important}
+  .jr-cloud .jr-notes-b{font-size:.95rem!important;line-height:1.85!important;
+    max-width:400px!important;margin-inline:auto!important}
+  .jc-pin{top:-46px!important;width:36px!important;height:51px!important}
+}

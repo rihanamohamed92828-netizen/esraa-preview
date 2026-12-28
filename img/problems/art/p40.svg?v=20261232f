@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" stroke="#e9b249" stroke-linecap="round" stroke-linejoin="round">
+<style>
+  svg{--g:#e9b249}
+  .mv-tilt{animation:paTilt 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  .mv-tilt-b{animation:paTiltB 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  .mv-slide{animation:paSlide 4.6s ease-in-out infinite}
+  .mv-slide-b{animation:paSlideB 4.6s ease-in-out infinite}
+  .mv-rise{animation:paRise 4.4s ease-in-out infinite}
+  .mv-rise-b{animation:paRiseB 4.4s ease-in-out infinite}
+  .mv-soft{animation:paSoft 6s ease-in-out infinite}
+  .mv-fade{opacity:.5;animation:paFade 4.8s ease-in-out infinite}
+  .mv-pop{animation:paPop 5.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  .mv-up{animation:paUp 6.4s ease-in-out infinite}
+  .mv-low{animation:paLow 6.4s ease-in-out infinite}
+  .mv-gum{animation:paGum 5.6s ease-in-out infinite}
+  @keyframes paTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(1deg)}}
+  @keyframes paTiltB{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-1deg)}}
+  @keyframes paSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+  @keyframes paSlideB{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  @keyframes paRise{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+  @keyframes paRiseB{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+  @keyframes paSoft{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes paFade{0%,100%{opacity:.28}50%{opacity:.62}}
+  @keyframes paPop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  @keyframes paUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  @keyframes paLow{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+  @keyframes paGum{0%,100%{opacity:.35}50%{opacity:.8}}
+  .mv-line{stroke:#ffffff}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<circle cx="100" cy="100" r="88" stroke="rgba(233,178,73,.42)" stroke-width="1.4" stroke-opacity=".5"/><g transform="translate(60.2 53.2) rotate(304.0)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(70.9 41.8) rotate(322.7)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(84.6 34.5) rotate(341.3)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(100.0 32.0) rotate(360.0)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(115.4 34.5) rotate(378.7)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(129.1 41.8) rotate(397.3)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><g transform="translate(139.8 53.2) rotate(416.0)"><path d="M-10.0 -4.2q-0.8 -5.0 0 -8.4q6.0 -2.5 10.0 0q6.0 2.5 10.0 8.4q0.8 5.0 0 8.4q-4.4 5.9 -10.0 6.7q-5.6 -0.8 -10.0 -6.7Z" stroke-width="2.5"/></g><path class="mv-low" d="M36 122q64 20 128 0" stroke-width="3.4"/><g class="mv-line mv-slide" stroke-width="2.6"><path d="M100.0 152.0L100.0 132.0"/><path d="M103.6 138.6L100.0 132.0L96.4 138.6"/></g></svg>

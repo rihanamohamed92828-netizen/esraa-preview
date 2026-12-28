@@ -1,0 +1,118 @@
+/* ============================================================
+   Stronger, smoother motion across the whole site.
+   Transform + opacity only: nothing here can block or fight scrolling.
+   ============================================================ */
+:root{
+  --m2-ease:cubic-bezier(.16,.84,.28,1);
+  --m2-ease-back:cubic-bezier(.22,1.2,.36,1);
+}
+
+/* ---------- 1. the reveal: every .rv block rises further and settles ---------- */
+@keyframes m2Rise{
+  0%{opacity:0;transform:translate3d(0,38px,0) scale(.965)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+.js .rv.in{animation:m2Rise .82s var(--m2-ease) both;animation-delay:calc(var(--i,0) * 85ms)}
+
+/* blocks that carry their own entrance keep it, but with more travel */
+@keyframes m2InL{0%{opacity:0;transform:translate3d(-64px,26px,0) scale(.93) rotate(-2.2deg)}100%{opacity:1;transform:none}}
+@keyframes m2InR{0%{opacity:0;transform:translate3d(64px,26px,0) scale(.93) rotate(2.2deg)}100%{opacity:1;transform:none}}
+@keyframes m2InU{0%{opacity:0;transform:translate3d(0,62px,0) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes m2InS{0%{opacity:0;transform:scale(.82) rotate(-1.6deg)}100%{opacity:1;transform:none}}
+.js .hero-media.rv.in{animation:m2InL .95s var(--m2-ease) both}
+.js .hero-name.rv.in{animation:m2InR .98s var(--m2-ease) both;animation-delay:.02s}
+.js .hero-txt .lede.rv.in{animation:m2InU 1s var(--m2-ease) both;animation-delay:.16s}
+.js .hero-txt .cta.rv.in{animation:m2InS .95s var(--m2-ease-back) both;animation-delay:.28s}
+.js .facts.rv.in{animation:m2InU 1s var(--m2-ease) both;animation-delay:.4s}
+@media (max-width:599px){.js .hero-name.rv.in{animation-name:m2InU}}
+
+/* ---------- 2. section titles: the line draws itself, the words settle ---------- */
+.sec-hd h2,.page-h1{will-change:transform}
+.js .sec-hd.rv.in h2,.js .page-head .page-h1.rv.in{animation:m2InU .9s var(--m2-ease) both}
+.sec-hd h2::after{transform-origin:100% 50%;transform:scaleX(.12);opacity:.45;
+  transition:transform 1s var(--m2-ease) .12s,opacity .8s var(--m2-ease) .12s}
+.js .sec-hd.rv.in h2::after{transform:scaleX(1);opacity:1}
+.page-h1::after{transform-origin:100% 50%;transform:scaleX(.1);
+  transition:transform 1s var(--m2-ease) .1s}
+.js .page-head .page-h1.rv.in::after{transform:scaleX(1)}
+
+/* ---------- 3. cards: lift, ring, arrow turn (services, problems, journey, faq) ---------- */
+.cat-card,.prc,.pr-g,.jr-card,.qa,.svc-hero,.case-slide,.bstep{
+  transition:transform .45s var(--m2-ease),border-color .45s var(--m2-ease),box-shadow .45s var(--m2-ease);
+  will-change:transform;
+}
+@media (hover:hover){
+  .cat-card:hover,.pr-g:hover{transform:translateY(-6px);
+    box-shadow:0 26px 46px -30px rgba(0,0,0,.95),0 0 0 1px rgba(233,178,73,.22) inset}
+  .prc:hover{transform:translateY(-4px)}
+  .cat-card:hover .arr,.prc:hover .prc-img,.pr-g:hover .pr-g-lead{transform:translateX(-3px) rotate(-8deg)}
+  .cat-card .arr,.prc-img,.pr-g-lead{transition:transform .5s var(--m2-ease-back)}
+  .jr-card:hover{transform:translateY(-5px)}
+  .qa:hover{transform:translateY(-2px)}
+}
+/* the staggered entrance of a list of cards reads as one wave */
+.js .cat-grid .cat-card.rv.in,.js .prc-list .prc.rv.in,.js .jr-list .jr-card.rv.in,
+.js .pr-groups .pr-g.rv.in{animation:m2InS .8s var(--m2-ease-back) both;
+  animation-delay:calc(var(--i,0) * 90ms)}
+.js #problems .pr-groups .pr-g.rv.in{animation-name:m2Rise}
+
+/* ---------- 4. the problem page: the drawing arrives, then breathes ---------- */
+.js .svc-hero.rv.in{animation:m2Rise .9s var(--m2-ease) both}
+.js .hero-fig.art.rv.in,.js .hero-fig.art{animation:m2Art .95s var(--m2-ease-back) both}
+@keyframes m2Art{0%{opacity:0;transform:scale(.86) rotate(-2deg)}100%{opacity:1;transform:none}}
+.prob-svc-links a{transition:transform .35s var(--m2-ease-back),border-color .35s,background .35s}
+.prob-svc-links a:hover{transform:translateY(-3px)}
+
+/* ---------- 5. journey: the ten stages step in one after another ---------- */
+.js .jr-card.rv.in{animation:m2InU .85s var(--m2-ease) both;animation-delay:calc(var(--i,0) * 80ms)}
+.jr-ico,.jc-num{transition:transform .5s var(--m2-ease-back)}
+.jr-card:hover .jr-ico,.jr-card:hover .jc-num{transform:scale(1.12) rotate(-6deg)}
+
+/* ---------- 6. gallery and before/after ---------- */
+.gal-cine-track img{transition:transform .7s var(--m2-ease),filter .7s var(--m2-ease)}
+@media (hover:hover){.gal-cine-track img:hover{transform:scale(1.04)}}
+.case-slide{overflow:hidden}
+.case-img{transition:transform .8s var(--m2-ease)}
+@media (hover:hover){.case-slide:hover .case-img{transform:scale(1.03)}}
+.case-grip{transition:box-shadow .4s var(--m2-ease)}
+.case-slide:hover .case-grip{box-shadow:0 0 0 6px rgba(233,178,73,.14)}
+@keyframes m2Grip{0%,100%{box-shadow:0 0 0 0 rgba(233,178,73,.28)}50%{box-shadow:0 0 0 7px rgba(233,178,73,0)}}
+.case-grip{animation:m2Grip 3.4s ease-in-out infinite}
+
+/* ---------- 7. the questions ---------- */
+@keyframes m2Faq{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+.qa[open] .qa-b{animation:m2Faq .45s var(--m2-ease) both}
+.qa summary i{transition:transform .45s var(--m2-ease-back),background .4s,border-color .4s}
+.qa[open] summary i{transform:rotate(180deg)}
+
+/* ---------- 8. booking: the card arrives, the chosen day pops, the hours lift ---------- */
+.js .book.rv.in,.js .book-form.rv.in{animation:m2Rise .9s var(--m2-ease) both}
+@keyframes m2Pop{0%{transform:scale(.9)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+.day.sel{animation:m2Pop .38s var(--m2-ease-back) both}
+.slot{transition:transform .3s var(--m2-ease-back),background .25s,border-color .25s,color .25s}
+@media (hover:hover){.slot:hover{transform:translateY(-3px)}}
+.slot[aria-pressed="true"],.slot.sel{animation:m2Pop .34s var(--m2-ease-back) both}
+
+/* ---------- 9. the glows drift, very slowly, so pages feel alive ---------- */
+@keyframes m2Drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-18px,14px,0) scale(1.06)}}
+.glow{animation:m2Drift 16s ease-in-out infinite;will-change:transform}
+.glow-b{animation-duration:19s;animation-direction:alternate}
+.glow-c{animation-duration:22s}
+
+/* ---------- 10. the header mark and the buttons ---------- */
+.brand-mark{transition:transform .6s var(--m2-ease-back)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.btn{transition:transform .35s var(--m2-ease-back),box-shadow .35s var(--m2-ease)}
+.btn:hover{transform:translateY(-2px)}
+
+/* ---------- 11. nothing fights the visitor ---------- */
+@media (prefers-reduced-motion:reduce){
+  .js .rv.in,.js .rv,.js .hero-media.rv.in,.js .hero-name.rv.in,.js .hero-txt .lede.rv.in,
+  .js .hero-txt .cta.rv.in,.js .facts.rv.in,.js .cat-grid .cat-card.rv.in,.js .prc-list .prc.rv.in,
+  .js .jr-list .jr-card.rv.in,.js .pr-groups .pr-g.rv.in,.js .svc-hero.rv.in,.js .hero-fig.art,
+  .js .book.rv.in,.js .book-form.rv.in,.qa[open] .qa-b,.day.sel,.slot[aria-pressed="true"],
+  .case-grip,.glow{animation:none!important}
+  .sec-hd h2::after,.page-h1::after{transform:none!important;opacity:1!important}
+  .cat-card:hover,.pr-g:hover,.prc:hover,.jr-card:hover{transform:none!important}
+}

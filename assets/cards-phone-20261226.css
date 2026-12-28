@@ -1,0 +1,53 @@
+/* her word: الخدمات والمشكلات على الموبايل كروت صغيرة، عنوان عربي واحد
+   وتحته سطر إنجليزي صغير باهت. اتنين في الصف زي ما هي. اللاب زي ما هو. */
+@media (max-width:899px){
+
+  /* ---------- الخدمات ---------- */
+  #services .cat-grid{gap:.5rem!important}
+  #services .cat-card{
+    padding:.5rem .6rem!important;
+    min-height:0!important;
+    border-radius:12px!important;
+    column-gap:.35rem!important;
+  }
+  #services .cat-card .cat-card-name{
+    font-size:.74rem!important;
+    line-height:1.32!important;
+    letter-spacing:0!important;
+  }
+  #services .cat-card .cat-card-en{
+    display:block!important;
+    margin-top:.16rem;
+    font-family:"Manrope",system-ui,sans-serif;
+    font-size:.55rem!important;
+    line-height:1.35!important;
+    letter-spacing:.02em!important;
+    text-transform:none!important;
+    color:rgba(246,237,234,.38)!important;
+    text-align:start;
+  }
+  #services .cat-card .arr{width:21px!important;height:21px!important}
+
+  /* ---------- المشكلات ---------- */
+  #problems .pr-groups{gap:.5rem!important}
+  #problems .pr-g{border-radius:12px!important}
+  #problems .pr-g-sum{
+    padding:.5rem .6rem!important;
+    column-gap:.35rem!important;
+    row-gap:0!important;
+  }
+  #problems .pr-g-t > span:first-child{
+    font-size:.74rem!important;
+    line-height:1.32!important;
+  }
+  #problems .pr-g-en{
+    display:block!important;
+    margin-top:.16rem;
+    font-size:.55rem!important;
+    line-height:1.35!important;
+    letter-spacing:.02em!important;
+    text-transform:none!important;
+    color:rgba(246,237,234,.38)!important;
+  }
+  #problems .pr-g-ic{width:21px!important;height:21px!important}
+}

@@ -1,0 +1,10 @@
+/* her word: لوجو الغلاف الرمادي (تحت الاسم الكبير).
+   الموبايل: المقاس الجديد الأكبر مع فراغ أقل تحته.
+   اللاب: نفس المقاس الكبير القديم (264px) بس بهوا متساوي فوق وتحت زي النسخة الجديدة. */
+@media (max-width:899px){
+  .cover-art{width:min(44vw,172px)!important;margin-top:.2rem!important;margin-bottom:-1.1rem!important}
+}
+@media (min-width:900px){
+  #top.cover{padding-block:1.35rem!important}
+  .cover-art{width:264px!important;margin-top:0!important;margin-bottom:0!important}
+}

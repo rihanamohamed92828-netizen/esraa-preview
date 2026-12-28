@@ -1,0 +1,169 @@
+/* her word: the gold edge light is on every card, on every page, the same way —
+   it comes up as the card arrives and again under the cursor. */
+:root{
+  --edge-a:rgba(233,178,73,.34);
+  --edge-b:rgba(233,178,73,.58);
+  --edge-halo:0 0 22px -10px rgba(233,178,73,.45);
+}
+.cat-card,.svc-tile,.pr-g,.late-item,.prc-card,.jr-card,.book-card,.faq-item,
+.ba-card,.gal-card,.step-card,.info-card,.contact-card{
+  position:relative;
+  border-color:var(--edge-a);
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.10),0 18px 46px -36px rgba(0,0,0,.9),var(--edge-halo);
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease);
+}
+.cat-card:hover,.cat-card:focus-visible,.svc-tile:hover,.svc-tile:focus-visible,
+.pr-g:hover,.prc-card:hover,.late-item:hover,.jr-card:hover,.book-card:hover,
+.faq-item:hover,.ba-card:hover,.gal-card:hover,.step-card:hover,.info-card:hover,
+.contact-card:hover{
+  border-color:var(--edge-b);
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.22),0 24px 54px -34px rgba(0,0,0,.95),
+    0 0 30px -8px rgba(233,178,73,.55);
+}
+/* the light comes up on arrival, then settles — services, problems and every
+   other card the same */
+.js .cat-card.rv.in,.js .svc-tile.rv.in,.js .pr-g.rv.in,.js .late-item.rv.in,
+.js .prc-card.rv.in,.js .jr-card.rv.in,.js .faq-item.rv.in,.js .ba-card.rv.in{
+  animation:hpRise .62s var(--ease) both,cardLight 1.9s ease-out both;
+  animation-delay:calc(var(--i,0) * 60ms),calc(var(--i,0) * 60ms + .06s);
+}
+@media (max-width:760px){
+  .cat-card,.svc-tile,.pr-g,.prc-card{border-color:rgba(233,178,73,.30)}
+  .cat-card:hover,.svc-tile:hover,.pr-g:hover{border-color:rgba(233,178,73,.6)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cat-card.rv.in,.svc-tile.rv.in,.pr-g.rv.in,.late-item.rv.in,.prc-card.rv.in,
+  .jr-card.rv.in,.faq-item.rv.in,.ba-card.rv.in{animation:none!important}
+}
+
+/* her word: both bars are see-through and travel with her on every page; the
+   second bar opens under the first, wherever she is, and carries titles only */
+.subnav.open{
+  position:fixed!important;inset-inline:0!important;top:var(--hd-h,72px)!important;
+  z-index:59!important;
+  /* her word: the bar itself stays see-through, but the opened list gets a dark
+     layer behind its titles so nothing from the page shows through the words */
+  background:linear-gradient(180deg,rgba(9,3,5,.97) 0%,rgba(9,3,5,.95) 78%,rgba(9,3,5,.80) 100%)!important;
+  backdrop-filter:blur(16px) saturate(.92)!important;-webkit-backdrop-filter:blur(16px) saturate(.92)!important;
+  border:0!important;
+  box-shadow:0 1px 0 rgba(233,178,73,.14) inset,0 22px 40px -30px rgba(0,0,0,.95)!important;
+}
+.subnav.open .subnav-in{background:none!important;border:0!important}
+
+/* the same edge light on the rest of the cards: the questions, the booking
+   steps and the case cards */
+.qa,.cases-card,.jc-card,.bstep,.book{
+  border-color:rgba(233,178,73,.20);
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.07),0 18px 46px -38px rgba(0,0,0,.9),0 0 20px -12px rgba(233,178,73,.38);
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.qa:hover,.qa[open],.cases-card:hover,.jc-card:hover,.bstep.on{
+  border-color:rgba(233,178,73,.44);
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.16),0 22px 52px -36px rgba(0,0,0,.95),0 0 26px -9px rgba(233,178,73,.5);
+}
+
+/* her word: the rest of the category on a detail page is cards too — same edge
+   light, same circle arrow, same arrival — not plain rows of words */
+.svc-links{gap:clamp(.7rem,1.5vw,1rem)!important}
+.svc-links a{
+  display:flex!important;align-items:center;justify-content:space-between!important;gap:.9rem;
+  padding:.95rem 1.05rem!important;border-radius:16px!important;
+  border:1px solid rgba(233,178,73,.30)!important;
+  background:linear-gradient(160deg,rgba(233,178,73,.055),rgba(255,255,255,.012))!important;
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.10),0 18px 44px -38px rgba(0,0,0,.9),0 0 20px -12px rgba(233,178,73,.42);
+  font-weight:700;line-height:1.45;
+  transition:border-color .32s var(--ease),box-shadow .32s var(--ease),transform .32s var(--ease),background .32s var(--ease);
+}
+.svc-links a:hover,.svc-links a:focus-visible{
+  border-color:rgba(233,178,73,.62)!important;transform:translateY(-2px);
+  background:linear-gradient(160deg,rgba(233,178,73,.11),rgba(255,255,255,.02))!important;
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.22),0 24px 52px -34px rgba(0,0,0,.95),0 0 30px -8px rgba(233,178,73,.55);
+}
+.svc-links a .arr{width:28px!important;height:28px!important;border:1px solid rgba(233,178,73,.5)!important}
+@media (max-width:719px){.svc-links{grid-template-columns:minmax(0,1fr)!important}}
+.js .svc-links.rv.in a{animation:cardLight 1.9s ease-out both}
+@media (prefers-reduced-motion:reduce){.svc-links a{animation:none!important;transform:none!important}}
+
+/* her word: on a service page the title, the photo and the explanation sit
+   inside one frame — nothing of them outside the card */
+.svc-hero-sec{padding-top:clamp(1rem,2.4vw,2rem)!important}
+.svc-hero-sec .sec-in{max-width:100%;box-sizing:border-box}
+.svc-hero{
+  box-sizing:border-box;width:100%;max-width:min(100%,780px);margin-inline:auto;display:grid;gap:clamp(.8rem,1.8vw,1.25rem);
+  justify-items:center;padding:clamp(1.05rem,2.6vw,1.7rem);border-radius:20px;
+  border:1px solid rgba(233,178,73,.34);
+  background:linear-gradient(165deg,rgba(233,178,73,.055),rgba(255,255,255,.012));
+  box-shadow:inset 0 0 0 1px rgba(233,178,73,.10),0 22px 52px -40px rgba(0,0,0,.92),0 0 24px -12px rgba(233,178,73,.45);
+}
+.svc-hero .page-h1{margin:0!important;text-align:center;font-size:clamp(1.25rem,3.4vw,2rem)!important;line-height:1.25}
+.svc-hero .cat-fig,.svc-hero figure{max-width:100%;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.svc-hero figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(233,178,73,.22)}
+.svc-hero .page-lede{margin:0!important;text-align:center;max-width:62ch;color:rgba(246,237,234,.86)!important;font-size:clamp(.86rem,1.5vw,.98rem)!important;line-height:1.85}
+@media (max-width:560px){
+  .svc-hero{border-radius:18px;padding:1rem .9rem}
+  .svc-hero .page-h1{font-size:1.15rem!important}
+}
+
+/* her word: every case in the gallery carries the round arrow that opens it */
+.case-slide .case-open{
+  position:absolute;left:.7rem;bottom:.7rem;z-index:6;
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(233,178,73,.75);background:rgba(9,3,5,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:#e9b249;font-size:.86rem;line-height:1;text-decoration:none;
+  box-shadow:0 0 18px -6px rgba(233,178,73,.55);
+  transition:transform .22s var(--ease),border-color .22s,background .22s;
+}
+.case-slide .case-open:hover,.case-slide .case-open:focus-visible{
+  transform:translateX(-2px);border-color:rgba(233,178,73,.9);background:rgba(9,3,5,.8);
+}
+html[dir="ltr"] .case-slide .case-open{left:auto;right:.7rem;transform:scaleX(-1)}
+html[dir="ltr"] .case-slide .case-open:hover{transform:scaleX(-1) translateX(-2px)}
+@media (max-width:520px){.case-slide .case-open{width:30px;height:30px;font-size:.8rem;left:.55rem;bottom:.55rem}}
+.cases-back{color:rgba(233,178,73,.9);text-decoration:none;font-size:.8rem;font-weight:600;align-self:center}
+.cases-back:hover{text-decoration:underline}
+/* a single-case page has nothing to page through */
+.cases-bar .cases-back ~ .cases-count{display:none}
+
+/* her word: on the laptop the calendar sits beside the details, not above them;
+   the phone keeps the order it has now */
+@media (min-width:900px){
+  .book-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:clamp(1.2rem,2.4vw,2.2rem)!important;row-gap:1.1rem!important;align-items:start}
+  .book-steps>.bstep:nth-child(1){grid-column:1;grid-row:1}
+  .book-steps>.bstep:nth-child(2){grid-column:1;grid-row:2}
+  .book-steps>.bstep:nth-child(3){grid-column:2;grid-row:1 / span 2}
+  .book-steps>.bstep:nth-child(3) .bstep-b{height:100%}
+  .book-steps>.bstep:nth-child(3) .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* the list page heading clears the two fixed bars on every size */
+.page-head{padding-top:calc(clamp(2.1rem,6vw,3.6rem) + 22px)}
+
+/* the problem drawings move on their own once they are in view, and the visitor can push them */
+.prc-img.art,.hero-fig.art{will-change:transform;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.prc-img.art img,.hero-fig.art img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.art-live img{animation:artFloat 5.6s ease-in-out infinite}
+.art-live:hover img{animation-duration:3.2s}
+@keyframes artFloat{
+  0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}
+  25%{transform:translate(-3px,-4px) rotate(-2.2deg) scale(1.02)}
+  50%{transform:translate(2px,2px) rotate(1.4deg) scale(1.03)}
+  75%{transform:translate(3px,-2px) rotate(2deg) scale(1.01)}
+}
+.art-grab{cursor:grabbing!important}
+@media (prefers-reduced-motion:reduce){.art-live img{animation:none!important}}
+
+/* related services on problem pages */
+.prob-svc-links{margin:.9rem 0 0;padding-top:.85rem;border-top:1px solid rgba(233,178,73,.18)}
+.psl-h{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.02em;color:rgba(233,195,196,.62)}
+.prob-svc-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.prob-svc-links a{display:inline-block;padding:.4rem .7rem;border:1px solid rgba(233,178,73,.32);border-radius:999px;font-size:.8rem;color:#e9b249;text-decoration:none;line-height:1.2}
+.prob-svc-links a:hover,.prob-svc-links a:focus-visible{border-color:rgba(233,178,73,.7);background:rgba(233,178,73,.08)}
+
+/* problems: age filter */
+.age-filter{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.1rem}
+.age-chip{appearance:none;cursor:pointer;padding:.45rem .85rem;border-radius:999px;border:1px solid rgba(233,178,73,.3);background:transparent;color:rgba(233,195,196,.85);font:inherit;font-size:.84rem;line-height:1.2}
+.age-chip:hover{border-color:rgba(233,178,73,.6)}
+.age-chip.is-on{background:rgba(233,178,73,.14);border-color:rgba(233,178,73,.75);color:#f3d9a4}
+.cat-card[hidden]{display:none!important}

@@ -1,0 +1,498 @@
+/* =========================================================
+   The cover page (/). One composition, built on its own,
+   that fits a laptop window or a phone without cropping.
+   ========================================================= */
+
+body.is-cover{background:#12070a}
+body.is-cover main{min-width:0}
+
+.cover{
+  position:relative;
+  display:grid;place-items:center;
+  min-height:calc(100svh - 71px);
+  padding:clamp(.8rem,3vh,2rem) clamp(1.1rem,4vw,2.4rem);
+  overflow:clip;
+}
+.cover-in{
+  position:relative;isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(1.2rem,3.4vw,3rem);
+  width:100%;max-width:940px;margin-inline:auto;
+}
+
+.cover-txt{display:flex;flex-direction:column;min-width:0}
+.cover-name{
+  margin:0;font-family:var(--disp);font-weight:700;color:#f7efe7;
+  font-size:clamp(1.45rem,2.6vw,2.3rem);line-height:1.3;
+  text-shadow:0 0 60px rgba(246,237,234,.10);
+}
+.cover-title{
+  margin:.5rem 0 0;font-family:var(--disp);font-weight:500;
+  color:rgba(246,237,234,.84);font-size:clamp(.9rem,1.2vw,1.05rem);
+  letter-spacing:.03em;
+}
+.cover-title::after{
+  content:"";display:block;width:2.2rem;height:2px;margin-top:.55rem;border-radius:2px;
+  background:linear-gradient(90deg,var(--rose-2),rgba(194,72,93,0));
+}
+.cover-about{margin:clamp(.65rem,1.9vh,1rem) 0 0}
+.cover-about-link{
+  display:inline-flex;align-items:center;gap:.45rem;padding-bottom:.1rem;
+  color:#f4c98a;font-weight:600;font-size:.92rem;text-decoration:none;
+  border-bottom:1px solid transparent;
+}
+.cover-about-link:hover{color:#fff3d4;border-bottom-color:rgba(244,201,138,.6)}
+.cover-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:clamp(.85rem,2.3vh,1.25rem)}
+
+.cover-art{position:relative;width:clamp(148px,15vw,218px);aspect-ratio:.95;justify-self:center;overflow:visible}
+.cover-card{
+  position:absolute;inset:0;overflow:hidden;
+  border-radius:999px 999px 0 0;
+  background:#2a2428;
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.95);
+}
+.cover-logo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+
+/* her final cover order: the name sits further right, the card further left */
+.cover-in{max-width:1060px;gap:clamp(2rem,5.5vw,4.5rem)}
+.cover-art{width:clamp(146px,14vw,200px)}
+@media (max-width:899px){.cover-in{max-width:440px}}
+
+/* ---------- phone: one column, name then title then card then the link ---------- */
+@media (max-width:899px){
+  .cover{min-height:calc(100svh - 71px);padding:clamp(1.2rem,5vw,1.8rem) clamp(1rem,4.5vw,1.4rem)}
+  .cover-in{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:clamp(.8rem,3.4vw,1.15rem);max-width:440px;
+  }
+  .cover-txt{display:contents}
+  .cover-name{order:1;font-size:clamp(1.28rem,5.9vw,1.72rem);width:100%;margin:0}
+  .cover-title{order:2;font-size:.9rem;margin-top:0}
+  .cover-title::after{margin-inline:auto}
+  .cover-art{order:3;width:clamp(146px,40vw,196px);justify-self:auto}
+  .cover-about{order:4;margin-top:0}
+  .cover-cta{order:5;flex-direction:column;width:100%;gap:.55rem;margin-top:.2rem}
+  .cover-cta .btn{width:100%}
+}
+
+/* ---------- the card sits on the page, no grey box around it ---------- */
+.cover-card{box-shadow:none}
+.cover-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(120% 90% at 50% 30%, rgba(18,7,10,0) 40%, rgba(18,7,10,.5) 72%, rgba(18,7,10,.97) 100%),
+    linear-gradient(180deg, rgba(18,7,10,.92) 0%, rgba(18,7,10,.45) 8%, rgba(18,7,10,0) 24%);
+}
+.cover-logo{filter:saturate(.92) brightness(.95)}
+
+/* ---------- one composed screen: no dead band above or below ---------- */
+.cover{min-height:min(calc(100svh - 71px),560px);padding-block:clamp(1rem,3vh,2rem)}
+.cover-in{max-width:1040px}
+.cover-name{font-size:clamp(1.5rem,2.85vw,2.6rem)}
+.cover-art{width:clamp(168px,18.5vw,244px)}
+.cover-about{margin-top:clamp(.8rem,2.2vh,1.2rem)}
+.cover-cta{margin-top:clamp(1rem,2.6vh,1.5rem)}
+@media (max-width:899px){
+  .cover{min-height:calc(100svh - 71px);padding-block:clamp(1.2rem,5vw,1.8rem)}
+  .cover-art{width:clamp(146px,40vw,196px)}
+}
+
+/* the photo fades into the page: no box, no strip along the top */
+.cover-logo{
+  -webkit-mask-image:radial-gradient(118% 104% at 50% 46%, #000 58%, rgba(0,0,0,.75) 74%, transparent 100%);
+  mask-image:radial-gradient(118% 104% at 50% 46%, #000 58%, rgba(0,0,0,.75) 74%, transparent 100%);
+}
+.cover{min-height:min(calc(100svh - 71px),500px)}
+.cover-art{width:clamp(180px,20vw,262px)}
+.cover-name{font-size:clamp(1.55rem,2.95vw,2.7rem)}
+
+.cover-card{background:transparent}
+
+/* the logo card is the photo itself, shaped by its own box: no image element
+   to paint a square, and its edges fade into the page */
+.cover-card{
+  background-image:url(../img/logo.jpg);
+  background-repeat:no-repeat;
+  background-position:50% 44%;
+  background-size:cover;
+  border-radius:999px 999px 0 0;
+  overflow:hidden;
+  -webkit-mask-image:radial-gradient(122% 108% at 50% 46%, #000 56%, rgba(0,0,0,.8) 76%, transparent 100%);
+  mask-image:radial-gradient(122% 108% at 50% 46%, #000 56%, rgba(0,0,0,.8) 76%, transparent 100%);
+}
+.cover-card::after{
+  background:
+    radial-gradient(120% 92% at 50% 34%, rgba(18,7,10,0) 46%, rgba(18,7,10,.55) 76%, rgba(18,7,10,.95) 100%),
+    linear-gradient(180deg, rgba(18,7,10,.95) 0%, rgba(18,7,10,.5) 9%, rgba(18,7,10,0) 26%);
+}
+
+/* mask the card to the arch itself, so the photo's own grey background and its
+   gold outline never show as a square */
+.cover-card{
+  background-image:url(../img/logo.jpg);
+  background-size:132% auto;
+  background-position:50% 34%;
+  background-repeat:no-repeat;
+  border-radius:0;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,50 A50,50 0 0 1 100,50 L100,120 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,50 A50,50 0 0 1 100,50 L100,120 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.cover-card::after{
+  background:linear-gradient(180deg, rgba(18,7,10,.55) 0%, rgba(18,7,10,0) 16%, rgba(18,7,10,0) 70%, rgba(18,7,10,.85) 100%);
+}
+
+/* the card artwork itself, cut to the arch: no box, no strip */
+.cover-card{
+  background-image:url(../img/logo-card.png);
+  background-size:100% 100%;
+  background-position:50% 50%;
+  -webkit-mask-image:none;mask-image:none;
+  border-radius:0;overflow:visible;
+}
+.cover-card::after{background:linear-gradient(180deg, rgba(18,7,10,.35) 0%, rgba(18,7,10,0) 14%, rgba(18,7,10,0) 72%, rgba(18,7,10,.9) 100%)}
+
+/* the card: the artwork cut to the arch, clipped by its own box, no box behind */
+.cover-card{
+  position:absolute;inset:0;overflow:hidden;
+  border-radius:999px 999px 0 0;
+  background:none;
+  -webkit-mask-image:none;mask-image:none;
+  box-shadow:none;
+}
+.cover-logo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.cover-card::after{
+  background:linear-gradient(180deg, rgba(18,7,10,.30) 0%, rgba(18,7,10,0) 12%, rgba(18,7,10,0) 76%, rgba(18,7,10,.85) 100%);
+}
+
+/* ---------- the cover she pointed at: the gold arch over the whole band ---------- */
+.cover{position:relative}
+.cover-arch{
+  position:absolute;z-index:0;pointer-events:none;
+  inset-inline:4%;top:clamp(1.2rem,3.6vh,2.6rem);
+  height:calc(100% - clamp(1.8rem,5vh,3.6rem));
+}
+.cover-arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cover-arch svg path{fill:none;stroke:url(#caGold);stroke-width:1.1px;vector-effect:non-scaling-stroke;opacity:.55}
+.cover-arch .ca-glow{
+  position:absolute;inset:-3% 3% 0;border-radius:999px 999px 0 0;
+  background:radial-gradient(58% 62% at 50% 34%, rgba(233,178,73,.12), rgba(233,178,73,0) 72%);
+  filter:blur(16px);
+}
+.cover-arch .ca-gem{
+  position:absolute;left:50%;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+  background:#fff3c4;box-shadow:0 0 12px 3px rgba(233,178,73,.7);
+}
+.cover-in{position:relative;z-index:1}
+
+/* the card carries its own thin gold arch, as in her screenshot */
+.cover-card::before{
+  content:"";position:absolute;inset:calc(-1 * clamp(.7rem,1.6vw,1.1rem)) calc(-1 * clamp(.7rem,1.6vw,1.1rem)) calc(-1 * clamp(.5rem,1.2vw,.8rem));
+  border:1px solid rgba(233,178,73,.45);border-bottom:0;border-radius:999px 999px 0 0;
+  pointer-events:none;
+}
+/* the card sits a little further left */
+.cover-art{transform:translateX(-14px)}
+@media (max-width:899px){.cover-art{transform:none}}
+
+/* the arch is in the artwork itself: no clipping, no box */
+.cover-card{overflow:visible;border-radius:0;background:none}
+.cover-logo{object-fit:contain;object-position:50% 50%}
+.cover-card::before{content:none}
+.cover-art::before{
+  content:"";position:absolute;z-index:0;
+  inset:calc(-1 * clamp(.6rem,1.5vw,1rem)) calc(-1 * clamp(.6rem,1.5vw,1rem)) calc(-1 * clamp(.4rem,1vw,.7rem));
+  border:1px solid rgba(233,178,73,.42);border-bottom:0;border-radius:999px 999px 0 0;
+  pointer-events:none;
+}
+.cover-card{position:relative;inset:auto;z-index:1;width:100%;height:100%}
+
+/* ---------- the logo card is drawn: arch, gold tooth, wordmark ---------- */
+.cover-art{position:relative;width:clamp(168px,18.5vw,244px);aspect-ratio:.9;transform:translateX(-14px)}
+.cover-art::before{content:none}
+.cover-card{
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(.25rem,.8vw,.5rem);
+  padding:clamp(1rem,2.4vw,1.6rem) clamp(.7rem,1.8vw,1.2rem);
+  border:1px solid rgba(233,178,73,.55);
+  border-bottom:0;
+  border-radius:999px 999px 0 0;
+  background:
+    radial-gradient(120% 92% at 50% 26%, rgba(233,195,196,.10), rgba(233,195,196,.03) 62%, rgba(18,7,10,0) 100%);
+  box-shadow:inset 0 0 40px rgba(233,178,73,.08);
+  overflow:visible;
+}
+.cover-card::before{content:none}
+.cover-card::after{content:none}
+.cover-logo{display:none}
+.cc-mark{width:clamp(46px,7.6vw,78px);height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.cc-name{
+  margin:0;font-family:var(--disp);font-weight:700;
+  font-size:clamp(.82rem,1.35vw,1.12rem);line-height:1.2;
+  color:#e9b249;text-align:center;
+  text-shadow:0 1px 10px rgba(0,0,0,.5);
+}
+.cc-sub{
+  margin:0;font-size:clamp(.56rem,.85vw,.7rem);letter-spacing:.14em;
+  text-transform:lowercase;color:rgba(233,178,73,.72);text-align:center;
+}
+@media (max-width:899px){
+  .cover-art{width:clamp(150px,42vw,200px);transform:none}
+  .cc-mark{width:clamp(44px,13vw,62px)}
+  .cc-name{font-size:clamp(.8rem,3.4vw,1rem)}
+  .cc-sub{font-size:.58rem}
+}
+
+/* no glow field behind the card: the maroon shows through everywhere outside the arch */
+.cover-art{background:none}
+.cover-card .cc-mark{width:clamp(44px,7.2vw,74px);height:auto}
+@media (max-width:899px){.cover-card .cc-mark{width:clamp(40px,12vw,58px)}}
+
+/* ===== the cover band ends under the buttons: no dead maroon under the composition ===== */
+@media (min-width:900px){
+  .cover{min-height:0;padding-block:clamp(1.3rem,2.8vh,2.1rem) clamp(1.9rem,4vh,3rem)}
+}
+@media (min-width:900px){
+  .cover{min-height:clamp(430px,50vh,500px);padding-block:clamp(1.1rem,2.2vh,1.7rem)}
+}
+@media (min-width:900px){
+  .cover{min-height:400px!important;padding-block:1rem 1.2rem!important}
+}
+
+/* ===== the logo card artwork itself, exactly as she has it: no redraw, no recolour ===== */
+.cover-art{aspect-ratio:auto}
+.cover-art .arch-wrap{position:relative;width:100%;aspect-ratio:.82}
+.cover-art .arch{
+  position:absolute;inset:0;
+  border-radius:999px 999px 26px 26px;
+  border:1px solid rgba(233,195,196,.16);
+  background:linear-gradient(165deg,#2a1d20,#150c0f 72%);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85);
+  overflow:hidden;
+}
+.cover-art .arch img{width:100%;height:100%;object-fit:cover;filter:none}
+.cover-art .arch-line{position:absolute;inset:-13px;width:calc(100% + 26px);height:calc(100% + 26px);overflow:visible;pointer-events:none}
+.cover-art .arch-line path{fill:none;stroke:rgba(233,195,196,.42);stroke-width:1.2px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media (min-width:900px){
+  .cover-art{width:clamp(200px,21vw,290px)}
+}
+@media (min-width:900px){
+  .cover{min-height:0!important;padding-block:1.1rem 1.3rem!important}
+}
+/* ===== laptop: no gold line over the band, and the card sits level with the name ===== */
+@media (min-width:900px){
+  .cover-arch{display:none!important}
+  .cover-in{align-items:start}
+  .cover-art{margin-top:.15rem}
+  .cover-txt{padding-top:0}
+}
+
+/* ==========================================================================
+   Cover, laptop and up. One definition: the logo card and her name read as a
+   single lockup, the gold line over the band is gone, the artwork carries no
+   frame of its own, and nothing can push past the viewport at any width or
+   browser zoom.
+   ========================================================================== */
+@media (min-width:900px){
+  .cover{min-height:0;padding-block:1.1rem 1.3rem;overflow-x:clip}
+  .cover-arch{display:none}
+  .cover-in{
+    display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto);
+    justify-content:center;align-items:start;
+    column-gap:clamp(1.8rem,3.4vw,3rem);
+    width:100%;max-width:min(1040px,100%);
+  }
+  .cover-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .cover-art{width:clamp(150px,min(18vw,24vh),250px);margin-top:.15rem}
+  .cover-art .arch{border:0;box-shadow:none;background:none}
+  .cover-art .arch-line{display:none}
+  .cover-name{font-size:clamp(1.5rem,2.85vw,2.6rem);max-width:100%;overflow-wrap:break-word}
+  .cover-cta{flex-wrap:wrap;max-width:100%}
+  .cover-cta .btn{max-width:100%}
+}
+
+/* ==========================================================================
+   The card is sized around the artwork. The artwork is a square, so the card
+   is a square: the top corners draw the arch, the sides and bottom are the
+   artwork's own edge. Nothing is stretched, squashed or cropped, and there is
+   no frame, edge or shadow on it.
+   ========================================================================== */
+.cover-art .arch-wrap{aspect-ratio:1 / 1}
+.cover-art .arch{border-radius:999px 999px 20px 20px;border:0;box-shadow:none;background:none}
+.cover-art .arch img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+@media (min-width:900px){
+  .cover-art{width:clamp(230px,24vw,320px)}
+}
+/* the card stands on the maroon on its own: no drawn arch line around it */
+.cover-art .arch-line{display:none}
+
+/* ==========================================================================
+   Her call: the logo sits straight on the maroon. No card, no arch, no frame,
+   no border, no shadow, nothing behind it. The artwork keeps its own
+   proportions and is simply placed at a size that reads.
+   ========================================================================== */
+.cover-art{aspect-ratio:auto;overflow:visible}
+.cover-art .arch-wrap{position:relative;width:100%;aspect-ratio:auto}
+.cover-art .arch{
+  position:static;inset:auto;border:0;border-radius:0;box-shadow:none;background:none;
+  overflow:visible;padding:0;
+}
+.cover-art .arch img{display:block;width:100%;height:auto;object-fit:contain;object-position:50% 50%;
+  border:0;box-shadow:none;border-radius:0;filter:none}
+.cover-art .arch-line{display:none}
+@media (min-width:900px){
+  .cover-art{width:clamp(190px,20vw,268px)}
+}
+@media (max-width:899px){
+  .cover-art{width:min(58vw,230px);margin-inline:auto}
+}
+
+/* ==========================================================================
+   Nothing may push the page sideways. The text column is the flexible one and
+   the logo is the fixed one, so a long name wraps instead of widening the
+   document, and the bar shrinks before it can overflow.
+   ========================================================================== */
+@media (min-width:900px){
+  .cover-in{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}
+  .cover-name{overflow-wrap:break-word;word-break:normal}
+}
+.hd-in{min-width:0}
+.hd-in > *{min-width:0}
+.hd .brand{flex:0 1 auto;overflow:hidden}
+.hd .brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .nav{flex:0 1 auto;min-width:0}
+.hd .nav a{padding-inline:clamp(.34rem,.72vw,.75rem)}
+.hd-act{flex:0 0 auto}
+
+/* beat the page-level #top .arch rule: on the cover the artwork has no box at all */
+#top .cover-art .arch{
+  position:static;inset:auto;width:100%;height:auto;
+  border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;padding:0;
+}
+#top .cover-art .arch::before,#top .cover-art .arch::after{display:none;content:none;background:none}
+#top .cover-art .arch img{width:100%;height:auto;object-fit:contain;object-position:50% 50%;
+  border:0;border-radius:0;box-shadow:none;filter:none}
+#top .cover-art .arch-wrap{aspect-ratio:auto;height:auto}
+
+/* ==========================================================================
+   Her note, 24 Dec: the grey square is fine, it is just too big. Same artwork,
+   untouched, at a size that sits with the name and the buttons instead of
+   dominating the left of the cover. The bar mark comes down with it.
+   ========================================================================== */
+@media (min-width:900px){
+  .cover-art{width:clamp(140px,14.5vw,186px)}
+}
+@media (max-width:899px){
+  .cover-art{width:min(50vw,190px)}
+}
+.hd .brand-mark,.brand-mark{width:30px;height:30px}
+@media (max-width:899px){
+  .hd .brand-mark,.brand-mark{width:28px;height:28px}
+}
+
+/* ==========================================================================
+   Her note, 24 Dec, second word on the logo: her original file, whole, at its
+   own proportions, but the hard square edge must not read as a block pasted on
+   the maroon. The artwork is untouched; only its outer edge dissolves softly
+   into the background, so it settles in instead of sitting on top.
+   ========================================================================== */
+.cover-art .arch img,
+#top .cover-art .arch img{
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 78%,rgba(0,0,0,.72) 88%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 78%,rgba(0,0,0,.72) 88%,rgba(0,0,0,0) 100%);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.hd .brand-mark{
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 82%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 82%,rgba(0,0,0,0) 100%);
+}
+@media (min-width:900px){
+  .cover-art{width:clamp(150px,16vw,200px)}
+}
+
+/* ==========================================================================
+   Her word, 24 Dec, last on the logo: stop inventing. Copy the treatment the
+   live build carries, exactly — the arch card, its hairline, its shade, its
+   light, the artwork inside it at its own crop, and the small round mark in
+   the bar. Sizes read off the live site: arch 240 x 293 on the laptop,
+   129 x 135 on the phone; bar mark 18px with a 2px inset, 27px on the phone.
+   ========================================================================== */
+@media (min-width:900px){.cover-art{width:240px}}
+@media (max-width:899px){.cover-art{width:min(33vw,180px)}}
+.cover-art .arch-wrap{position:relative;width:100%;aspect-ratio:240/293;height:auto}
+.cover-art .arch{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:1px solid rgba(233,195,196,.16);border-radius:999px 999px 26px 26px;
+  background:linear-gradient(165deg,#2a1d20,#150c0f 72%);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 0 70px 0 rgba(233,195,196,.07),0 0 90px -20px rgba(194,72,93,.45);
+  overflow:hidden;padding:0;
+}
+.cover-art .arch::before,.cover-art .arch::after{display:none;content:none}
+.cover-art .arch img,#top .cover-art .arch img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  border:0;border-radius:0;box-shadow:none;filter:none;
+  -webkit-mask-image:none;mask-image:none;
+}
+#top .cover-art .arch-wrap{aspect-ratio:240/293;height:auto}
+.hd .brand-mark,.brand-mark{
+  width:18px;height:18px;padding:2px;border-radius:50%;box-sizing:border-box;
+  border:1px solid rgba(233,178,73,.35);object-fit:contain;
+  -webkit-mask-image:none;mask-image:none;
+}
+@media (max-width:899px){
+  .hd .brand-mark,.brand-mark{width:27px;height:27px;padding:4px}
+}
+
+/* ==========================================================================
+   Her word: the live treatment, one notch bigger, and the same relationship
+   everywhere the logo appears — cover, header bar, footer, and every page
+   that shares them. Live had the arch at 240 x 293 on the laptop and 129 x 135
+   on the phone, the bar mark at 18px (27 on the phone). One step up: 264 x 322
+   and 142 x 173, the mark at 20px (30 on the phone), the footer mark at 86px.
+   ========================================================================== */
+@media (min-width:900px){.cover-art{width:264px}}
+@media (max-width:899px){.cover-art{width:min(36vw,198px)}}
+.cover-art .arch-wrap{aspect-ratio:240/293}
+#top .cover-art .arch-wrap{aspect-ratio:240/293}
+.hd .brand-mark,.brand-mark{
+  width:20px;height:20px;padding:2.5px;
+}
+@media (max-width:899px){
+  .hd .brand-mark,.brand-mark{width:30px;height:30px;padding:4px}
+}
+.ft-brand img{
+  width:86px;height:86px;padding:4px;box-sizing:border-box;
+  border-radius:50%;border:1px solid rgba(233,178,73,.35);object-fit:contain;
+}
+@media (max-width:899px){
+  .ft-brand img{width:74px;height:74px;padding:3px}
+}
+
+/* the arch is the id-scoped rule on the cover, so it has to be answered at the
+   same weight: the live card, one step bigger, with the artwork cropped inside it */
+#top .cover-art .arch{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:1px solid rgba(233,195,196,.16);border-radius:999px 999px 26px 26px;
+  background:linear-gradient(165deg,#2a1d20,#150c0f 72%);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 0 70px 0 rgba(233,195,196,.07),0 0 90px -20px rgba(194,72,93,.45);
+  overflow:hidden;padding:0;
+}
+#top .cover-art .arch-wrap{position:relative;width:100%;aspect-ratio:240/293;height:auto}
+#top .cover-art .arch img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  border:0;border-radius:0;box-shadow:none;filter:none;
+  -webkit-mask-image:none;mask-image:none;
+}
+/* the footer mark goes back to exactly what it was: the logo is the home page's */
+.ft-brand img{
+  width:78px;height:78px;padding:0;border-radius:50%;object-fit:cover;
+  border:1px solid rgba(255,255,255,.16);background:#3f3f3f;
+  box-shadow:0 22px 46px -24px rgba(0,0,0,.85);
+}

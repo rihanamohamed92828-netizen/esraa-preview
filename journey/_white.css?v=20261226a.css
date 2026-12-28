@@ -1,0 +1,19 @@
+/* رحلة العلاج — الأيقونات بترسم نفسها زي حركة الاسحب، أبيض مش رمادي */
+.jr-card.jc-card .jr-ico{color:#fff!important;width:34px!important;height:34px!important}
+.jr-card.jc-card .jr-ico svg{width:34px!important;height:34px!important;stroke:#fff!important;stroke-width:1.75!important;overflow:visible}
+.jr-card.jc-card .jr-ico svg>*{stroke:#fff!important;stroke-dasharray:130;stroke-dashoffset:130;animation:none!important}
+.jr-card.jc-card.jc-in .jr-ico svg>*{animation:jrDraw 1.15s cubic-bezier(.35,.08,.2,1) forwards!important}
+.jr-card.jc-card.jc-in .jr-ico svg>*:nth-child(2){animation-delay:.24s!important}
+.jr-card.jc-card.jc-in .jr-ico svg>*:nth-child(3){animation-delay:.48s!important}
+.jr-card.jc-card.jc-in .jr-ico svg>*:nth-child(4){animation-delay:.72s!important}
+@keyframes jrDraw{to{stroke-dashoffset:0}}
+.jr-card.jc-card.jc-in .jr-ico svg{animation:jrBreathe 6.5s ease-in-out infinite}
+@keyframes jrBreathe{0%,100%{opacity:.86}50%{opacity:1}}
+@media (min-width:900px){
+  .jr-card.jc-card .jr-ico{width:40px!important;height:40px!important}
+  .jr-card.jc-card .jr-ico svg{width:40px!important;height:40px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .jr-card.jc-card .jr-ico svg>*{stroke-dashoffset:0!important;animation:none!important}
+  .jr-card.jc-card.jc-in .jr-ico svg{animation:none!important}
+}

@@ -1,0 +1,20 @@
+/* her word 01:39: على صفحة الحجز في الموبايل التقويم ياخد العرض كله من الجناب.
+   باقي الصفحة زي ما هي — بس عمود الرقم الفاضي جنب التقويم بيتشال. */
+@media (max-width:719px){
+  #book .book-steps>.bstep:nth-child(1){
+    grid-template-columns:minmax(0,1fr)!important;
+    padding-inline:3px!important;
+  }
+  #book .book-steps>.bstep:nth-child(1)>.bstep-b{
+    width:100%!important;max-width:none!important;min-width:0!important;
+  }
+  #book .day-head{
+    width:100%!important;max-width:none!important;
+    margin-inline:0!important;
+  }
+  #book .day-grid{
+    width:100%!important;max-width:none!important;
+    margin-inline:0!important;
+    gap:.32rem .2rem!important;
+  }
+}

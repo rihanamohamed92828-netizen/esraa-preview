@@ -1,0 +1,15 @@
+{
+  "name": "د. إسراء عبد الناصر صبرة — تقويم الأسنان",
+  "short_name": "إسراء عبد الناصر صبرة",
+  "start_url": "",
+  "scope": "",
+  "display": "standalone",
+  "background_color": "#12070a",
+  "theme_color": "#12070a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "img/icon-64.png", "sizes": "64x64", "type": "image/png"},
+    {"src": "img/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}
+  ]
+}
