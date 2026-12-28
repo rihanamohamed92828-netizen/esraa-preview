@@ -1,6 +1,6 @@
 /* pv-extra.js — the coupon the patient can keep as a file */
 (function () {
-  var btn = document.getElementById('vchSave');
+  var btn = document.getElementById('vchHint');
   if (!btn) return;
 
   var W = 1080, H = 680;
@@ -80,11 +80,11 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      var old = btn.getAttribute('data-ar') ? btn.textContent : '';
-      btn.textContent = 'اتحفظت ✓';
-      setTimeout(function () {
-        btn.textContent = old || 'احفظ الكوبون كصورة';
-      }, 2600);
+      var lbl = btn.querySelector('.vch-hint-t');
+      if (!lbl) return;
+      var old = lbl.textContent;
+      lbl.textContent = 'اتحفظت ✓';
+      setTimeout(function () { lbl.textContent = old; }, 2600);
     };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     else go();
