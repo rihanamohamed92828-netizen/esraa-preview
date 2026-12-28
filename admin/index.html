@@ -168,7 +168,7 @@
           row.className = 'item';
           var imgSrc = '../img/services/' + s.img;
           row.innerHTML =
-            '<img src="' + imgSrc + '" alt="">' +
+            '<img src="' + imgSrc + '" alt="" onerror="this.style.opacity=.35;this.title=\'مفيش صورة لسه — ارفعي واحدة\'">' +
             '<div>' +
               '<div class="nm">' + s.name + ' <span class="pill">' + (s.name_en || '') + '</span></div>' +
               '<div class="sl">' + s.img + '</div>' +
