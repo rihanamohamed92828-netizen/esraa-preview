@@ -100,13 +100,13 @@
   padding:.4em 1.4em;border-radius:999px;
   font-family:"El Messiri",serif;font-weight:600;
   font-size:clamp(.82rem,1.4vw,1.22rem);line-height:1.55;color:#3d0a18;
-  background:linear-gradient(180deg,#fdeed3,#f3d6a6 52%,#e0b273 100%);
+  background:linear-gradient(180deg,#fbdbc9 0%,#f6cbbb 55%,#eec0b4 100%);
   box-shadow:0 16px 38px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.8);
   padding-inline-start:calc(1.4em + .9em);
 }
 .pv-role-tooth{
   position:absolute;inset-inline-end:auto;left:-1.15em;top:50%;transform:translateY(-50%);
-  display:block;width:3.2em;height:auto;pointer-events:none;
+  display:block;width:2.7em;height:auto;pointer-events:none;
 }
 
 /* ---------- الأربع جمل تحت البيل ---------- */
