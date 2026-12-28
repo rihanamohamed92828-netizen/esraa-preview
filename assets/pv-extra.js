@@ -296,3 +296,101 @@
     })
     .catch(function () {});
 })();
+
+/* =========================================================
+   سلايدر معرض الصور: الصور جانب بعض، تسحب بإصبعك أو بالماوس
+   ========================================================= */
+(function () {
+  var tracks = [].slice.call(document.querySelectorAll('.gal-cases'));
+  if (!tracks.length) return;
+
+  tracks.forEach(function (track) {
+    var wrap = track.parentNode;
+    if (!wrap.classList.contains('pv-slider')) {
+      wrap = document.createElement('div');
+      wrap.className = 'pv-slider';
+      track.parentNode.insertBefore(wrap, track);
+      wrap.appendChild(track);
+    }
+    var cards = [].slice.call(track.querySelectorAll('.gal-case'));
+    if (cards.length < 2) return;
+
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    var sign = rtl ? -1 : 1;
+
+    var nav = document.createElement('div');
+    nav.className = 'pv-gal-nav';
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'pv-gal-btn'; prev.setAttribute('aria-label', 'السابق');
+    prev.innerHTML = '&#8594;';
+    var dots = document.createElement('span');
+    dots.className = 'pv-gal-dots';
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'pv-gal-btn'; next.setAttribute('aria-label', 'التالي');
+    next.innerHTML = '&#8592;';
+    nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+    wrap.appendChild(nav);
+
+    var dotEls = cards.map(function (c, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'pv-gal-dot' + (i === 0 ? ' is-on' : '');
+      d.setAttribute('aria-label', 'الحالة ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+      return d;
+    });
+
+    function step() {
+      var cs = getComputedStyle(track);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+    function index() {
+      var s = step() || 1;
+      return Math.max(0, Math.min(cards.length - 1, Math.round(Math.abs(track.scrollLeft) / s)));
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: sign * i * step(), behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { go(index() - 1); });
+    next.addEventListener('click', function () { go(index() + 1); });
+
+    function syncDots() {
+      var i = index();
+      dotEls.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; syncDots(); });
+    }, { passive: true });
+
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; moved = 0;
+      startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add('is-drag');
+      try { track.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      moved = Math.abs(dx);
+      track.scrollLeft = startLeft - sign * dx;
+    });
+    function up() {
+      if (!down) return;
+      down = false;
+      track.classList.remove('is-drag');
+      go(index());
+    }
+    track.addEventListener('pointerup', up);
+    track.addEventListener('pointercancel', up);
+    track.addEventListener('pointerleave', up);
+    track.addEventListener('click', function (e) {
+      if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+    }, true);
+  });
+})();
