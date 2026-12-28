@@ -275,16 +275,12 @@ body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
 body{padding-top:calc(var(--hd-h,71px) + var(--pv-bars,0px))}
 /* الهيدر في الموقع ساكن (بيطلع مع السكرول) فمش بنحجزله مساحة فوق،
    والبارين بينزلوا من فوق أول ما الهيدر يختفي - كده مايتحطوش فوق اللوجو */
-html.pv-hd-static body{padding-top:0}
-html.pv-hd-static .pv-bar,
-html.pv-hd-static .pv-secnav:not(.pv-secnav-late){
-  transform:translateY(-170%);transition:transform .34s var(--ease);
+/* البار الرئيسي ثابت فوق، والبار التاني تحته، والاتنين ظاهرين من أول لحظة */
+html body header.hd,html body .hd{
+  position:fixed!important;inset-inline:0!important;top:0!important;
+  transform:none!important;z-index:60!important;
 }
-html.pv-hd-static.pv-past .pv-bar,
-html.pv-hd-static.pv-past .pv-secnav:not(.pv-secnav-late){transform:none}
-@media (prefers-reduced-motion:reduce){
-  html.pv-hd-static .pv-bar,html.pv-hd-static .pv-secnav:not(.pv-secnav-late){transition:none}
-}
+html body{padding-top:calc(var(--hd-h,71px) + var(--pv-bars,0px))!important}
 main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + var(--pv-secnavh,0px) + var(--pv-barh,0px) + 12px)}
 
 /* ---------- بار مجموعات الخدمات/المشكلات + حالات المجموعة ---------- */
@@ -345,4 +341,29 @@ main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + v
   .hd .nav a{flex:0 0 auto!important;padding-inline:.15rem!important}
   .pv-home{padding:.3em .8em;font-size:.68rem}
   .pv-home svg{width:13px;height:13px}
+}
+
+/* ---------- بار الأنواع جوه صفحات التصنيف ---------- */
+.pv-types{
+  position:relative;z-index:2;
+  border-top:1px solid rgba(233,178,73,.16);
+  border-bottom:1px solid rgba(233,178,73,.16);
+  background:linear-gradient(180deg,rgba(60,6,26,.55),rgba(40,4,18,.35));
+}
+.pv-types-in{
+  display:flex;align-items:center;gap:.5rem;
+  max-width:var(--maxw);margin-inline:auto;padding:.62rem var(--gut);
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+}
+.pv-types-in::-webkit-scrollbar{display:none}
+.pv-type{
+  flex:none;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;
+  padding:.34em 1em;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.6;
+  color:rgba(246,237,234,.82);border:1px solid rgba(233,178,73,.3);background:rgba(233,178,73,.07);
+  transition:color .25s,border-color .25s,background .25s,transform .25s;
+}
+.pv-type:hover{color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851);border-color:transparent;transform:translateY(-1px)}
+@media (max-width:640px){
+  .pv-type{font-size:.72rem;padding:.3em .86em}
+  .pv-types-in{gap:.4rem;padding:.5rem var(--gut)}
 }

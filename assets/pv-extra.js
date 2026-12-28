@@ -220,9 +220,21 @@
     root.style.setProperty('--pv-hdtop', (fixed ? h : 0) + 'px');
     root.classList.toggle('pv-past', window.scrollY > Math.max(h - 2, 24));
   }
+  var lastH = -1;
   function tick() {
     var hd = hdEl();
     var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+    if (h !== lastH) {
+      lastH = h;
+      root.style.setProperty('--pv-hdtop', h + 'px');
+      var bar = document.querySelector('.pv-bar');
+      var nav = document.querySelector('.pv-secnav');
+      var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+      var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+      root.style.setProperty('--pv-secnavh', navH + 'px');
+      root.style.setProperty('--pv-barh', barH + 'px');
+      root.style.setProperty('--pv-bars', navH + barH + 'px');
+    }
     root.classList.toggle('pv-past', window.scrollY > Math.max(h - 2, 24));
   }
   sync();
