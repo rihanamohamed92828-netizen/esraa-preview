@@ -260,24 +260,22 @@
     .then(function (d) {
       var groups = d[sec] || [];
       if (!groups.length) return;
-      var head = document.querySelector('main .page-head') || document.querySelector('main section');
-      if (!head) return;
 
-      var wrap = document.createElement('section');
-      wrap.className = 'pv-groups';
-      var tabs = document.createElement('div');
-      tabs.className = 'pv-gtabs';
-      tabs.setAttribute('role', 'tablist');
-      var panel = document.createElement('div');
-      panel.className = 'pv-gpanel';
-      wrap.appendChild(tabs);
-      wrap.appendChild(panel);
+      var bar = document.createElement('div');
+      bar.className = 'pv-gbar';
+      var barIn = document.createElement('div');
+      barIn.className = 'pv-gbar-in';
+      bar.appendChild(barIn);
 
-      function show(i) {
-        [].forEach.call(tabs.children, function (b, n) {
-          b.classList.toggle('is-on', n === i);
-          b.setAttribute('aria-selected', n === i ? 'true' : 'false');
-        });
+      var drop = document.createElement('div');
+      drop.className = 'pv-gdrop';
+      var dropIn = document.createElement('div');
+      dropIn.className = 'pv-gdrop-in';
+      drop.appendChild(dropIn);
+
+      var open = -1;
+
+      function fill(i) {
         var g = groups[i];
         var html = '<div class="pv-ghead"><h3 data-ar="' + g.name + '" data-en="' + g.name_en + '">' +
           (isEn() ? g.name_en : g.name) + '</h3>' +
@@ -288,23 +286,53 @@
             '<span data-ar="' + it.name + '" data-en="' + it.name_en + '">' + (isEn() ? it.name_en : it.name) + '</span>' +
             '<span class="pv-gitem-a" aria-hidden="true">&larr;</span></a>';
         });
-        panel.innerHTML = html + '</div>';
+        dropIn.innerHTML = html + '</div>';
+      }
+
+      function show(i) {
+        open = i;
+        [].forEach.call(barIn.children, function (b, n) { b.classList.toggle('is-on', n === i); });
+        if (i < 0) { drop.classList.remove('is-open'); return; }
+        fill(i);
+        drop.classList.add('is-open');
+        measure();
       }
 
       groups.forEach(function (g, i) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'pv-gtab';
-        b.setAttribute('role', 'tab');
         b.setAttribute('data-ar', g.name);
         b.setAttribute('data-en', g.name_en);
         b.textContent = isEn() ? g.name_en : g.name;
-        b.addEventListener('click', function () { show(i); });
-        tabs.appendChild(b);
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          show(open === i ? -1 : i);
+        });
+        barIn.appendChild(b);
       });
 
-      head.parentNode.insertBefore(wrap, head.nextSibling);
-      show(0);
+      document.body.appendChild(bar);
+      document.body.appendChild(drop);
+      document.body.classList.add('pv-hasbar');
+
+      document.addEventListener('click', function (e) {
+        if (!drop.contains(e.target) && !bar.contains(e.target)) show(-1);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(-1); });
+
+      function measure() {
+        var h = Math.round(bar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--pv-gbarh', h + 'px');
+        var nav = document.querySelector('.pv-secnav');
+        var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+        var barOld = document.querySelector('.pv-bar');
+        var barH = barOld && getComputedStyle(barOld).display !== 'none' ? Math.round(barOld.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--pv-bars', (navH + h + barH) + 'px');
+      }
+      measure();
+      window.addEventListener('resize', measure);
+      setTimeout(measure, 400);
     })
     .catch(function () {});
 })();
@@ -485,3 +513,20 @@
     fit();
     window.addEventListener('resize', fit);
   })();
+
+/* صفحات التصنيف: بار الأنواع كامل العرض وثابت، والبار القديم يختفي */
+(function () {
+  var types = document.querySelector('.pv-types');
+  if (!types) return;
+  document.body.classList.add('pv-hasbar');
+  function measure() {
+    var h = Math.round(types.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--pv-typesh', h + 'px');
+    var nav = document.querySelector('.pv-secnav');
+    var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--pv-bars', (navH + h) + 'px');
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  setTimeout(measure, 400);
+})();
