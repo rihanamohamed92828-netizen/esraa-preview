@@ -1,0 +1,305 @@
+{
+ "services": [
+  {
+   "slug": "advanced/impacted-teeth",
+   "name": "علاج الأسنان المطمورة",
+   "name_en": "Impacted Teeth",
+   "group": "التقويم المتقدم",
+   "group_en": "Advanced Orthodontics",
+   "img": "advanced/impacted-teeth.jpg"
+  },
+  {
+   "slug": "advanced/marpe",
+   "name": "توسيع الفك العلوي المتقدم",
+   "name_en": "MARPE",
+   "group": "التقويم المتقدم",
+   "group_en": "Advanced Orthodontics",
+   "img": "advanced/marpe-her.jpg"
+  },
+  {
+   "slug": "advanced/retreatment",
+   "name": "إعادة العلاج التقويمي",
+   "name_en": "Orthodontic Retreatment",
+   "group": "التقويم المتقدم",
+   "group_en": "Advanced Orthodontics",
+   "img": "advanced/retreatment.jpg"
+  },
+  {
+   "slug": "advanced/surgical-orthodontics",
+   "name": "التقويم المصاحب لجراحات الفكين",
+   "name_en": "Surgical Orthodontics",
+   "group": "التقويم المتقدم",
+   "group_en": "Advanced Orthodontics",
+   "img": "advanced/surgical-orthodontics.jpg"
+  },
+  {
+   "slug": "advanced/tads",
+   "name": "المسامير التقويمية",
+   "name_en": "Temporary Anchorage Devices",
+   "group": "التقويم المتقدم",
+   "group_en": "Advanced Orthodontics",
+   "img": "advanced/tads.jpg"
+  },
+  {
+   "slug": "assessment/consultation",
+   "name": "الكشف والاستشارة التقويمية",
+   "name_en": "Orthodontic Consultation",
+   "group": "الكشف والتشخيص",
+   "group_en": "Assessment &amp; Diagnosis",
+   "img": "assessment/consultation.jpg"
+  },
+  {
+   "slug": "assessment/digital-assessment",
+   "name": "التشخيص الرقمي",
+   "name_en": "Digital Assessment",
+   "group": "الكشف والتشخيص",
+   "group_en": "Assessment &amp; Diagnosis",
+   "img": "assessment/digital-assessment.jpg"
+  },
+  {
+   "slug": "assessment/growth-facial-analysis",
+   "name": "تحليل نمو الفكين وتناسق الوجه",
+   "name_en": "Growth &amp; Facial Analysis",
+   "group": "الكشف والتشخيص",
+   "group_en": "Assessment &amp; Diagnosis",
+   "img": "assessment/growth-facial-analysis.jpg"
+  },
+  {
+   "slug": "assessment/treatment-plan",
+   "name": "خطة علاج شخصية",
+   "name_en": "Personalized Treatment Plan",
+   "group": "الكشف والتشخيص",
+   "group_en": "Assessment &amp; Diagnosis",
+   "img": "assessment/treatment-plan.jpg"
+  },
+  {
+   "slug": "care/emergencies",
+   "name": "طوارئ التقويم",
+   "name_en": "Orthodontic Emergencies",
+   "group": "المتابعة والطوارئ",
+   "group_en": "Care &amp; Emergencies",
+   "img": "care/emergencies.jpg"
+  },
+  {
+   "slug": "care/oral-hygiene",
+   "name": "العناية بصحة الفم أثناء التقويم",
+   "name_en": "Oral Hygiene Guidance",
+   "group": "المتابعة والطوارئ",
+   "group_en": "Care &amp; Emergencies",
+   "img": "care/oral-hygiene.jpg"
+  },
+  {
+   "slug": "care/regular-followup",
+   "name": "جلسات المتابعة الدورية",
+   "name_en": "Regular Follow-up",
+   "group": "المتابعة والطوارئ",
+   "group_en": "Care &amp; Emergencies",
+   "img": "care/regular-followup.jpg"
+  },
+  {
+   "slug": "early/eruption-guidance",
+   "name": "متابعة وتوجيه بزوغ الأسنان",
+   "name_en": "Eruption Guidance",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/eruption-guidance.jpg"
+  },
+  {
+   "slug": "early/growth-modification",
+   "name": "توجيه نمو الفكين",
+   "name_en": "Growth Modification",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/growth-modification.jpg"
+  },
+  {
+   "slug": "early/habit-correction",
+   "name": "علاج العادات الفموية",
+   "name_en": "Habit Correction",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/habit-correction.jpg"
+  },
+  {
+   "slug": "early/maxillary-expansion",
+   "name": "توسيع الفك العلوي",
+   "name_en": "Maxillary Expansion",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/maxillary-expansion.jpg"
+  },
+  {
+   "slug": "early/preventive",
+   "name": "التقويم الوقائي",
+   "name_en": "Preventive Orthodontics",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/preventive.jpg"
+  },
+  {
+   "slug": "early/space-maintainers",
+   "name": "حافظات المسافة",
+   "name_en": "Space Maintainers",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/space-maintainers.jpg"
+  },
+  {
+   "slug": "early/space-regaining",
+   "name": "استعادة المسافات",
+   "name_en": "Space Regaining",
+   "group": "تقويم الأطفال والتدخل المبكر",
+   "group_en": "Early Orthodontics",
+   "img": "early/space-regaining.jpg"
+  },
+  {
+   "slug": "options/ceramic-braces",
+   "name": "التقويم الخزفي التجميلي",
+   "name_en": "Ceramic Braces",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/ceramic-braces.jpg"
+  },
+  {
+   "slug": "options/clear-aligners",
+   "name": "التقويم الشفاف",
+   "name_en": "Clear Aligners",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/clear-aligners.jpg"
+  },
+  {
+   "slug": "options/lingual-braces",
+   "name": "التقويم الداخلي",
+   "name_en": "Lingual Braces",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/lingual-braces.jpg"
+  },
+  {
+   "slug": "options/metal-braces",
+   "name": "التقويم المعدني",
+   "name_en": "Metal Braces",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/metal-braces.jpg"
+  },
+  {
+   "slug": "options/removable-appliances",
+   "name": "التقويم المتحرك",
+   "name_en": "Removable Appliances",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/removable-appliances.jpg"
+  },
+  {
+   "slug": "options/self-ligating",
+   "name": "التقويم ذاتي الإغلاق",
+   "name_en": "Self-Ligating Braces",
+   "group": "أنواع تقويم الأسنان",
+   "group_en": "Treatment Options",
+   "img": "options/self-ligating.jpg"
+  },
+  {
+   "slug": "retention/clear-retainer",
+   "name": "المثبت الشفاف",
+   "name_en": "Clear Retainer",
+   "group": "التثبيت بعد التقويم",
+   "group_en": "Retention &amp; Aftercare",
+   "img": "retention/clear-retainer.jpg"
+  },
+  {
+   "slug": "retention/fixed-retainer",
+   "name": "المثبت الثابت",
+   "name_en": "Fixed Retainer",
+   "group": "التثبيت بعد التقويم",
+   "group_en": "Retention &amp; Aftercare",
+   "img": "retention/fixed-retainer.jpg"
+  },
+  {
+   "slug": "retention/hawley-retainer",
+   "name": "المثبت المتحرك التقليدي",
+   "name_en": "Hawley Retainer",
+   "group": "التثبيت بعد التقويم",
+   "group_en": "Retention &amp; Aftercare",
+   "img": "retention/hawley-retainer.jpg"
+  },
+  {
+   "slug": "retention/retention-followup",
+   "name": "المتابعة بعد التقويم",
+   "name_en": "Retention Follow-up",
+   "group": "التثبيت بعد التقويم",
+   "group_en": "Retention &amp; Aftercare",
+   "img": "retention/retention-followup.jpg"
+  },
+  {
+   "slug": "special/missing-teeth",
+   "name": "التقويم في حالات فقد الأسنان",
+   "name_en": "Missing Teeth Management",
+   "group": "التقويم والعلاجات التخصصية",
+   "group_en": "Interdisciplinary Care",
+   "img": "special/missing-teeth.jpg"
+  },
+  {
+   "slug": "special/periodontal",
+   "name": "التقويم لمرضى اللثة",
+   "name_en": "Periodontal Orthodontics",
+   "group": "التقويم والعلاجات التخصصية",
+   "group_en": "Interdisciplinary Care",
+   "img": "special/periodontal.jpg"
+  },
+  {
+   "slug": "special/pre-implant",
+   "name": "التقويم قبل زراعة الأسنان",
+   "name_en": "Pre-implant Orthodontics",
+   "group": "التقويم والعلاجات التخصصية",
+   "group_en": "Interdisciplinary Care",
+   "img": "special/pre-implant.jpg"
+  },
+  {
+   "slug": "special/pre-restorative",
+   "name": "التقويم قبل التركيبات والتجميل",
+   "name_en": "Pre-restorative Orthodontics",
+   "group": "التقويم والعلاجات التخصصية",
+   "group_en": "Interdisciplinary Care",
+   "img": "special/pre-restorative.jpg"
+  }
+ ],
+ "cats": [
+  {
+   "href": "../services/assessment/",
+   "name": "الكشف والتشخيص",
+   "img": null
+  },
+  {
+   "href": "../services/early/",
+   "name": "تقويم الأطفال والتدخل المبكر",
+   "img": null
+  },
+  {
+   "href": "../services/options/",
+   "name": "أنواع تقويم الأسنان",
+   "img": null
+  },
+  {
+   "href": "../services/advanced/",
+   "name": "التقويم المتقدم",
+   "img": null
+  },
+  {
+   "href": "../services/special/",
+   "name": "التقويم والعلاجات التخصصية",
+   "img": null
+  },
+  {
+   "href": "../services/retention/",
+   "name": "التثبيت بعد التقويم",
+   "img": null
+  },
+  {
+   "href": "../services/care/",
+   "name": "المتابعة والطوارئ",
+   "img": null
+  }
+ ]
+}

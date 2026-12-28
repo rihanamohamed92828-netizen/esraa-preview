@@ -1,0 +1,69 @@
+/* =========================================================
+   pv-extra — Rihana's change list on the preview
+   1 journey titles · 4 problems motion · 5 coupon file
+   6 sticky bar on a service/problem page · 7 floating cards
+   ========================================================= */
+
+/* ---------- 1. رحلة العلاج: the step titles carry the page ---------- */
+body.journey-page .page-h1{font-size:clamp(2rem,4.4vw,3.1rem)}
+body.journey-page .jr-t h3{
+  font-size:clamp(1.14rem,1.95vw,1.52rem)!important;
+  font-weight:700;line-height:1.35;color:#fff;letter-spacing:.004em;
+}
+body.journey-page .jr-d{font-size:clamp(.87rem,1.06vw,.99rem);line-height:1.85}
+body.journey-page .jc-num{font-size:1.08rem;color:#e8bb6c;opacity:.95}
+body.journey-page .jr-card{padding-block:1.15rem}
+
+/* ---------- 4 + 7. a light float on the cards, scrolling untouched ---------- */
+@keyframes pv-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes pv-float-soft{0%,100%{translate:0 0}50%{translate:0 -3px}}
+
+.cat-card{transition:translate .38s var(--ease),box-shadow .38s var(--ease);
+  animation:pv-float 9s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.1s)}
+.cat-card:hover{animation-play-state:paused;translate:0 -8px;
+  box-shadow:0 26px 54px -32px rgba(0,0,0,.95)}
+
+.prc-list .prc,.late-item{transition:translate .3s var(--ease)}
+.prc-list .prc{animation:pv-float-soft 11s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.9s)}
+.prc-list .prc:hover{animation-play-state:paused;translate:-3px 0}
+
+@media (prefers-reduced-motion:reduce){
+  .cat-card,.prc-list .prc,.late-item{animation:none!important;translate:none!important}
+}
+
+/* ---------- 6. the bar that stays with her down a service/problem page ---------- */
+.pv-bar{
+  position:sticky;top:var(--hd-h,71px);z-index:44;
+  background:rgba(18,7,10,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid rgba(233,178,73,.2);
+}
+.pv-bar-in{
+  display:flex;align-items:center;gap:.65rem;max-width:var(--maxw);margin-inline:auto;
+  padding:.5rem var(--gut);font-family:var(--text);font-size:.8rem;
+}
+.pv-bar-back{display:inline-flex;align-items:center;gap:.35rem;flex:none;
+  color:rgba(246,237,234,.66);text-decoration:none;white-space:nowrap}
+.pv-bar-back:hover{color:#ffd98a}
+.pv-bar-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#f7efe7;font-weight:600}
+.pv-bar-cta{flex:none;padding:.34em 1.1em;border-radius:999px;font-weight:700;text-decoration:none;
+  color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851);
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.9)}
+@media (max-width:600px){
+  .pv-bar-in{font-size:.74rem;gap:.45rem;padding:.42rem var(--gut)}
+  .pv-bar-cta{padding:.3em .9em}
+  .pv-bar-back span:last-child{display:none}
+}
+
+/* ---------- 5. the coupon she can keep ---------- */
+.vch-save-row{margin:.8rem 0 0;text-align:center}
+.vch-save{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;
+  padding:.6em 1.5em;border-radius:999px;color:#3d0a18;border:0;
+  background:linear-gradient(180deg,#f7dc9f,#d9a851);
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.9)}
+.vch-save:hover{filter:brightness(1.06)}
+.vch-save:active{translate:0 1px}
+
+/* ---------- the gallery gets its own name in the bar ---------- */
+.hd .nav a[data-ar="معرض الصور"]{white-space:nowrap}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة صور الخدمات — خاصة</title>
+<style>
+  :root{--bg:#12070a;--panel:#1b0c11;--line:rgba(233,195,196,.14);--gold:#d9a851;--gold2:#f7dc9f;
+        --ink:#f6edea;--mute:rgba(246,237,234,.6);--ok:#7fd3a1;--bad:#f08a8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:2rem 1.1rem 4rem}
+  h1{font-size:1.5rem;margin:0 0 .3rem}
+  .sub{color:var(--mute);font-size:.9rem;margin:0 0 1.4rem}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:0 0 1.2rem}
+  .box h2{font-size:1rem;margin:0 0 .6rem;color:var(--gold2)}
+  label{display:block;font-size:.8rem;color:var(--mute);margin:.5rem 0 .2rem}
+  input[type=text],input[type=password],input[type=url],input[type=file]{
+    width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);
+    background:#120a0d;color:var(--ink);font:inherit;font-size:.85rem}
+  .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  button{cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;border:0;border-radius:999px;
+         padding:.5em 1.2em;color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851)}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .grp{margin:1.4rem 0 .4rem;font-size:.95rem;color:var(--gold);font-weight:700}
+  .item{display:grid;grid-template-columns:96px 1fr;gap:.9rem;align-items:start;
+        padding:.8rem 0;border-top:1px solid var(--line)}
+  .item img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#000}
+  .item .nm{font-weight:700;font-size:.92rem}
+  .item .sl{color:var(--mute);font-size:.74rem;direction:ltr;text-align:right}
+  .st{font-size:.78rem;min-height:1.2em}
+  .st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+  .note{font-size:.82rem;color:var(--mute)}
+  .note b{color:var(--gold2)}
+  .pill{display:inline-block;font-size:.7rem;padding:.1em .6em;border-radius:999px;
+        border:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة صور الخدمات</h1>
+  <p class="sub">صفحة خاصة — مش موجودة في قائمة الموقع ومش بتظهر في جوجل. من هنا تغيّري صورة أي خدمة.</p>
+
+  <div class="box">
+    <h2>١) مفتاح الحفظ الدائم (مرة واحدة)</h2>
+    <p class="note">
+      من غير مفتاح: الصورة تتغير على المتصفح ده بس (وبتفضل بعد ما تقفلي المتصفح، لكن الزوار مش هيشوفوها).<br>
+      بمفتاح GitHub: الصورة تتسجل في ملفات الموقع نفسه وتظهر لكل الزوار خلال دقيقة.
+    </p>
+    <label for="tok">GitHub token (اختياري)</label>
+    <div class="row">
+      <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+      <button class="ghost" id="tokSave" type="button">احفظ المفتاح</button>
+      <button class="ghost" id="tokClear" type="button">امسح</button>
+    </div>
+    <p class="st" id="tokSt"></p>
+  </div>
+
+  <div class="box">
+    <h2>٢) صور الخدمات</h2>
+    <p class="note">كل خدمة: ارفعي صورة من جهازك أو حطي لينك صورة، واضغطي «حفظ».</p>
+    <div id="list"><p class="note">جاري التحميل…</p></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var OWNER = 'rihanamohamed92828-netizen';
+  var REPO  = 'esraa-preview';
+  var BRANCH = 'main';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
+  var TOKKEY = 'pv_gh_token';
+  var LSKEY = 'pv_img_over';
+
+  var tokEl = document.getElementById('tok');
+  var tokSt = document.getElementById('tokSt');
+  var listEl = document.getElementById('list');
+
+  function token(){ return localStorage.getItem(TOKKEY) || ''; }
+  function say(el, msg, ok){ el.textContent = msg; el.className = 'st ' + (ok ? 'ok' : 'bad'); }
+  function lsGet(){ try { return JSON.parse(localStorage.getItem(LSKEY) || '{}'); } catch(e){ return {}; } }
+  function lsSet(o){ localStorage.setItem(LSKEY, JSON.stringify(o)); }
+
+  tokEl.value = token();
+  document.getElementById('tokSave').onclick = function(){
+    var v = tokEl.value.trim();
+    if (!v) { say(tokSt, 'اكتبي المفتاح الأول', false); return; }
+    localStorage.setItem(TOKKEY, v);
+    say(tokSt, 'المفتاح اتحفظ على المتصفح ده. أي حفظ بعده هيروح للموقع نفسه.', true);
+  };
+  document.getElementById('tokClear').onclick = function(){
+    localStorage.removeItem(TOKKEY); tokEl.value = '';
+    say(tokSt, 'المفتاح اتمسح. الحفظ دلوقتي على المتصفح ده بس.', false);
+  };
+
+  function ghHeaders(){ return { 'Authorization': 'Bearer ' + token(), 'Accept': 'application/vnd.github+json' }; }
+
+  function ghGet(path){
+    return fetch(API + path + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; });
+  }
+  function ghPut(path, contentB64, message, sha){
+    var body = { message: message, content: contentB64, branch: BRANCH };
+    if (sha) body.sha = sha;
+    return fetch(API + path, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) })
+      .then(function(r){ return r.ok ? r.json() : r.text().then(function(t){ throw new Error(t.slice(0,180)); }); });
+  }
+  function b64FromDataURL(d){ return d.split(',')[1]; }
+
+  function saveUpload(slug, img, file, stEl){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var dataURL = fr.result;
+      if (!token()){
+        var o = lsGet(); o['services/' + img] = dataURL; lsSet(o);
+        say(stEl, 'اتحفظت على المتصفح ده. عشان تظهر لكل الزوار محتاجة مفتاح GitHub.', true);
+        return;
+      }
+      say(stEl, 'جاري الرفع…', true);
+      ghGet('img/services/' + img).then(function(cur){
+        return ghPut('img/services/' + img, b64FromDataURL(dataURL),
+                     'service image: ' + slug, cur && cur.sha);
+      }).then(function(){
+        say(stEl, 'اتحفظت على الموقع ✓ هتظهر لكل الزوار خلال دقيقة.', true);
+      }).catch(function(e){ say(stEl, 'فشل الرفع: ' + e.message, false); });
+    };
+    fr.readAsDataURL(file);
+  }
+
+  function saveUrl(slug, img, url, stEl){
+    var key = 'services/' + img;
+    if (!token()){
+      var o = lsGet(); o[key] = url; lsSet(o);
+      say(stEl, 'اتحفظت على المتصفح ده. عشان تظهر لكل الزوار محتاجة مفتاح GitHub.', true);
+      return;
+    }
+    say(stEl, 'جاري الحفظ…', true);
+    var path = 'assets/img-overrides.json';
+    ghGet(path).then(function(cur){
+      var data = {}, sha = null;
+      if (cur && cur.content){
+        sha = cur.sha;
+        try { data = JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g,''))))); } catch(e){ data = {}; }
+      }
+      data[key] = url;
+      var json = JSON.stringify(data, null, 1);
+      var b64 = btoa(unescape(encodeURIComponent(json)));
+      return ghPut(path, b64, 'service image link: ' + slug, sha);
+    }).then(function(){
+      say(stEl, 'اتحفظ على الموقع ✓ هتظهر لكل الزوار خلال دقيقة.', true);
+    }).catch(function(e){ say(stEl, 'فشل الحفظ: ' + e.message, false); });
+  }
+
+  fetch('../assets/services.json', { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(man){
+      var byGroup = {};
+      man.services.forEach(function(s){ (byGroup[s.group] = byGroup[s.group] || []).push(s); });
+      listEl.innerHTML = '';
+      Object.keys(byGroup).forEach(function(g){
+        var h = document.createElement('div');
+        h.className = 'grp'; h.textContent = g;
+        listEl.appendChild(h);
+        byGroup[g].forEach(function(s){
+          var row = document.createElement('div');
+          row.className = 'item';
+          var imgSrc = '../img/services/' + s.img;
+          row.innerHTML =
+            '<img src="' + imgSrc + '" alt="">' +
+            '<div>' +
+              '<div class="nm">' + s.name + ' <span class="pill">' + (s.name_en || '') + '</span></div>' +
+              '<div class="sl">' + s.img + '</div>' +
+              '<div class="row" style="margin-top:.45rem">' +
+                '<input type="file" accept="image/*">' +
+                '<input type="url" placeholder="أو لينك صورة https://...">' +
+                '<button type="button">حفظ</button>' +
+              '</div>' +
+              '<p class="st"></p>' +
+            '</div>';
+          listEl.appendChild(row);
+          var fileEl = row.querySelector('input[type=file]');
+          var urlEl  = row.querySelector('input[type=url]');
+          var btn    = row.querySelector('button');
+          var stEl   = row.querySelector('.st');
+          var thumb  = row.querySelector('img');
+
+          fileEl.onchange = function(){
+            var f = fileEl.files && fileEl.files[0];
+            if (!f) return;
+            thumb.src = URL.createObjectURL(f);
+          };
+          btn.onclick = function(){
+            var f = fileEl.files && fileEl.files[0];
+            var u = (urlEl.value || '').trim();
+            if (f) saveUpload(s.slug, s.img, f, stEl);
+            else if (u) { thumb.src = u; saveUrl(s.slug, s.img, u, stEl); }
+            else say(stEl, 'اختاري صورة أو حطي لينك الأول', false);
+          };
+        });
+      });
+    })
+    .catch(function(e){ listEl.innerHTML = '<p class="st bad">مش لاقي قائمة الخدمات: ' + e.message + '</p>'; });
+})();
+</script>
+</body>
+</html>
