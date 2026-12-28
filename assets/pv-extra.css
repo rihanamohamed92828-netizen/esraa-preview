@@ -393,3 +393,7 @@ body.pv-hasbar .pv-bar{display:none!important}
   .pv-home svg{width:13px;height:13px}
 }
 
+/* ---------- البار: اللوجو على الشمال زي الريفيرنس، والرئيسية على الطرف ---------- */
+.hd-in{direction:ltr}
+.hd .nav{direction:rtl}
+.hd .hd-act{direction:rtl}

@@ -456,13 +456,42 @@
     sub.textContent = 'Orthodontist';
   }
 
-  /* ترتيب البار زي اللايف: عن الطبيبة، رحلة العلاج، الخدمات، المشكلات، أسئلة */
+  /* البار زي الريفيرنس: لينكات اللايف بترتيبها + زرار الرئيسية الدهبي على الطرف */
   var nav = hd.querySelector('.nav');
   if (nav) {
     var home = nav.querySelector('.pv-home');
-    if (home) home.parentNode.removeChild(home);
-    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة', 'معرض الصور', 'تواصل'];
-    var links = [].slice.call(nav.children);
+    if (!home) {
+      home = document.createElement('a');
+      home.className = 'pv-home';
+      var brand = hd.querySelector('.brand');
+      home.href = (brand && brand.getAttribute('href')) || './';
+      home.setAttribute('data-ar', 'الرئيسية');
+      home.setAttribute('data-en', 'Home');
+      home.setAttribute('aria-label', 'الرئيسية');
+      home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 3.8l8 6.6"/><path d="M6.2 9.6V19a1.2 1.2 0 0 0 1.2 1.2h3.1v-4.3h3v4.3h3.1A1.2 1.2 0 0 0 17.8 19V9.6"/></svg><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>';
+    }
+    /* ستايل inline مع important عشان قواعد الموقع ماتلغيهوش */
+    (function (el) {
+      var s = el.style;
+      s.setProperty('display', 'inline-flex', 'important');
+      s.setProperty('align-items', 'center', 'important');
+      s.setProperty('gap', '.38rem', 'important');
+      s.setProperty('padding', '.34em 1em', 'important');
+      s.setProperty('border-radius', '999px', 'important');
+      s.setProperty('border', '1px solid rgba(233,178,73,.62)', 'important');
+      s.setProperty('background', 'rgba(233,178,73,.12)', 'important');
+      s.setProperty('color', '#f7dc9f', 'important');
+      s.setProperty('font-weight', '700', 'important');
+      s.setProperty('text-decoration', 'none', 'important');
+      s.setProperty('white-space', 'nowrap', 'important');
+      s.setProperty('flex', '0 0 auto', 'important');
+    })(home);
+    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة'];
+    var links = [].slice.call(nav.children).filter(function (l) { return l !== home; });
+    links.forEach(function (l) {
+      var k = (l.getAttribute('data-ar') || l.textContent || '').trim();
+      if (want.indexOf(k) === -1) l.style.setProperty('display', 'none', 'important');
+    });
     links.sort(function (a, b) {
       var ia = want.indexOf((a.getAttribute('data-ar') || a.textContent || '').trim());
       var ib = want.indexOf((b.getAttribute('data-ar') || b.textContent || '').trim());
@@ -471,6 +500,7 @@
       return ia - ib;
     });
     links.forEach(function (l) { nav.appendChild(l); });
+    nav.appendChild(home);
   }
 
   var tag = document.querySelector('.pv-tag span');

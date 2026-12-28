@@ -1,7 +1,9 @@
 /* =========================================================
-   الغلاف — نسخة الريفيرنس: لوجو إنجليزي على الشمال، خط دهبي،
-   وبعده دكتورة + الاسم + البيل، والخلفية فيها رسمة الوش
-   والتقويم الشفاف وصورة الأسنان والشرايط الدهبية.
+   الغلاف — تركيب صورة الريفيرنس 1000104955:
+   شمال: صورة الأسنان بالتقويم وتحتها التقويم الشفاف، وراها
+   رسمة الوش الخفيفة والشرايط الدهبية.
+   يمين: دكتورة، الاسم، البيل الدهبي، وتحتها صف الأربع جمل.
+   تحت على الشمال: لابستامه أجمل .. مدى الحياة.
    ========================================================= */
 .pv-hero{
   --pv-gold:#d9a851;
@@ -10,8 +12,7 @@
   position:relative;
   isolation:isolate;
   overflow:clip;
-  min-height:clamp(400px,calc(74svh - 71px),540px);
-  padding:clamp(1.2rem,4vh,2.6rem) 0 clamp(3rem,7vh,4.6rem);
+  padding:clamp(.6rem,2vh,1.4rem) 0 clamp(2rem,4.5vh,3rem);
   background:
     radial-gradient(56% 60% at 72% 34%,rgba(132,10,48,.62) 0%,rgba(132,10,48,0) 66%),
     radial-gradient(70% 60% at 6% 4%,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 60%),
@@ -22,131 +23,108 @@
 /* ---------- الخلفية ---------- */
 .pv-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .pv-glow{
-  position:absolute;left:56%;top:34%;width:min(72vw,880px);aspect-ratio:1;
+  position:absolute;left:58%;top:34%;width:min(72vw,880px);aspect-ratio:1;
   transform:translate(-50%,-50%);
   background:radial-gradient(circle,rgba(217,168,81,.12) 0%,rgba(217,168,81,0) 62%);
 }
 .pv-art{position:absolute;display:block;pointer-events:none}
-.pv-art-face{left:-3%;top:-13%;width:min(21vw,300px);opacity:.85}
-.pv-art-aligner{left:20%;top:-2%;width:min(13vw,190px);opacity:.95;
-  filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-.pv-photo{
-  position:absolute;right:0;top:0;display:block;
-  width:min(29%,420px);aspect-ratio:510/380;
-  background:url(../img/hero-teeth-maroon.png) right -2% top/112% 112% no-repeat;
-  -webkit-mask-image:radial-gradient(104% 96% at 90% 12%,#000 26%,rgba(0,0,0,0) 60%);
-  mask-image:radial-gradient(104% 96% at 90% 12%,#000 26%,rgba(0,0,0,0) 60%);
-  opacity:.95;
-}
+.pv-art-face{left:-4%;top:-8%;width:min(26vw,360px);opacity:.5}
 .pv-ribbons{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pv-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,13vh,140px);display:block}
+.pv-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(76px,10vh,112px);display:block}
 
-/* ---------- الصف: لوجو | خط | النص ---------- */
+/* ---------- الصف: صور على الشمال، النص على اليمين ---------- */
 .pv-in{
   position:relative;z-index:3;
   direction:ltr;
-  display:flex;align-items:center;justify-content:center;
-  gap:clamp(1.1rem,3vw,2.8rem);
-  width:min(100%,1220px);
-  margin:clamp(.6rem,3vh,2rem) auto 0;
-  padding:0 clamp(1rem,4vw,3.2rem);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  align-items:center;
+  gap:clamp(.8rem,2.6vw,2.4rem);
+  width:min(100%,1200px);
+  margin:0 auto;
+  padding:0 clamp(.8rem,3vw,2.6rem);
 }
-.pv-brand{
-  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;
-  gap:.28rem;text-align:center;direction:ltr;
+.pv-artstack{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  gap:clamp(.3rem,1vw,.7rem);min-width:0;
+  margin-inline-start:calc(-1 * clamp(.8rem,3vw,2.6rem) - max(0px, (100vw - 1200px) / 2));
 }
-.pv-brand-mark{width:clamp(62px,6.4vw,96px);height:auto;display:block;
-  filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
-.pv-brand-en{
-  margin:.1rem 0 0;font-family:"El Messiri",serif;font-weight:700;
-  font-size:clamp(1.15rem,2.15vw,1.95rem);line-height:1.2;color:#f0c778;
-  text-shadow:0 6px 18px rgba(0,0,0,.55);
+.pv-photo{
+  display:block;width:100%;max-width:min(100%,560px);aspect-ratio:492/468;
+  background:url(../img/hero-teeth-ref.png) left center/contain no-repeat;
 }
-.pv-brand-sub{
-  margin:0;font-family:"Readex Pro",system-ui,sans-serif;font-weight:400;
-  font-size:clamp(.72rem,1.15vw,1.02rem);line-height:1.4;color:#f4e7e0;letter-spacing:.02em;
-}
-.pv-div{
-  flex:0 0 1px;align-self:stretch;min-height:clamp(84px,13vw,140px);
-  background:linear-gradient(180deg,rgba(233,178,73,0),rgba(233,178,73,.85),rgba(233,178,73,0));
-}
+.pv-aligner{display:none}
+
+/* ---------- النص ---------- */
 .pv-txt{
-  flex:1 1 auto;min-width:0;
+  min-width:0;
   display:flex;flex-direction:column;align-items:center;text-align:center;
 }
-
-/* ---------- دكتورة ---------- */
 .pv-eyebrow{
-  display:flex;align-items:center;gap:clamp(.75rem,1.7vw,1.3rem);margin:0;
+  display:flex;align-items:center;gap:clamp(.6rem,1.5vw,1.1rem);margin:0;
   font-family:"El Messiri",serif;font-weight:600;
 }
 .pv-eyebrow::before,.pv-eyebrow::after{
-  content:"";height:1px;width:clamp(48px,7.5vw,130px);
+  content:"";height:1px;width:clamp(36px,5.5vw,104px);
   background:linear-gradient(90deg,rgba(217,168,81,0),var(--pv-gold));
 }
 .pv-eyebrow::after{background:linear-gradient(90deg,var(--pv-gold),rgba(217,168,81,0))}
 .pv-eyebrow span{
-  padding:.4em 1.6em;border-radius:999px;color:#f6dda8;
-  font-size:clamp(.84rem,1.3vw,1.18rem);letter-spacing:.02em;line-height:1.55;
+  padding:.34em 1.5em;border-radius:999px;color:#f6dda8;
+  font-size:clamp(.78rem,1.1vw,1rem);letter-spacing:.02em;line-height:1.55;
   border:1px solid rgba(233,178,73,.75);
-  background:rgba(60,6,26,.55);
+  background:rgba(60,6,26,.5);
   box-shadow:0 10px 26px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);
 }
-
-/* ---------- الاسم ---------- */
 .pv-name{
-  margin:clamp(.45rem,1.3vh,.85rem) 0 0;
+  margin:clamp(.3rem,1vh,.65rem) 0 0;
   font-family:"Baloo Bhaijaan 2","El Messiri",serif;font-weight:700;
-  font-size:clamp(1.9rem,5.4vw,4.6rem);line-height:1.2;color:#fff;
+  font-size:clamp(1.5rem,3.5vw,3rem);line-height:1.24;color:#fff;
   text-shadow:0 14px 44px rgba(0,0,0,.55),0 0 80px rgba(255,255,255,.1);
 }
-
-/* ---------- البيل الفاتح + صورة السنان جواه ---------- */
 .pv-role{
   position:relative;display:inline-flex;align-items:center;justify-content:center;
-  margin:clamp(.6rem,1.7vh,1.05rem) 0 0;
-  padding:.42em 1.5em;border-radius:999px;
+  margin:clamp(.45rem,1.3vh,.85rem) 0 0;
+  padding:.4em 1.4em;border-radius:999px;
   font-family:"El Messiri",serif;font-weight:600;
-  font-size:clamp(.95rem,1.75vw,1.6rem);line-height:1.55;color:#5a0a24;
-  background:linear-gradient(180deg,#fdf1e2 0%,#f3d9c6 46%,#e9c3ad 100%);
-  box-shadow:0 18px 40px -22px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.85);
-  padding-inline-end:calc(1.5em + 2.6em);
+  font-size:clamp(.84rem,1.45vw,1.3rem);line-height:1.55;color:#3d0a18;
+  background:linear-gradient(180deg,#fce7ba,#e8bb6c 46%,#c8923f 100%);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.75);
+  padding-inline-end:calc(1.4em + 2.2em);
 }
 .pv-role-tooth{
-  position:absolute;inset-inline-end:.42em;top:50%;transform:translateY(-50%);
-  display:grid;place-items:center;width:2.6em;height:2.6em;
-  color:#c48f3d;
+  position:absolute;inset-inline-end:.34em;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:2.2em;height:2.2em;color:#6b3f10;
 }
 .pv-role-tooth svg{width:100%;height:100%}
 
-/* ---------- الأربع جمل ---------- */
+/* ---------- الأربع جمل تحت البيل ---------- */
 .pv-feats{
-  position:relative;z-index:3;
   display:flex;align-items:flex-start;justify-content:center;
-  width:min(100% - 2rem,860px);margin:clamp(1.2rem,3.6vh,2.4rem) auto 0;padding:0;list-style:none;
+  width:100%;margin:clamp(.8rem,2.2vh,1.5rem) 0 0;padding:0;list-style:none;
 }
 .pv-feats li{
   flex:1 1 0;min-width:0;
-  display:flex;flex-direction:column;align-items:center;gap:.6em;
-  padding:0 clamp(.4rem,1.1vw,1rem);
+  display:flex;flex-direction:column;align-items:center;gap:.45em;
+  padding:0 clamp(.3rem,.9vw,.8rem);
   font-family:"Readex Pro",system-ui,sans-serif;
-  font-size:clamp(.72rem,1vw,.96rem);line-height:1.65;
-  color:rgba(255,255,255,.9);
+  font-size:clamp(.66rem,.9vw,.88rem);line-height:1.6;
+  color:rgba(255,255,255,.92);
 }
 .pv-feats li+li{border-inline-start:1px solid rgba(217,168,81,.32)}
 .pv-feats .ic{display:flex;color:var(--pv-gold)}
-.pv-feats svg{width:clamp(26px,2.6vw,38px);height:auto}
+.pv-feats svg{width:clamp(22px,2.2vw,32px);height:auto}
 .pv-feats span:last-child{display:block}
 
 /* ---------- آخر سطر ---------- */
 .pv-tag{
-  position:absolute;left:clamp(1.1rem,4vw,3.4rem);bottom:clamp(.9rem,2.4vh,1.7rem);z-index:4;margin:0;
-  display:flex;flex-direction:column;gap:.3rem;
+  position:absolute;left:clamp(1rem,3.6vw,3rem);bottom:clamp(.7rem,2vh,1.4rem);z-index:4;margin:0;
+  display:flex;flex-direction:column;gap:.25rem;
   font-family:"El Messiri",serif;font-weight:500;
-  font-size:clamp(.9rem,1.35vw,1.26rem);line-height:1.5;color:rgba(255,255,255,.95);
+  font-size:clamp(.84rem,1.2vw,1.12rem);line-height:1.5;color:rgba(255,255,255,.96);
   text-shadow:0 6px 24px rgba(0,0,0,.75);
 }
-.pv-flourish{width:clamp(96px,9.5vw,152px);height:auto;color:var(--pv-gold);opacity:.95}
+.pv-flourish{width:clamp(84px,8vw,128px);height:auto;color:var(--pv-gold);opacity:.95}
 
 .pv-sr{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
@@ -154,65 +132,51 @@
 }
 
 /* ---------- الحركة ---------- */
-@keyframes pv-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pv-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pv-fade{from{opacity:0}to{opacity:1}}
-.pv-brand,.pv-div,.pv-eyebrow,.pv-name,.pv-role,.pv-feats li,.pv-tag{
-  animation:pv-rise .9s cubic-bezier(.2,.7,.2,1) both;
-}
-.pv-brand{animation-delay:.06s}
-.pv-div{animation-delay:.18s}
-.pv-eyebrow{animation-delay:.26s}
-.pv-name{animation-delay:.38s}
-.pv-role{animation-delay:.52s}
-.pv-feats li:nth-child(1){animation-delay:.64s}
-.pv-feats li:nth-child(2){animation-delay:.72s}
-.pv-feats li:nth-child(3){animation-delay:.8s}
-.pv-feats li:nth-child(4){animation-delay:.88s}
-.pv-tag{animation-delay:1.02s}
-.pv-photo,.pv-art-face{animation:pv-fade 1.5s ease-out both}
-.pv-art-aligner,.pv-ribbons,.pv-wave{animation:pv-fade 1.3s .15s ease-out both}
+.pv-eyebrow,.pv-name,.pv-role,.pv-feats li,.pv-tag{animation:pv-rise .85s cubic-bezier(.2,.7,.2,1) both}
+.pv-eyebrow{animation-delay:.16s}
+.pv-name{animation-delay:.28s}
+.pv-role{animation-delay:.4s}
+.pv-feats li:nth-child(1){animation-delay:.52s}
+.pv-feats li:nth-child(2){animation-delay:.6s}
+.pv-feats li:nth-child(3){animation-delay:.68s}
+.pv-feats li:nth-child(4){animation-delay:.76s}
+.pv-tag{animation-delay:.9s}
+.pv-photo,.pv-art-face{animation:pv-fade 1.4s ease-out both}
+.pv-ribbons,.pv-wave{animation:pv-fade 1.2s .15s ease-out both}
 @media (prefers-reduced-motion:reduce){
-  .pv-brand,.pv-div,.pv-eyebrow,.pv-name,.pv-role,.pv-feats li,.pv-tag,
-  .pv-photo,.pv-art-face,.pv-art-aligner,.pv-ribbons,.pv-wave{animation:none}
+  .pv-eyebrow,.pv-name,.pv-role,.pv-feats li,.pv-tag,
+  .pv-photo,.pv-art-face,.pv-ribbons,.pv-wave{animation:none}
 }
 
-/* ---------------- الموبايل ---------------- */
+/* ---------------- الموبايل: الصور فوق والنص تحت ---------------- */
 @media (max-width:899px){
-  .pv-hero{min-height:0;padding:.5rem 0 clamp(3.2rem,12vw,4.4rem)}
-  .pv-photo{
-    position:relative;right:auto;top:auto;width:100%;aspect-ratio:16/9;
-    background-size:cover;background-position:70% 32%;
-    -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
-    mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
-    opacity:.9;margin-bottom:-2.2rem;
-  }
-  .pv-art-face{width:56vw;left:-8%;top:2%;opacity:.34}
-  .pv-art-aligner{width:46vw;left:14%;top:9%;opacity:.8}
+  .pv-hero{padding:.4rem 0 clamp(2.2rem,8vw,3rem)}
   .pv-in{
-    flex-direction:column;gap:.85rem;padding:0 1.05rem;
-    margin-top:0;
+    grid-template-columns:1fr;
+    gap:clamp(.4rem,2vw,.9rem);
+    padding:0 .9rem;
   }
-  .pv-brand{flex-direction:row;align-items:center;gap:.6rem;text-align:left}
-  .pv-brand-mark{width:46px}
-  .pv-brand-en{font-size:1.05rem}
-  .pv-brand-sub{font-size:.72rem}
-  .pv-div{
-    width:min(62%,240px);height:1px;min-height:0;align-self:center;
-    background:linear-gradient(90deg,rgba(233,178,73,0),rgba(233,178,73,.85),rgba(233,178,73,0));
+  .pv-artstack{
+    flex-direction:row;align-items:center;justify-content:center;
+    gap:.2rem;width:100%;
   }
-  .pv-eyebrow span{font-size:.8rem;padding:.36em 1.4em}
-  .pv-eyebrow::before,.pv-eyebrow::after{width:clamp(24px,9vw,46px)}
-  .pv-name{font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.3}
-  .pv-role{font-size:clamp(.86rem,3.6vw,1.02rem);padding:.42em 1.2em;
-    padding-inline-end:calc(1.2em + 2.2em)}
-  .pv-role-tooth{width:2.2em;height:2.2em;inset-inline-end:.35em}
-  .pv-feats{flex-wrap:wrap;width:100%;row-gap:clamp(.9rem,3.4vw,1.3rem);
-    margin-top:clamp(1rem,4.4vw,1.4rem);padding:0 1.05rem}
-  .pv-feats li{flex:1 1 46%;font-size:clamp(.7rem,3vw,.82rem)}
+  .pv-photo{width:100%;max-width:none}
+  .pv-artstack{margin-inline-start:calc(-1 * .9rem)}
+  .pv-art-face{width:46vw;left:-12%;top:-4%;opacity:.34}
+  .pv-eyebrow span{font-size:.76rem;padding:.3em 1.25em}
+  .pv-eyebrow::before,.pv-eyebrow::after{width:clamp(20px,7vw,40px)}
+  .pv-name{font-size:clamp(1.3rem,6.2vw,1.95rem);line-height:1.3}
+  .pv-role{font-size:clamp(.76rem,3.2vw,.92rem);padding:.38em 1.05em;
+    padding-inline-end:calc(1.05em + 1.9em)}
+  .pv-role-tooth{width:1.9em;height:1.9em;inset-inline-end:.3em}
+  .pv-feats{flex-wrap:wrap;row-gap:clamp(.7rem,2.8vw,1rem);margin-top:clamp(.7rem,3.2vw,1.1rem)}
+  .pv-feats li{flex:1 1 44%;font-size:clamp(.64rem,2.75vw,.78rem);padding:0 .25rem}
   .pv-feats li+li{border-inline-start:0}
   .pv-feats li:nth-child(even){border-inline-start:1px solid rgba(217,168,81,.28)}
-  .pv-tag{position:static;margin:clamp(1rem,4.4vw,1.4rem) auto 0;align-items:center;text-align:center;
-    font-size:clamp(.82rem,3.3vw,.96rem)}
-  .pv-flourish{width:96px}
-  .pv-wave{height:clamp(70px,18vw,110px)}
+  .pv-tag{position:static;margin:clamp(.8rem,3.6vw,1.2rem) auto 0;align-items:center;text-align:center;
+    font-size:clamp(.78rem,3vw,.92rem)}
+  .pv-flourish{width:88px}
+  .pv-wave{height:clamp(56px,15vw,90px)}
 }
