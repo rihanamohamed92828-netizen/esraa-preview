@@ -397,3 +397,17 @@ body.pv-hasbar .pv-bar{display:none!important}
 .hd-in{direction:ltr}
 .hd .nav{direction:rtl}
 .hd .hd-act{direction:rtl}
+
+/* ---------- الموبايل: كل عناصر الشرايين تبان كاملة جوه الشاشة بدون قص أو سحب ---------- */
+@media (max-width:700px){
+  .pv-secnav-in,.pv-gbar-in,.pv-types-in{
+    flex-wrap:wrap;justify-content:center;align-items:stretch;
+    overflow:visible;padding:.18rem .45rem;
+  }
+  .pv-secnav a,.pv-gtab,.pv-type{
+    flex:0 1 auto;white-space:normal;text-align:center;
+    padding:.42rem .6rem;font-size:.72rem;line-height:1.45;
+  }
+  .pv-secnav a+a,.pv-gtab+.pv-gtab,.pv-type+.pv-type{box-shadow:none}
+  .pv-secnav a.is-on::after{inset-inline:.5rem}
+}
