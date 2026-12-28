@@ -399,7 +399,7 @@ body.pv-hasbar .pv-bar{display:none!important}
 .hd .hd-act{direction:rtl}
 
 /* ---------- الموبايل: كل عناصر الشرايين تبان كاملة جوه الشاشة بدون قص أو سحب ---------- */
-@media (max-width:700px){
+@media (max-width:1100px){
   .pv-secnav-in,.pv-gbar-in,.pv-types-in{
     flex-wrap:wrap;justify-content:center;align-items:stretch;
     overflow:visible;padding:.18rem .45rem;
@@ -410,4 +410,11 @@ body.pv-hasbar .pv-bar{display:none!important}
   }
   .pv-secnav a+a,.pv-gtab+.pv-gtab,.pv-type+.pv-type{box-shadow:none}
   .pv-secnav a.is-on::after{inset-inline:.5rem}
+}
+
+/* كل الشرايين: لفّ مرن دايمًا، عشان مايحصلش قص ولا سكرول أفقي على أي عرض */
+.pv-secnav-in,.pv-gbar-in,.pv-types-in{flex-wrap:wrap;justify-content:center;overflow:visible}
+@media (min-width:1101px){
+  .pv-gtab,.pv-type{padding:.56rem .6rem;font-size:.72rem}
+  .pv-secnav a{padding:.54rem .72rem;font-size:.76rem}
 }
