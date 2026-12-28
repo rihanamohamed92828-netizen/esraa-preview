@@ -394,3 +394,82 @@
     }, true);
   });
 })();
+
+/* =========================================================
+   الغلاف الجديد: لوجو إنجليزي + زرار الرئيسية + ترتيب البار
+   ========================================================= */
+(function () {
+  var hd = document.querySelector('header.hd') || document.querySelector('.hd');
+  if (!hd) return;
+
+  var name = hd.querySelector('.brand-name');
+  var sub = hd.querySelector('.brand-sub');
+  if (name) {
+    name.setAttribute('data-ar', 'Esraa Sabrah');
+    name.setAttribute('data-en', 'Esraa Sabrah');
+    name.textContent = 'Esraa Sabrah';
+    name.classList.add('pv-brand-en');
+  }
+  if (sub) {
+    sub.setAttribute('data-ar', 'Orthodontist');
+    sub.setAttribute('data-en', 'Orthodontist');
+    sub.textContent = 'Orthodontist';
+  }
+
+  var nav = hd.querySelector('.nav');
+  if (nav && !nav.querySelector('.pv-home')) {
+    var home = document.createElement('a');
+    home.className = 'pv-home';
+    var brand = hd.querySelector('.brand');
+    home.href = (brand && brand.getAttribute('href')) || './';
+    home.setAttribute('data-ar', 'الرئيسية');
+    home.setAttribute('data-en', 'Home');
+    home.setAttribute('aria-label', 'الرئيسية');
+    home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 3.8l8 6.6"/><path d="M6.2 9.6V19a1.2 1.2 0 0 0 1.2 1.2h3.1v-4.3h3v4.3h3.1A1.2 1.2 0 0 0 17.8 19V9.6"/></svg><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>';
+    nav.insertBefore(home, nav.firstChild);
+  }
+
+  if (nav) {
+    var want = ['الرئيسية', 'عن الطبيبة', 'الخدمات', 'المشكلات', 'رحلة العلاج', 'معرض الصور', 'أسئلة', 'تواصل'];
+    var links = [].slice.call(nav.children);
+    links.sort(function (a, b) {
+      var ia = want.indexOf((a.getAttribute('data-ar') || '').trim());
+      var ib = want.indexOf((b.getAttribute('data-ar') || '').trim());
+      if (ia < 0) ia = 99;
+      if (ib < 0) ib = 99;
+      return ia - ib;
+    });
+    links.forEach(function (l) { nav.appendChild(l); });
+  }
+
+  var tag = document.querySelector('.pv-tag span');
+  if (tag) {
+    tag.setAttribute('data-ar', 'لابستامه أجمل .. مدى الحياة');
+    tag.setAttribute('data-en', 'For a more beautiful smile .. for life');
+    tag.textContent = 'لابستامه أجمل .. مدى الحياة';
+  }
+})();
+
+  /* على الموبايل: البار بيتزحلق أفقي بدل ما الكلام يلزق في بعضه */
+  (function () {
+    var nav = document.querySelector('.hd .nav');
+    if (!nav) return;
+    function fit() {
+      var small = window.innerWidth <= 899;
+      var set = function (el, prop, val) {
+        if (small) el.style.setProperty(prop, val, 'important');
+        else el.style.removeProperty(prop);
+      };
+      set(nav, 'gap', '.5rem');
+      set(nav, 'justify-content', 'flex-start');
+      set(nav, 'flex-wrap', 'nowrap');
+      set(nav, 'overflow-x', 'auto');
+      [].forEach.call(nav.children, function (a) {
+        set(a, 'flex', '0 0 auto');
+        set(a, 'padding-inline', '.12rem');
+        set(a, 'margin-inline', '.14rem');
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();

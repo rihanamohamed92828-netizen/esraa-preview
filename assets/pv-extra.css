@@ -320,3 +320,29 @@ main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + v
   .pv-gtab{font-size:.76rem;padding:.36em .82em}
   .pv-gitems{grid-template-columns:1fr}
 }
+
+/* ---------- الغلاف: لوجو إنجليزي + زرار الرئيسية ---------- */
+.hd .brand-name.pv-brand-en{font-family:"El Messiri",serif;font-weight:700;letter-spacing:.01em}
+.hd .brand{position:relative}
+.hd .brand::after{
+  content:"";position:absolute;inset-inline-end:-.85rem;top:50%;transform:translateY(-50%);
+  width:1px;height:26px;background:linear-gradient(180deg,rgba(233,178,73,0),rgba(233,178,73,.55),rgba(233,178,73,0));
+}
+@media (max-width:899px){.hd .brand::after{display:none}}
+.pv-home{
+  display:inline-flex;align-items:center;gap:.4rem;flex:none;white-space:nowrap;
+  padding:.34em 1.05em;border-radius:999px;text-decoration:none;font-weight:700;
+  color:#f7dc9f;border:1px solid rgba(233,178,73,.55);background:rgba(233,178,73,.08);
+  transition:background .25s,color .25s,border-color .25s;
+}
+.pv-home svg{width:15px;height:15px;flex:none}
+.pv-home:hover{color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851);border-color:transparent}
+@media (max-width:899px){
+  .hd .nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    gap:.55rem!important;justify-content:flex-start!important;flex-wrap:nowrap!important;
+    padding-inline:0!important}
+  .hd .nav::-webkit-scrollbar{display:none}
+  .hd .nav a{flex:0 0 auto!important;padding-inline:.15rem!important}
+  .pv-home{padding:.3em .8em;font-size:.68rem}
+  .pv-home svg{width:13px;height:13px}
+}
