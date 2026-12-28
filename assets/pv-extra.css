@@ -100,3 +100,72 @@ body.journey-page .jr-card{padding-block:1.15rem}
 
 /* ---------- the hero name reads as one word ---------- */
 .pv-name .pv-ale{margin-inline-end:-.085em}
+
+
+/* =========================================================
+   2. رحلة العلاج: حاجات تشد النظر من غير ما تتغير أي كلمة
+   ========================================================= */
+@keyframes jrRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+body.journey-page .jc-grid{row-gap:.7rem}
+body.journey-page .jr-card.jc-card{
+  background:linear-gradient(158deg,rgba(233,178,73,.075),rgba(233,178,73,.015) 55%,rgba(0,0,0,.28));
+  border-color:rgba(233,178,73,.24);
+  box-shadow:0 26px 60px -52px rgba(0,0,0,1);
+  transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+body.journey-page .jr-card.jc-card::before{
+  content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#f7dc9f,rgba(217,168,81,.18));
+  opacity:.8;
+}
+body.journey-page .jr-card.jc-card:hover{
+  border-color:rgba(233,178,73,.45);transform:translateY(-3px);
+  box-shadow:0 34px 66px -46px rgba(0,0,0,1),0 0 0 1px rgba(233,178,73,.14) inset;
+}
+body.journey-page .jc-num{
+  display:grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;
+  border-radius:999px;font-size:.68rem!important;font-weight:700;line-height:1;
+  color:#3d0a18;background:linear-gradient(180deg,#fbe6bd,#d9a851);
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.95);
+}
+body.journey-page .jr-card.jc-card .jr-ico{
+  width:32px;height:32px;border-radius:50%!important;
+  border:1px solid rgba(233,178,73,.34)!important;
+  background:radial-gradient(circle at 50% 32%,rgba(233,178,73,.24),rgba(233,178,73,.03) 72%)!important;
+  color:#f0c986;transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+body.journey-page .jr-card.jc-card:hover .jr-ico{
+  transform:scale(1.09);box-shadow:0 0 22px -8px rgba(233,178,73,.75);
+}
+body.journey-page .jr-card.jc-card .jr-d::first-line{color:#fff;font-weight:600}
+
+
+@media (prefers-reduced-motion:reduce){
+  body.journey-page .jr-card.jc-card:hover{transform:none}
+}
+
+/* حركة خفيفة على رقم الخطوة والأيقونة: بتلفت النظر من غير ما تخفي أي كلام */
+@keyframes jrPulse{0%,100%{box-shadow:0 8px 18px -12px rgba(0,0,0,.95)}50%{box-shadow:0 8px 22px -10px rgba(233,178,73,.55)}}
+body.journey-page .jc-num{animation:jrPulse 4.6s ease-in-out infinite}
+body.journey-page .jr-card.jc-card:nth-child(2n) .jc-num{animation-delay:-1.5s}
+body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){
+  body.journey-page .jc-num{animation:none}
+}
+
+/* ---------- معرض الحالات: سهم رجوع + نقط لكل حالة ---------- */
+.cases-card .cases-btn[data-cases-prev]{display:grid}
+.cases-card .cases-mid{flex-direction:row;align-items:center;gap:.55rem;min-width:auto}
+.cases-card .cases-dots{display:inline-flex;align-items:center;gap:.4rem}
+.cases-card .cases-dot{width:8px;height:8px;background:rgba(233,178,73,.26)}
+.cases-card .cases-dot.is-on{background:#e9b249;transform:scale(1.15)}
+@media (max-width:560px){
+  .cases-card .cases-bar{gap:.7rem}
+  .cases-card .cases-mid{gap:.4rem}
+  .cases-card .cases-dot{width:7px;height:7px}
+}
+
+/* سهم فتح الحالة: بعيد عن حرف الكارت شوية عشان مايتقطعش */
+.cases-card .case-slide .case-open{left:1.05rem;bottom:1.05rem}
+@media (max-width:520px){.cases-card .case-slide .case-open{left:.8rem;bottom:.8rem;width:32px;height:32px}}

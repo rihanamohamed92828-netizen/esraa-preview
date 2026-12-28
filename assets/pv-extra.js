@@ -108,3 +108,4 @@
   wrap();
   new MutationObserver(wrap).observe(n, { childList: true, characterData: true, subtree: true });
 })();
+
