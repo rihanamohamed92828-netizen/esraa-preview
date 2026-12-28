@@ -97,3 +97,6 @@ body.journey-page .jr-card{padding-block:1.15rem}
 }
 @media (max-width:899px){.hd a.brand .brand-mark{width:34px!important;height:34px!important}}
 .brand{gap:.55rem}
+
+/* ---------- the hero name reads as one word ---------- */
+.pv-name .pv-ale{margin-inline-end:-.085em}

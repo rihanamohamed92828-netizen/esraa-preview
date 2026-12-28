@@ -90,3 +90,21 @@
     else go();
   });
 })();
+
+/* keep the hero name tightened even after the AR/EN switch rewrites it */
+(function () {
+  var n = document.querySelector('.pv-name');
+  if (!n) return;
+  function wrap() {
+    if (n.querySelector('.pv-ale')) return;
+    var t = n.textContent;
+    if (!t || t.charCodeAt(0) !== 0x625) return;
+    var sp = document.createElement('span');
+    sp.className = 'pv-ale';
+    sp.textContent = t.charAt(0);
+    n.textContent = t.slice(1);
+    n.insertBefore(sp, n.firstChild);
+  }
+  wrap();
+  new MutationObserver(wrap).observe(n, { childList: true, characterData: true, subtree: true });
+})();
