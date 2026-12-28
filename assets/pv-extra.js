@@ -109,3 +109,86 @@
   new MutationObserver(wrap).observe(n, { childList: true, characterData: true, subtree: true });
 })();
 
+
+/* =========================================================
+   البار التاني: أقسام الصفحة اللي انت فيها، وتنقّل جوّاها
+   ========================================================= */
+(function () {
+  var main = document.querySelector('main') || document.getElementById('main');
+  if (!main) return;
+  var isEn = function () { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en'; };
+  var h1 = document.querySelector('main h1');
+  var h1txt = h1 ? (h1.getAttribute('data-ar') || h1.textContent || '').trim() : '';
+  var secs = [].filter.call(main.querySelectorAll('section[id], article[id]'), function (s) {
+    if (s.closest('.hero, .hd, .pv-bar, .pv-secnav, .page-head')) return false;
+    var h = s.querySelector('h2, h3');
+    if (!h) return false;
+    var t = (h.getAttribute('data-ar') || h.textContent || '').trim();
+    if (t.replace(/\s+/g, '') === h1txt.replace(/\s+/g, '')) return false;
+    if (/^د\.?\s/.test(t) || t.indexOf('إسراء') !== -1) return false;
+    return t.length > 1 && t.length < 48;
+  });
+  /* لو فيه حاوية جواها عناصر تانية، الحاوية نفسها مش قسم */
+  secs = secs.filter(function (s) {
+    return !secs.some(function (o) { return o !== s && s.contains(o); });
+  });
+  if (secs.length < 2) return;
+
+  var nav = document.createElement('nav');
+  nav.className = 'pv-secnav';
+  nav.setAttribute('aria-label', 'أقسام الصفحة');
+  var box = document.createElement('div');
+  box.className = 'pv-secnav-in';
+  var links = [];
+  secs.forEach(function (s) {
+    var h = s.querySelector('h2, h3');
+    var ar = (h.getAttribute('data-ar') || h.textContent || '').trim();
+    var en = (h.getAttribute('data-en') || ar).trim();
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('data-ar', ar);
+    a.setAttribute('data-en', en);
+    a.textContent = isEn() ? en : ar;
+    box.appendChild(a);
+    links.push({ a: a, s: s });
+  });
+  nav.appendChild(box);
+
+  var onHome = !!document.querySelector('.hero');
+  if (onHome) nav.classList.add('pv-secnav-late');
+
+  var hd = document.querySelector('header.hd') || document.querySelector('.hd');
+  if (hd && hd.parentNode) hd.parentNode.insertBefore(nav, hd.nextSibling);
+  else document.body.insertBefore(nav, document.body.firstChild);
+
+  function sync() {
+    var hdEl = document.querySelector('header.hd') || document.querySelector('.hd');
+    var hdFixed = hdEl ? getComputedStyle(hdEl).position === 'fixed' : false;
+    document.documentElement.style.setProperty('--pv-hdtop', (hdFixed ? Math.round(hdEl.getBoundingClientRect().height) : 0) + 'px');
+    var h = nav.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--pv-secnavh', Math.round(h) + 'px');
+    var bar = document.querySelector('.pv-bar');
+    document.documentElement.style.setProperty('--pv-barh', bar ? Math.round(bar.getBoundingClientRect().height) + 'px' : '0px');
+  }
+  sync();
+  window.addEventListener('resize', sync);
+  setTimeout(sync, 400);
+
+  if (onHome) {
+    var tick = function () {
+      nav.classList.toggle('is-shown', window.scrollY > 420);
+    };
+    tick();
+    window.addEventListener('scroll', tick, { passive: true });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.a.classList.toggle('is-on', l.s === e.target); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+})();
