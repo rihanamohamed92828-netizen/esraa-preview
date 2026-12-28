@@ -456,25 +456,16 @@
     sub.textContent = 'Orthodontist';
   }
 
+  /* ترتيب البار زي اللايف: عن الطبيبة، رحلة العلاج، الخدمات، المشكلات، أسئلة */
   var nav = hd.querySelector('.nav');
-  if (nav && !nav.querySelector('.pv-home')) {
-    var home = document.createElement('a');
-    home.className = 'pv-home';
-    var brand = hd.querySelector('.brand');
-    home.href = (brand && brand.getAttribute('href')) || './';
-    home.setAttribute('data-ar', 'الرئيسية');
-    home.setAttribute('data-en', 'Home');
-    home.setAttribute('aria-label', 'الرئيسية');
-    home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 3.8l8 6.6"/><path d="M6.2 9.6V19a1.2 1.2 0 0 0 1.2 1.2h3.1v-4.3h3v4.3h3.1A1.2 1.2 0 0 0 17.8 19V9.6"/></svg><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>';
-    nav.insertBefore(home, nav.firstChild);
-  }
-
   if (nav) {
-    var want = ['الرئيسية', 'عن الطبيبة', 'الخدمات', 'المشكلات', 'رحلة العلاج', 'معرض الصور', 'أسئلة', 'تواصل'];
+    var home = nav.querySelector('.pv-home');
+    if (home) home.parentNode.removeChild(home);
+    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة', 'معرض الصور', 'تواصل'];
     var links = [].slice.call(nav.children);
     links.sort(function (a, b) {
-      var ia = want.indexOf((a.getAttribute('data-ar') || '').trim());
-      var ib = want.indexOf((b.getAttribute('data-ar') || '').trim());
+      var ia = want.indexOf((a.getAttribute('data-ar') || a.textContent || '').trim());
+      var ib = want.indexOf((b.getAttribute('data-ar') || b.textContent || '').trim());
       if (ia < 0) ia = 99;
       if (ib < 0) ib = 99;
       return ia - ib;
