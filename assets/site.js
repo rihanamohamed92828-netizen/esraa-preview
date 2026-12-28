@@ -3,6 +3,11 @@
 
   var root = document.documentElement;
   var KEY = "esraa-lang";
+  var PV_BASE = (function () {
+    var s = document.currentScript || document.querySelector('script[src*="site.js"]');
+    var p = s ? s.getAttribute("src") : "assets/site.js";
+    return p.replace(/assets\/site\.js.*$/, "");
+  })();
 
   /* ---------- language ---------- */
   /* the booking calendar re-renders on a language switch; empty until the page's form is wired */
@@ -30,6 +35,7 @@
 
     try { localStorage.setItem(KEY, ar ? "ar" : "en"); } catch (e) {}
     bookRefresh();
+    try { document.dispatchEvent(new CustomEvent("pv:lang")); } catch (e) {}
   }
 
   var saved = "ar";
@@ -377,7 +383,7 @@
   renderDays();
   renderSlots();
 
-  fetch("/api/data", { credentials: "same-origin" })
+  fetch(PV_BASE + "api/data.json", { credentials: "same-origin" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || !d.ok) { setUnavailable(true); return; }
@@ -452,7 +458,7 @@
     state.busy = true;
     if (submitBtn) { submitBtn.disabled = true; submitBtn.classList.add("busy"); }
 
-    fetch("/api/book", {
+    fetch(PV_BASE + "api/book.json", {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
@@ -463,6 +469,16 @@
         state.busy = false;
         if (submitBtn) { submitBtn.disabled = false; submitBtn.classList.remove("busy"); }
         if (!d || !d.ok) {
+          if (window.PV_PREVIEW !== false && (!d || d.error === "server")) {
+            renderDone();
+            form.querySelector(".book-steps").hidden = true;
+            done.hidden = false;
+            var pv0 = document.getElementById("pvPreviewNote");
+            if (!pv0) { pv0 = document.createElement("p"); pv0.id = "pvPreviewNote"; pv0.className = "pv-preview-note"; done.appendChild(pv0); }
+            pv0.textContent = isAr() ? "دي نسخة معاينة للموقع. الحجز الحقيقي بيتم من الموقع الرسمي." : "This is a site preview. Real bookings are taken on the official site.";
+            done.scrollIntoView({ block: "center", behavior: "smooth" });
+            return;
+          }
           var map = {
             taken: ["الوقت ده اتحجز قبل كده. اختار وقت تاني.", "That time was just taken. Please pick another."],
             closed: ["الوقت ده مش متاح. اختار وقت تاني.", "That time is not available. Please pick another."],
@@ -473,7 +489,7 @@
           var m = map[d && d.error] || ["حصلت مشكلة. جرّب تاني.", "Something went wrong. Please try again."];
           err.textContent = isAr() ? m[0] : m[1];
           err.hidden = false;
-          fetch("/api/data", { credentials: "same-origin" })
+          fetch(PV_BASE + "api/data.json", { credentials: "same-origin" })
             .then(function (r) { return r.json(); })
             .then(function (fresh) {
               if (fresh && fresh.ok) {
@@ -491,7 +507,7 @@
         form.querySelector(".book-steps").hidden = true;
         done.hidden = false;
         done.scrollIntoView({ block: "center", behavior: "smooth" });
-        fetch("/api/data", { credentials: "same-origin" })
+        fetch(PV_BASE + "api/data.json", { credentials: "same-origin" })
           .then(function (r) { return r.json(); })
           .then(function (fresh) { if (fresh && fresh.ok) { CLINIC.taken = fresh.taken || []; } })
           .catch(function () {});
@@ -499,6 +515,23 @@
       .catch(function () {
         state.busy = false;
         if (submitBtn) { submitBtn.disabled = false; submitBtn.classList.remove("busy"); }
+        if (window.PV_PREVIEW !== false) {
+          renderDone();
+          form.querySelector(".book-steps").hidden = true;
+          done.hidden = false;
+          var pv = document.getElementById("pvPreviewNote");
+          if (!pv) {
+            pv = document.createElement("p");
+            pv.id = "pvPreviewNote";
+            pv.className = "pv-preview-note";
+            done.appendChild(pv);
+          }
+          pv.textContent = isAr()
+            ? "دي نسخة معاينة للموقع. الحجز الحقيقي بيتم من الموقع الرسمي."
+            : "This is a site preview. Real bookings are taken on the official site.";
+          done.scrollIntoView({ block: "center", behavior: "smooth" });
+          return;
+        }
         err.textContent = isAr() ? "مش قادر أوصل للعيادة دلوقتي. جرّب تاني." : "Could not reach the clinic right now. Please try again.";
         err.hidden = false;
       });
@@ -517,7 +550,7 @@
     form.scrollIntoView({ block: "start", behavior: "smooth" });
   });
 
-  bookRefresh = function () { renderDays(); renderDone(); };
+  bookRefresh = function () { renderDays(); renderSlots(); renderDone(); };
 
   }
 
@@ -831,7 +864,7 @@
     show(0);
 
     /* cases added from the panel land here without a rebuild; the two in the page stay as they are */
-    fetch("/api/cases", { cache: "no-store" })
+    fetch(PV_BASE + "api/cases.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.cases || !d.cases.length) return;
@@ -1261,6 +1294,15 @@
       var mo = new MutationObserver(sync);
       steps.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ["class"] }); });
     }
+    document.addEventListener("pv:lang", function () {
+      var e2 = document.documentElement.lang === "en";
+      var l2 = e2 ? ["Day", "Time", "Your details"] : ["اليوم", "الوقت", "بياناتك"];
+      var n2 = e2 ? ["1", "2", "3"] : ["١", "٢", "٣"];
+      Array.prototype.forEach.call(rail.children, function (li, i) {
+        li.innerHTML = '<span class="brn">' + n2[i] + '</span><span class="brt">' + l2[i] + "</span>";
+      });
+      sync();
+    });
     sync();
   })();
 

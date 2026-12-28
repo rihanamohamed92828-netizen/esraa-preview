@@ -551,3 +551,17 @@
   window.addEventListener('resize', measure);
   setTimeout(measure, 400);
 })();
+
+/* pv-langsync: bars, group cards and the gallery slider follow the page language */
+(function () {
+  function apply() {
+    var en = document.documentElement.lang === "en";
+    var sel = ".pv-secnav [data-ar],.pv-bar [data-ar],.pv-ghead [data-ar],.pv-gmore [data-ar],.pv-glist [data-ar],.pv-slider [data-ar],.pv-home [data-ar],.pv-sld [data-ar]";
+    document.querySelectorAll(sel).forEach(function (el) {
+      var v = el.getAttribute(en ? "data-en" : "data-ar");
+      if (v !== null) el.textContent = v;
+    });
+  }
+  document.addEventListener("pv:lang", apply);
+  setTimeout(apply, 0); setTimeout(apply, 400); setTimeout(apply, 1200);
+})();

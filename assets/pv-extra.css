@@ -418,3 +418,6 @@ body.pv-hasbar .pv-bar{display:none!important}
   .pv-gtab,.pv-type{padding:.56rem .6rem;font-size:.72rem}
   .pv-secnav a{padding:.54rem .72rem;font-size:.76rem}
 }
+
+/* preview: the static build has no booking server */
+.pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}
