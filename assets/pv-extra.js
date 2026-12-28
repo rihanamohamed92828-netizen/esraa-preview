@@ -164,15 +164,28 @@
   function sync() {
     var hdEl = document.querySelector('header.hd') || document.querySelector('.hd');
     var hdFixed = hdEl ? getComputedStyle(hdEl).position === 'fixed' : false;
-    document.documentElement.style.setProperty('--pv-hdtop', (hdFixed ? Math.round(hdEl.getBoundingClientRect().height) : 0) + 'px');
+    var hdH = hdEl ? Math.round(hdEl.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--pv-hdtop', (hdFixed ? hdH : 0) + 'px');
+    document.documentElement.classList.toggle('pv-hd-static', !hdFixed);
     var h = nav.getBoundingClientRect().height;
     document.documentElement.style.setProperty('--pv-secnavh', Math.round(h) + 'px');
     var bar = document.querySelector('.pv-bar');
-    document.documentElement.style.setProperty('--pv-barh', bar ? Math.round(bar.getBoundingClientRect().height) + 'px' : '0px');
+    var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--pv-barh', barH + 'px');
+    document.documentElement.style.setProperty('--pv-bars', Math.round(h) + barH + 'px');
   }
   sync();
   window.addEventListener('resize', sync);
   setTimeout(sync, 400);
+
+  /* البارين يظهروا بعد ما الهيدر الساكن يختفي */
+  function past() {
+    var hdEl = document.querySelector('header.hd') || document.querySelector('.hd');
+    var hdH = hdEl ? Math.round(hdEl.getBoundingClientRect().height) : 0;
+    document.documentElement.classList.toggle('pv-past', window.scrollY > Math.max(hdH - 2, 24));
+  }
+  past();
+  window.addEventListener('scroll', past, { passive: true });
 
   if (onHome) {
     var tick = function () {
@@ -191,4 +204,95 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     secs.forEach(function (s) { io.observe(s); });
   }
+})();
+
+/* =========================================================
+   الهيدر في الموقع ساكن: البارين الثابتين يظهروا بعد ما يختفي
+   ========================================================= */
+(function () {
+  var root = document.documentElement;
+  function hdEl() { return document.querySelector('header.hd') || document.querySelector('.hd'); }
+  function sync() {
+    var hd = hdEl();
+    var fixed = hd ? getComputedStyle(hd).position === 'fixed' : false;
+    var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+    root.classList.toggle('pv-hd-static', !fixed);
+    root.style.setProperty('--pv-hdtop', (fixed ? h : 0) + 'px');
+    root.classList.toggle('pv-past', window.scrollY > Math.max(h - 2, 24));
+  }
+  function tick() {
+    var hd = hdEl();
+    var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+    root.classList.toggle('pv-past', window.scrollY > Math.max(h - 2, 24));
+  }
+  sync();
+  setTimeout(sync, 300);
+  window.addEventListener('resize', sync);
+  window.addEventListener('scroll', tick, { passive: true });
+})();
+
+/* =========================================================
+   بار مجموعات الخدمات / المشكلات: تدوس مجموعة تشوف حالاتها
+   ========================================================= */
+(function () {
+  var meta = document.querySelector('meta[name="pv-assets"]');
+  if (!meta) return;
+  var assets = meta.getAttribute('content');
+  var path = location.pathname;
+  var sec = /\/services\/$/.test(path) ? 'services' : (/\/problems\/$/.test(path) ? 'problems' : null);
+  if (!sec) return;
+  var isEn = function () { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en'; };
+
+  fetch(assets + 'groups.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var groups = d[sec] || [];
+      if (!groups.length) return;
+      var head = document.querySelector('main .page-head') || document.querySelector('main section');
+      if (!head) return;
+
+      var wrap = document.createElement('section');
+      wrap.className = 'pv-groups';
+      var tabs = document.createElement('div');
+      tabs.className = 'pv-gtabs';
+      tabs.setAttribute('role', 'tablist');
+      var panel = document.createElement('div');
+      panel.className = 'pv-gpanel';
+      wrap.appendChild(tabs);
+      wrap.appendChild(panel);
+
+      function show(i) {
+        [].forEach.call(tabs.children, function (b, n) {
+          b.classList.toggle('is-on', n === i);
+          b.setAttribute('aria-selected', n === i ? 'true' : 'false');
+        });
+        var g = groups[i];
+        var html = '<div class="pv-ghead"><h3 data-ar="' + g.name + '" data-en="' + g.name_en + '">' +
+          (isEn() ? g.name_en : g.name) + '</h3>' +
+          '<a class="pv-gmore" href="' + g.slug + '/"><span data-ar="صفحة المجموعة" data-en="Group page">صفحة المجموعة</span>' +
+          ' <span aria-hidden="true">&larr;</span></a></div><div class="pv-gitems">';
+        g.items.forEach(function (it) {
+          html += '<a class="pv-gitem" href="' + g.slug + '/' + it.slug + '/">' +
+            '<span data-ar="' + it.name + '" data-en="' + it.name_en + '">' + (isEn() ? it.name_en : it.name) + '</span>' +
+            '<span class="pv-gitem-a" aria-hidden="true">&larr;</span></a>';
+        });
+        panel.innerHTML = html + '</div>';
+      }
+
+      groups.forEach(function (g, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pv-gtab';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('data-ar', g.name);
+        b.setAttribute('data-en', g.name_en);
+        b.textContent = isEn() ? g.name_en : g.name;
+        b.addEventListener('click', function () { show(i); });
+        tabs.appendChild(b);
+      });
+
+      head.parentNode.insertBefore(wrap, head.nextSibling);
+      show(0);
+    })
+    .catch(function () {});
 })();

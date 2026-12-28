@@ -216,7 +216,7 @@ body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
 
 /* ---------- البار التاني: أقسام الصفحة الحالية ---------- */
 .pv-secnav{
-  position:sticky;top:var(--pv-hdtop,var(--hd-h,71px));z-index:43;
+  position:fixed;inset-inline:0;top:var(--pv-hdtop,0px);z-index:43;
   background:rgba(18,7,10,.86);
   -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
   border-bottom:1px solid rgba(233,178,73,.14);
@@ -237,12 +237,59 @@ body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
 
 /* على الرئيسية: بيظهر بعد ما تسيبي الهيرو، عشان مايتحطش فوق صورة الغلاف */
 .pv-secnav-late{
-  position:fixed;inset-inline:0;top:var(--hd-h,71px);transform:translateY(-130%);
+  position:fixed;inset-inline:0;top:var(--pv-hdtop,0px);transform:translateY(-130%);
   transition:transform .38s var(--ease);pointer-events:none;
 }
 .pv-secnav-late.is-shown{transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.pv-secnav-late{transition:none}}
 
 /* البار بتاع الخدمات/المشكلات يقعد تحت البار التاني */
-.pv-bar{top:calc(var(--pv-hdtop,var(--hd-h,71px)) + var(--pv-secnavh,0px))!important}
-main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,var(--hd-h,71px)) + var(--pv-secnavh,0px) + var(--pv-barh,0px) + 10px)}
+.pv-bar{position:fixed!important;inset-inline:0;top:calc(var(--pv-hdtop,0px) + var(--pv-secnavh,0px))!important;z-index:42}
+body{padding-top:calc(var(--hd-h,71px) + var(--pv-bars,0px))}
+/* الهيدر في الموقع ساكن (بيطلع مع السكرول) فمش بنحجزله مساحة فوق،
+   والبارين بينزلوا من فوق أول ما الهيدر يختفي - كده مايتحطوش فوق اللوجو */
+html.pv-hd-static body{padding-top:0}
+html.pv-hd-static .pv-bar,
+html.pv-hd-static .pv-secnav:not(.pv-secnav-late){
+  transform:translateY(-170%);transition:transform .34s var(--ease);
+}
+html.pv-hd-static.pv-past .pv-bar,
+html.pv-hd-static.pv-past .pv-secnav:not(.pv-secnav-late){transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.pv-hd-static .pv-bar,html.pv-hd-static .pv-secnav:not(.pv-secnav-late){transition:none}
+}
+main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + var(--pv-secnavh,0px) + var(--pv-barh,0px) + 12px)}
+
+/* ---------- بار مجموعات الخدمات/المشكلات + حالات المجموعة ---------- */
+.pv-groups{max-width:var(--maxw);margin-inline:auto;padding:.9rem var(--gut) .2rem;opacity:1!important;transform:none!important;position:relative;z-index:2}
+.pv-gtabs{
+  display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  padding-bottom:.5rem;border-bottom:1px solid rgba(233,178,73,.18);
+}
+.pv-gtabs::-webkit-scrollbar{display:none}
+.pv-gtab{
+  flex:none;cursor:pointer;padding:.4em .95em;border-radius:999px;font:700 .8rem/1.6 var(--text);
+  color:rgba(246,237,234,.76);background:rgba(233,178,73,.06);
+  border:1px solid rgba(233,178,73,.24);transition:color .25s,border-color .25s,background .25s;
+}
+.pv-gtab:hover{color:#ffd98a;border-color:rgba(233,178,73,.5)}
+.pv-gtab.is-on{color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851);border-color:transparent}
+.pv-gpanel{padding-top:.85rem}
+.pv-ghead{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.6rem}
+.pv-ghead h3{margin:0;font-size:clamp(1rem,1.6vw,1.2rem);color:#f7efe7}
+.pv-gmore{font-size:.78rem;font-weight:700;color:#e9b249;text-decoration:none;white-space:nowrap}
+.pv-gmore:hover{color:#ffd98a}
+.pv-gitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.5rem}
+.pv-gitem{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.62rem .8rem;border-radius:12px;text-decoration:none;
+  color:rgba(246,237,234,.9);font-size:.84rem;font-weight:600;
+  border:1px solid rgba(246,237,234,.12);background:rgba(255,255,255,.02);
+  transition:border-color .25s,color .25s,background .25s,transform .25s;
+}
+.pv-gitem:hover{color:#ffd98a;border-color:rgba(233,178,73,.45);background:rgba(233,178,73,.07);transform:translateY(-2px)}
+.pv-gitem-a{color:rgba(233,178,73,.7);font-size:.8rem}
+@media (max-width:640px){
+  .pv-gtab{font-size:.76rem;padding:.36em .82em}
+  .pv-gitems{grid-template-columns:1fr}
+}
