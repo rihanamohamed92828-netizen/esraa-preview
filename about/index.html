@@ -275,5 +275,19 @@ body{padding-top:63px!important}
 <script src="../assets/motion2.js" defer></script>
 <script src="../assets/pv-extra.js?v=20261230a" defer></script>
 <script src="../assets/pv-overrides.js" defer></script>
+<script id="about-subnav">(function(){
+function run(){
+  var bar=document.querySelector('.subnav'); if(!bar) return;
+  var box=bar.querySelector('.subnav-in'); if(!box) return;
+  if(!box.children.length){
+    box.innerHTML='<a href="#experience">الخبرات المهنية</a><a href="#conditions">المهارات التخصصية</a>';
+  }
+  var hd=document.querySelector('.hd');
+  bar.style.setProperty('top',(hd?hd.getBoundingClientRect().height:63)+'px','important');
+  bar.style.setProperty('display','block','important');
+  bar.classList.add('open');
+}
+if(document.readyState!=='loading') setTimeout(run,300); else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300);});
+})();</script>
 </body>
 </html>

@@ -204,5 +204,75 @@
     .catch(function(e){ listEl.innerHTML = '<p class="st bad">مش لاقي قائمة الخدمات: ' + e.message + '</p>'; });
 })();
 </script>
+<style>
+.grp-row{display:grid;grid-template-columns:64px 1fr;gap:.5rem .7rem;align-items:center;padding:.7rem;border:1px solid rgba(233,195,196,.14);border-radius:14px;margin-bottom:.6rem;background:rgba(255,255,255,.02)}
+.grp-pic{width:64px;height:64px;border-radius:12px;background-size:cover;background-position:center;border:1px solid rgba(233,195,196,.18)}
+.grp-nm{font-weight:600;font-size:.95rem}
+.grp-row input[type=file],.grp-row input[type=url]{grid-column:1/-1}
+</style>
+
+<h2>٣) صور كروت الخدمات والمشكلات</h2>
+<p class="hint">دي الصورة اللي بتظهر جنب اسم المجموعة في صفحة الخدمات أو المشكلات. ارفعي صورة من جهازك أو حطي لينك، واضغطي «حفظ الصورة».</p>
+<div id="grpList" class="list">جاري التحميل…</div>
+<script>(function(){
+var OWNER='rihanamohamed92828-netizen',REPO='esraa-preview',BRANCH='main';
+var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+var TOK='pv_gh_token',LS='pv_img_over';
+var box=document.getElementById('grpList');
+function token(){return localStorage.getItem(TOK)||'';}
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){return {};}}
+function lsSet(o){localStorage.setItem(LS,JSON.stringify(o));}
+function hdr(){return {'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'};}
+function ghGet(p){return fetch(API+p+'?ref='+BRANCH,{headers:hdr(),cache:'no-store'}).then(function(r){return r.ok?r.json():null;});}
+function ghPut(p,b64,msg,sha){var b={message:msg,content:b64,branch:BRANCH};if(sha)b.sha=sha;
+ return fetch(API+p,{method:'PUT',headers:hdr(),body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t.slice(0,160));});});}
+function say(el,m,ok){el.textContent=m;el.className='st '+(ok?'ok':'bad');}
+function saveMap(key,val,st){
+ var o=lsGet();o[key]=val;lsSet(o);
+ if(!token()){say(st,'اتحفظت على المتصفح ده بس. عشان تظهر لكل الزوار لازم مفتاح GitHub في الخطوة ١.',true);return;}
+ say(st,'جاري الحفظ على الموقع…',true);
+ ghGet('assets/img-overrides.json').then(function(cur){
+   var data={},sha=null;
+   if(cur&&cur.content){sha=cur.sha;try{data=JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g,'')))));}catch(e){data={};}}
+   data[key]=val;
+   var json=JSON.stringify(data,null,1),b64=btoa(unescape(encodeURIComponent(json)));
+   return ghPut('assets/img-overrides.json',b64,'group card image: '+key,sha);
+ }).then(function(){say(st,'اتحفظ على الموقع ✓ هتظهر لكل الزوار خلال دقيقة.',true);})
+ .catch(function(e){say(st,'فشل الحفظ: '+e.message,false);});
+}
+function upload(file,key,st){
+ var fr=new FileReader();
+ fr.onload=function(){
+   var dataURL=String(fr.result),b64=dataURL.split(',')[1];
+   if(!token()){saveMap(key,dataURL,st);return;}
+   say(st,'جاري الرفع…',true);
+   var path='img/groups/'+key.slice(6)+'.jpg';
+   ghGet(path).then(function(c){return ghPut(path,b64,'group image: '+key,c&&c.sha);})
+     .then(function(){saveMap(key,'img/groups/'+key.slice(6)+'.jpg?v='+Date.now(),st);})
+     .catch(function(e){say(st,'فشل الرفع: '+e.message,false);});
+ };
+ fr.readAsDataURL(file);
+}
+fetch('../assets/groups.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(man){
+ box.innerHTML='';
+ man.groups.forEach(function(g){
+  var row=document.createElement('div');row.className='grp-row';
+  var pic=document.createElement('div');pic.className='grp-pic';pic.style.backgroundImage='url("../'+g.img+'")';
+  var nm=document.createElement('div');nm.className='grp-nm';nm.textContent=g.name+' — '+g.count;
+  var f=document.createElement('input');f.type='file';f.accept='image/*';
+  var u=document.createElement('input');u.type='url';u.placeholder='أو لينك صورة';u.dir='ltr';
+  var b=document.createElement('button');b.type='button';b.textContent='حفظ الصورة';
+  var st=document.createElement('span');st.className='st';
+  b.onclick=function(){
+    if(f.files&&f.files[0]){upload(f.files[0],'group:'+g.id,st);return;}
+    var url=u.value.trim();
+    if(!url){say(st,'اختاري صورة أو اكتبي لينك',false);return;}
+    saveMap('group:'+g.id,url,st);
+  };
+  row.appendChild(pic);row.appendChild(nm);row.appendChild(f);row.appendChild(u);row.appendChild(b);row.appendChild(st);
+  box.appendChild(row);
+ });
+}).catch(function(){box.textContent='مش قادر أحمّل قائمة الكروت.';});
+})();</script>
 </body>
 </html>
