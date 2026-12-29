@@ -435,5 +435,45 @@ body.pv-hasbar .pv-bar{display:none!important}
 .gal-open-btn[aria-expanded="true"]{background:linear-gradient(180deg,#f3e7dd,#d9c0b4);color:#4a1020}
 .gal-cases[hidden]{display:none!important}
 
+/* البار التاني: مستخبي في الأول، رصاصي، وبيظهر بالدوس على زرار البار الأول */
+.pv-secnav.pv-secnav-closed{display:none!important}
+.pv-secnav{background:#2b2b30!important;border-bottom:1px solid rgba(255,255,255,.10)!important;box-shadow:0 10px 24px -22px rgba(0,0,0,.9)!important}
+.pv-secnav-in a{color:#d9d9de!important;font-weight:600}
+.pv-secnav-in a:hover,.pv-secnav-in a:focus-visible{color:#fff!important;background:rgba(255,255,255,.10)!important}
+.pv-secnav-toggle{
+  display:inline-grid;place-items:center;margin-inline-start:.35rem;
+  width:26px;height:26px;border-radius:50%;cursor:pointer;
+  color:#d9c7b6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  transition:transform .25s,background .25s,color .25s;
+}
+.pv-secnav-toggle:hover{background:rgba(255,255,255,.14);color:#fff}
+.pv-secnav-toggle.is-open{transform:rotate(180deg);color:#fff;background:rgba(255,255,255,.18)}
+
+/* البار التاني شريط واحد متواصل: من غير فراغات ولا حواجز بين العناصر */
+.pv-secnav-in{gap:0!important;padding:0!important;justify-content:center!important;align-items:stretch!important}
+.pv-secnav-in a,.pv-secnav-in span,.pv-secnav-in button{
+  margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:.62rem 1.05rem!important;display:inline-flex;align-items:center;
+}
+.pv-secnav-in a+a,.pv-secnav-in>*+*{border-inline-start:0!important}
+.pv-secnav-in a::before,.pv-secnav-in a::after{content:none!important}
+.pv-secnav-in a{color:#d9d9de!important}
+.pv-secnav-in a:hover,.pv-secnav-in a:focus-visible{background:rgba(255,255,255,.10)!important;color:#fff!important}
+
+/* البار التاني زي اللايف: شريط رصاصي متواصل، مستخبي، وبيظهر بالدوس على عنصر من بار الهيدر */
+.pv-subnav.pv-subnav{position:fixed!important;inset:0 0 auto 0!important;z-index:59!important;display:none;
+  background:#2b2b30;border-bottom:1px solid rgba(255,255,255,.10);box-shadow:0 16px 30px -26px rgba(0,0,0,.95)}
+.pv-subnav.open{display:block!important}
+.pv-subnav .pv-subnav-in{display:flex;align-items:stretch;justify-content:center;gap:0;
+  width:100%;max-width:100%;padding:0;margin:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.pv-subnav .pv-subnav-in::-webkit-scrollbar{display:none}
+.pv-subnav .pv-subnav-lab{display:inline-flex;align-items:center;padding:.62rem 1.05rem;
+  color:#fff!important;font-weight:800;white-space:nowrap;font-size:.95em;background:rgba(255,255,255,.10)!important}
+.pv-subnav .pv-subnav-in a{display:inline-flex;align-items:center;padding:.62rem 1.05rem;margin:0;
+  color:#d9d9de!important;font-weight:600;white-space:nowrap;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;font-size:.95em}
+.pv-subnav .pv-subnav-in a:hover,.pv-subnav .pv-subnav-in a:focus-visible{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.pv-subnav .pv-subnav-in a+a,.pv-subnav .pv-subnav-in>*+*{border-inline-start:0!important}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}

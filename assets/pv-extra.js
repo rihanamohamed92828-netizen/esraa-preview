@@ -111,99 +111,117 @@
 
 
 /* =========================================================
-   البار التاني: أقسام الصفحة اللي انت فيها، وتنقّل جوّاها
+   البار التاني زي اللايف: مستخبي، وبيظهر بالدوس على عنصر من بار الهيدر
+   وفيه عناوين القسم اللي اتضغط بس — شريط واحد متواصل رصاصي
    ========================================================= */
 (function () {
-  var main = document.querySelector('main') || document.getElementById('main');
-  if (!main) return;
-  var isEn = function () { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en'; };
-  var h1 = document.querySelector('main h1');
-  var h1txt = h1 ? (h1.getAttribute('data-ar') || h1.textContent || '').trim() : '';
-  var secs = [].filter.call(main.querySelectorAll('section[id], article[id]'), function (s) {
-    if (s.closest('.hero, .hd, .pv-bar, .pv-secnav, .page-head, .sec-book, #book')) return false;
-    var h = s.querySelector('h2, h3');
-    if (!h) return false;
-    var t = (h.getAttribute('data-ar') || h.textContent || '').trim();
-    if (t.replace(/\s+/g, '') === h1txt.replace(/\s+/g, '')) return false;
-    if (/^د\.?\s/.test(t) || t.indexOf('إسراء') !== -1) return false;
-    return t.length > 1 && t.length < 48;
-  });
-  /* لو فيه حاوية جواها عناصر تانية، الحاوية نفسها مش قسم */
-  secs = secs.filter(function (s) {
-    return !secs.some(function (o) { return o !== s && s.contains(o); });
-  });
-  if (secs.length < 2) return;
-
-  var nav = document.createElement('nav');
-  nav.className = 'pv-secnav';
-  nav.setAttribute('aria-label', 'أقسام الصفحة');
-  var box = document.createElement('div');
-  box.className = 'pv-secnav-in';
-  var links = [];
-  secs.forEach(function (s) {
-    var h = s.querySelector('h2, h3');
-    var ar = (h.getAttribute('data-ar') || h.textContent || '').trim();
-    var en = (h.getAttribute('data-en') || ar).trim();
-    var a = document.createElement('a');
-    a.href = '#' + s.id;
-    a.setAttribute('data-ar', ar);
-    a.setAttribute('data-en', en);
-    a.textContent = isEn() ? en : ar;
-    box.appendChild(a);
-    links.push({ a: a, s: s });
-  });
-  nav.appendChild(box);
-
-  var onHome = !!document.querySelector('.hero');
-  if (onHome) nav.classList.add('pv-secnav-late');
-
   var hd = document.querySelector('header.hd') || document.querySelector('.hd');
-  if (hd && hd.parentNode) hd.parentNode.insertBefore(nav, hd.nextSibling);
-  else document.body.insertBefore(nav, document.body.firstChild);
+  if (!hd) return;
+  var nav = hd.querySelector('.nav');
+  if (!nav) return;
+  var firstA = nav.querySelector('a');
+  var firstHref = firstA ? (firstA.getAttribute('href') || '') : '';
+  var P = firstHref.replace(/about\/.*$/, '');       /* '' في الرئيسية و'../../' في الصفحات الداخلية */
 
-  function sync() {
-    var hdEl = document.querySelector('header.hd') || document.querySelector('.hd');
-    var hdFixed = hdEl ? getComputedStyle(hdEl).position === 'fixed' : false;
-    var hdH = hdEl ? Math.round(hdEl.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--pv-hdtop', (hdFixed ? hdH : 0) + 'px');
-    document.documentElement.classList.toggle('pv-hd-static', !hdFixed);
-    var h = nav.getBoundingClientRect().height;
-    document.documentElement.style.setProperty('--pv-secnavh', Math.round(h) + 'px');
-    var bar = document.querySelector('.pv-bar');
-    var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--pv-barh', barH + 'px');
-    document.documentElement.style.setProperty('--pv-bars', Math.round(h) + barH + 'px');
-  }
-  sync();
-  window.addEventListener('resize', sync);
-  setTimeout(sync, 400);
+  var SECS = {
+    '/about/': [[P + 'about/#experience', 'الخبرات'], [P + 'about/#conditions', 'المهارات']],
+    '/journey/': [[P + 'journey/#s1', 'الاستشارة الأولى'], [P + 'journey/#s2', 'الفحص والتشخيص'],
+                  [P + 'journey/#s3', 'خطة العلاج'], [P + 'journey/#s4', 'التهيئة قبل التقويم'],
+                  [P + 'journey/#s5', 'تركيب التقويم'], [P + 'journey/#s6', 'المتابعة'],
+                  [P + 'journey/#s7', 'الضبط النهائي'], [P + 'journey/#s8', 'إنهاء العلاج'],
+                  [P + 'journey/#s9', 'تثبيت النتائج'], [P + 'journey/#s10', 'المتابعة طويلة الأمد']],
+    '/services/': [[P + 'services/assessment/', 'الكشف والتشخيص'], [P + 'services/options/', 'أنواع التقويم'],
+                   [P + 'services/advanced/', 'التقويم المتقدم'], [P + 'services/early/', 'تقويم الأطفال'],
+                   [P + 'services/special/', 'العلاجات التخصصية'], [P + 'services/retention/', 'التثبيت بعد التقويم'],
+                   [P + 'services/care/', 'المتابعة والطوارئ']],
+    '/problems/': [[P + 'problems/alignment/', 'ترتيب الأسنان'], [P + 'problems/bite/', 'العضة والإطباق'],
+                   [P + 'problems/jaw-growth/', 'نمو الفكين'], [P + 'problems/eruption/', 'بزوغ الأسنان'],
+                   [P + 'problems/habits/', 'العادات الفموية'], [P + 'problems/smile/', 'جمال الابتسامة']],
+    '/before-after/': [[P + 'before-after/', 'قبل وبعد']],
+    'faq': [[P + '#faq', 'الأسئلة الشائعة']]
+  };
 
-  /* البارين يظهروا بعد ما الهيدر الساكن يختفي */
-  function past() {
-    var hdEl = document.querySelector('header.hd') || document.querySelector('.hd');
-    var hdH = hdEl ? Math.round(hdEl.getBoundingClientRect().height) : 0;
-    document.documentElement.classList.toggle('pv-past', window.scrollY > Math.max(hdH - 2, 24));
-  }
-  past();
-  window.addEventListener('scroll', past, { passive: true });
+  var bar = document.createElement('nav');
+  bar.className = 'pv-subnav';
+  bar.setAttribute('aria-label', 'أقسام الموقع');
+  var box = document.createElement('div');
+  box.className = 'pv-subnav-in';
+  bar.appendChild(box);
+  if (hd.parentNode) hd.parentNode.insertBefore(bar, hd.nextSibling);
+  else document.body.insertBefore(bar, document.body.firstChild);
 
-  if (onHome) {
-    var tick = function () {
-      nav.classList.toggle('is-shown', window.scrollY > 420);
-    };
-    tick();
-    window.addEventListener('scroll', tick, { passive: true });
+  var openKey = null;
+
+  function keyFor(a) {
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('about') !== -1) return '/about/';
+    if (h.indexOf('journey') !== -1) return '/journey/';
+    if (h.indexOf('services') !== -1) return '/services/';
+    if (h.indexOf('problems') !== -1) return '/problems/';
+    if (h.indexOf('before-after') !== -1) return '/before-after/';
+    if (h.indexOf('faq') !== -1) return 'faq';
+    return null;
   }
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (l) { l.a.classList.toggle('is-on', l.s === e.target); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    secs.forEach(function (s) { io.observe(s); });
+  function close() {
+    openKey = null;
+    bar.classList.remove('open');
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) { a.setAttribute('aria-expanded', 'false'); });
   }
+
+  function open(key, trigger) {
+    openKey = key;
+    /* تفاصيل القسم بس، من غير اسم القسم */
+    box.innerHTML = SECS[key].map(function (it) { return '<a href="' + it[0] + '">' + it[1] + '</a>'; }).join('');
+    bar.classList.add('open');
+    var hr = hd.getBoundingClientRect();
+    bar.style.setProperty('top', Math.max(0, Math.round(hr.bottom)) + 'px', 'important');
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      a.setAttribute('aria-expanded', a === trigger ? 'true' : 'false');
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+    var key = keyFor(a);
+    if (!key || !SECS[key]) return;
+    a.setAttribute('aria-expanded', 'false');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wasOpen = openKey === key;
+      var mnav = document.getElementById('nav');
+      var burger = document.getElementById('burger');
+      if (mnav && mnav.classList.contains('open')) {
+        mnav.classList.remove('open');
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+      }
+      if (wasOpen) close(); else open(key, a);
+    });
+  });
+
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    var t = null;
+    function cancel() { if (t) { clearTimeout(t); t = null; } }
+    function later() { cancel(); t = setTimeout(close, 240); }
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      var key = keyFor(a);
+      if (!key || !SECS[key]) return;
+      a.addEventListener('mouseenter', function () { cancel(); if (openKey !== key) open(key, a); });
+      a.addEventListener('mouseleave', later);
+    });
+    bar.addEventListener('mouseenter', cancel);
+    bar.addEventListener('mouseleave', later);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!openKey) return;
+    if (e.target.closest('.pv-subnav') || e.target.closest('.nav')) return;
+    close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  close();
 })();
 
 /* =========================================================
