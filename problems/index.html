@@ -113,5 +113,30 @@ fetch('../assets/img-overrides.json',{cache:'no-store'}).then(function(r){return
    });
  });
 })();</script>
+<style id="subnav-fit">
+.subnav,.subnav.open,.bar{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.subnav .subnav-in,.subnav.open .subnav-in{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;
+ gap:.28rem!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-block:.3rem!important}
+.subnav .subnav-in::-webkit-scrollbar{display:none}
+.subnav .subnav-in a,.subnav.open .subnav-in a{flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;position:static!important;
+ transform:none!important;line-height:1.9!important}
+.bar{flex-wrap:wrap!important;overflow:visible!important}
+.bar a{flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:430px){
+ .subnav .subnav-in,.subnav.open .subnav-in{gap:.22rem!important}
+ .subnav .subnav-in a,.subnav.open .subnav-in a{font-size:.7rem!important;padding:.26rem .48rem!important}
+}
+</style>
+<script id="nav-top">
+(function(){try{history.scrollRestoration='manual'}catch(e){}
+ function top0(){if(!location.hash)window.scrollTo(0,0);}
+ top0();window.addEventListener('pageshow',top0);
+ setTimeout(top0,250);setTimeout(top0,900);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nav a,.ft-nav a,.hd a[href]');
+  if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('#')>=0)return;
+  setTimeout(function(){window.scrollTo(0,0)},60);setTimeout(function(){window.scrollTo(0,0)},500);},true);
+})();
+</script>
 </body>
 </html>
