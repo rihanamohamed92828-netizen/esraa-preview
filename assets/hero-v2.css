@@ -236,3 +236,16 @@
   .hd .hd-home{display:none}
   .hd{background:linear-gradient(180deg,rgba(12,5,7,.86) 0%,rgba(12,5,7,.55) 78%,rgba(12,5,7,.12) 100%)!important}
 }
+
+@media (max-width:899px){
+  .hd-in{padding-block:.55rem .4rem!important;row-gap:.35rem!important}
+  .hd .brand-sub{font-size:.72rem!important;line-height:1.2!important}
+  .hd .brand-name{font-size:.95rem!important}
+  .nav a{font-size:.76rem!important;padding:.32rem .44rem!important}
+}
+
+@media (max-width:899px){
+  .pv-hero{margin-top:0!important}
+  .pv-in{padding-top:clamp(.8rem,3.4vw,1.2rem)!important}
+  .hd{background:rgba(12,5,7,.94)!important;border-bottom:1px solid rgba(233,195,196,.10)!important}
+}
