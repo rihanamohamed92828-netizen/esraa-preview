@@ -124,7 +124,7 @@ main{scroll-margin-top:120px}
 </style>
 <script id="bar-clear-js">
 (function(){function fix(){
-  var b=document.querySelector('.subnav')||document.querySelector('.bar'); if(!b) return;
+  var b=document.querySelector('.pv-subnav.open')||document.querySelector('.subnav')||document.querySelector('.bar'); if(!b) return;
   var r=b.getBoundingClientRect(); var h1=document.querySelector('main h1')||document.querySelector('h1'); if(!h1) return;
   var hb=h1.getBoundingClientRect();
   var need=Math.round(r.bottom-hb.top);
