@@ -177,6 +177,7 @@ body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
   display:flex;align-items:stretch;gap:.8rem;
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  touch-action:pan-y;
   scrollbar-width:none;-ms-overflow-style:none;
   padding:.15rem .1rem .55rem;cursor:grab;
 }

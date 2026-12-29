@@ -408,7 +408,6 @@
 
     var down = false, startX = 0, startLeft = 0, moved = 0;
     track.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'touch') return;
       down = true; moved = 0;
       startX = e.clientX; startLeft = track.scrollLeft;
       track.classList.add('is-drag');
@@ -418,6 +417,7 @@
       if (!down) return;
       var dx = e.clientX - startX;
       moved = Math.abs(dx);
+      if (e.pointerType === 'touch' && moved > 4 && e.cancelable) e.preventDefault();
       track.scrollLeft = startLeft - sign * dx;
     });
     function up() {
