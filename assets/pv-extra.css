@@ -628,8 +628,12 @@ body.pv-hasbar .pv-bar{display:none!important}
   .hd .nav a{font-size:.73rem!important;letter-spacing:-.012em!important;padding-inline:.06rem!important}
 }
 @media (max-width:359px){
-  .hd .nav a{font-size:.69rem!important}
-  .hd .nav{gap:.24rem!important}
+  .hd .nav a{font-size:.66rem!important;letter-spacing:-.02em!important;padding-inline:.02rem!important}
+  .hd .nav{gap:.2rem!important}
+}
+@media (max-width:334px){
+  .hd .nav a{font-size:.62rem!important;letter-spacing:-.025em!important}
+  .hd .nav{gap:.16rem!important}
 }
 
 /* رحلة العلاج: عناوين الخطوات بارزة بخط دهبي تحتها */
