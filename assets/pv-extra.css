@@ -943,4 +943,4 @@ details.pv-gcard>summary.pv-gcard-hd{display:flex;align-items:center;gap:.7rem;w
 details.pv-gcard>summary.pv-gcard-hd::-webkit-details-marker{display:none}
 details.pv-gcard>summary.pv-gcard-hd::marker{content:''}
 details.pv-gcard[open] .pv-icards{display:grid}
-details.pv-gcard[open] .pv-gcard-arr{transform:rotate(-90deg)}
+
