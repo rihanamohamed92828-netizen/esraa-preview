@@ -28,7 +28,7 @@ body{padding-top:65px}
   .hd{height:58px}
   body{padding-top:58px}
   .hd-in{padding:0 20px}
-  .hd .hd-in a.brand img.brand-mark,.hd a.brand img.brand-mark,.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark{width:30px!important;height:30px!important;border-radius:50%!important;transform:translateY(-3px)}
+  .hd .hd-in a.brand img.brand-mark,.hd a.brand img.brand-mark,.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark{width:30px!important;height:30px!important;border-radius:50%!important;transform:translateY(-0.5px)}
   .hd a.brand .brand-name{font-size:16.32px!important}
   .hd a.brand .brand-sub{font-size:10.56px!important}
   .hd .nav{font-size:14.4px;gap:17.6px}
