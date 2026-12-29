@@ -722,9 +722,9 @@
   if (!m) return;
   var sec = m[1], cur = m[2];
   var strip = document.querySelector('.pv-bar-strip');
-  var meta = document.querySelector('meta[name="pv-assets"]');
-  if (!strip || !meta) return;
-  var assets = meta.getAttribute('content');
+  if (!strip) return;
+  var sc = document.querySelector('script[src*="pv-extra.js"]');
+  var assets = sc ? sc.getAttribute('src').replace(/pv-extra\.js.*$/, '') : '';
   var base = assets.replace(/assets\/?$/, '') + sec + '/';
   fetch(assets + 'groups.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })

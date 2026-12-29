@@ -744,3 +744,10 @@ body.journey-page .jr-t h3::after{
   border:1px solid rgba(233,178,73,.22);
 }
 .pv-gtabs .pv-gtab.is-on{color:#2a1017!important;background:linear-gradient(180deg,#f7dc9f,#e6b665)!important;border-color:transparent!important}
+
+/* محاذاة اللوجو مع باقي عناصر البار بالظبط */
+@media (max-width:519px){
+  html body .hd .brand{align-self:center!important}
+  html body .hd .hd-act{align-self:center!important;margin-block:0!important}
+  html body .hd .brand-mark{position:relative!important;top:7px!important}
+}
