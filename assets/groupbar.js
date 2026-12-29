@@ -46,8 +46,10 @@
     st.id = 'grpbar-css';
     st.textContent = [
       '.grpbar{position:sticky;z-index:40;width:100%;margin:0;box-sizing:border-box;',
-      'background:rgba(12,5,7,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);',
-      'border-bottom:1px solid rgba(246,237,234,.10)}',
+      'background:var(--grpbar-bg,#12070a);background-image:none;',
+      'backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);',
+      'border-bottom:1px solid rgba(246,237,234,.12);',
+      'box-shadow:0 14px 24px -20px rgba(0,0,0,.95)}',
       '.grpbar-in{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .1rem;',
       'padding:.3rem 10px;max-width:1440px;margin:0 auto;box-sizing:border-box;overflow:visible}',
       '.grpbar-in a{flex:0 0 auto;color:rgba(246,237,234,.80);text-decoration:none;font-weight:600;',
@@ -60,6 +62,13 @@
       '.grpbar-in a{font-size:10.5px;padding:.24rem .34rem}}'
     ].join('');
     document.head.appendChild(st);
+    (function () {
+      var bg = getComputedStyle(document.body).backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(document.documentElement).backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = '#12070a';
+      bar.style.setProperty('--grpbar-bg', bg);
+      bar.style.background = bg;
+    })();
     function hdBottom() {
       if (!hd) return 65;
       var t = hd.getBoundingClientRect().top, m = hd.offsetHeight;
