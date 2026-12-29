@@ -803,3 +803,12 @@ body.journey-page .jr-t h3::after{
   html body .hd .hd-act .hd-home svg{width:10px!important;height:10px!important}
   html body .hd .hd-act .sbtn{width:20px!important;height:20px!important}
 }
+
+/* اللوجو أصغر ومحاذي بالظبط مع عناصر البار (٣٢٠-٥١٩) */
+@media (max-width:519px){
+  html body .hd a.brand .brand-mark{width:26px!important;height:26px!important;padding:3px!important;
+    position:relative!important;top:0!important;flex:none!important}
+  html body .hd .brand{align-items:center!important}
+  html body .hd .brand-txt{display:flex!important;flex-direction:column!important;justify-content:center!important}
+  html body .hd .hd-act{align-self:center!important}
+}
