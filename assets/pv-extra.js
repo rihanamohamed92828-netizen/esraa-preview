@@ -120,7 +120,7 @@
   var h1 = document.querySelector('main h1');
   var h1txt = h1 ? (h1.getAttribute('data-ar') || h1.textContent || '').trim() : '';
   var secs = [].filter.call(main.querySelectorAll('section[id], article[id]'), function (s) {
-    if (s.closest('.hero, .hd, .pv-bar, .pv-secnav, .page-head')) return false;
+    if (s.closest('.hero, .hd, .pv-bar, .pv-secnav, .page-head, .sec-book, #book')) return false;
     var h = s.querySelector('h2, h3');
     if (!h) return false;
     var t = (h.getAttribute('data-ar') || h.textContent || '').trim();
@@ -345,6 +345,7 @@
   if (!tracks.length) return;
 
   tracks.forEach(function (track) {
+    if (track.closest('#gallery-entry')) return; /* معرض الرئيسية: صور جانب بعض بسحب زي اللايف */
     var wrap = track.parentNode;
     if (!wrap.classList.contains('pv-slider')) {
       wrap = document.createElement('div');
@@ -456,38 +457,11 @@
     sub.textContent = 'Orthodontist';
   }
 
-  /* البار زي الريفيرنس: لينكات اللايف بترتيبها + زرار الرئيسية الدهبي على الطرف */
+  /* البار زي اللايف بالظبط: نفس ترتيب اللايف + معرض الصور، ومفيش أي عنصر زيادة */
   var nav = hd.querySelector('.nav');
   if (nav) {
-    var home = nav.querySelector('.pv-home');
-    if (!home) {
-      home = document.createElement('a');
-      home.className = 'pv-home';
-      var brand = hd.querySelector('.brand');
-      home.href = (brand && brand.getAttribute('href')) || './';
-      home.setAttribute('data-ar', 'الرئيسية');
-      home.setAttribute('data-en', 'Home');
-      home.setAttribute('aria-label', 'الرئيسية');
-      home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 3.8l8 6.6"/><path d="M6.2 9.6V19a1.2 1.2 0 0 0 1.2 1.2h3.1v-4.3h3v4.3h3.1A1.2 1.2 0 0 0 17.8 19V9.6"/></svg><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>';
-    }
-    /* ستايل inline مع important عشان قواعد الموقع ماتلغيهوش */
-    (function (el) {
-      var s = el.style;
-      s.setProperty('display', 'inline-flex', 'important');
-      s.setProperty('align-items', 'center', 'important');
-      s.setProperty('gap', '.38rem', 'important');
-      s.setProperty('padding', '.34em 1em', 'important');
-      s.setProperty('border-radius', '999px', 'important');
-      s.setProperty('border', '1px solid rgba(233,178,73,.62)', 'important');
-      s.setProperty('background', 'rgba(233,178,73,.12)', 'important');
-      s.setProperty('color', '#f7dc9f', 'important');
-      s.setProperty('font-weight', '700', 'important');
-      s.setProperty('text-decoration', 'none', 'important');
-      s.setProperty('white-space', 'nowrap', 'important');
-      s.setProperty('flex', '0 0 auto', 'important');
-    })(home);
-    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة'];
-    var links = [].slice.call(nav.children).filter(function (l) { return l !== home; });
+    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة', 'معرض الصور'];
+    var links = [].slice.call(nav.children).filter(function (l) { return l.tagName === 'A'; });
     links.forEach(function (l) {
       var k = (l.getAttribute('data-ar') || l.textContent || '').trim();
       if (want.indexOf(k) === -1) l.style.setProperty('display', 'none', 'important');
@@ -500,7 +474,8 @@
       return ia - ib;
     });
     links.forEach(function (l) { nav.appendChild(l); });
-    nav.appendChild(home);
+    var stray = nav.querySelector('.pv-home');
+    if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
   }
 
   var tag = document.querySelector('.pv-tag span');
@@ -550,6 +525,53 @@
   measure();
   window.addEventListener('resize', measure);
   setTimeout(measure, 400);
+})();
+
+/* زر «شوف الصور»: يعرض/يخفي صور الحالات جانب بعض */
+(function () {
+  var btn = document.getElementById('galOpen');
+  var row = document.getElementById('galRow');
+  if (!btn || !row) return;
+  function label() {
+    var en = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+    btn.textContent = row.hidden ? (en ? 'Show the photos' : 'شوف الصور')
+                                 : (en ? 'Hide the photos' : 'اقفل الصور');
+    btn.setAttribute('aria-expanded', row.hidden ? 'false' : 'true');
+  }
+  btn.addEventListener('click', function () {
+    row.hidden = !row.hidden;
+    label();
+    if (!row.hidden) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  document.addEventListener('pv:lang', label);
+  label();
+})();
+
+/* pv-galRowDrag: صف صور الحالات في الرئيسية يتسحب بالماوس كمان (اللمس بيتسحب طبيعي) */
+(function () {
+  var row = document.getElementById('galRow');
+  if (!row) return;
+  var down = false, x0 = 0, l0 = 0, moved = 0;
+  row.addEventListener('pointerdown', function (e) {
+    down = true; x0 = e.clientX; l0 = row.scrollLeft; moved = 0;
+    row.style.cursor = 'grabbing';
+    row.style.userSelect = 'none';
+    if (e.cancelable) e.preventDefault();
+    try { row.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  row.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    moved = Math.abs(dx);
+    if (moved > 3) e.preventDefault();
+    var rtl = getComputedStyle(row).direction === 'rtl';
+    row.scrollLeft = l0 - (rtl ? -1 : 1) * dx;
+  });
+  function up() { down = false; row.style.cursor = ''; row.style.userSelect = ''; }
+  row.addEventListener('pointerup', up);
+  row.addEventListener('pointerleave', up);
+  row.addEventListener('pointercancel', up);
+  row.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 
 /* pv-langsync: bars, group cards and the gallery slider follow the page language */

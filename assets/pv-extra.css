@@ -420,5 +420,20 @@ body.pv-hasbar .pv-bar{display:none!important}
   .pv-secnav a{padding:.54rem .72rem;font-size:.76rem}
 }
 
+/* زر «شوف الصور» جنب «شوف الحالات»: يفتح صور الحالات جانب بعض زي اللايف */
+#galRow[hidden]{display:none!important}
+.gal-cases{width:100%;max-width:100%;align-self:stretch;flex:0 0 auto}
+.gal-open-btn{
+  display:inline-flex;align-items:center;gap:.45rem;margin-inline-end:.7rem;
+  padding:.62rem 1.15rem;border-radius:999px;cursor:pointer;
+  font-family:"El Messiri",serif;font-weight:700;font-size:clamp(.82rem,1.5vw,1rem);
+  color:#3d0a18;background:linear-gradient(180deg,#f7dc9f,#d9a851);
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 24px -16px rgba(0,0,0,.9);
+  transition:transform .25s,box-shadow .25s,filter .25s;
+}
+.gal-open-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.gal-open-btn[aria-expanded="true"]{background:linear-gradient(180deg,#f3e7dd,#d9c0b4);color:#4a1020}
+.gal-cases[hidden]{display:none!important}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}
