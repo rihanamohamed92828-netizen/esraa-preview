@@ -248,33 +248,40 @@
   .hd .brand-mark{filter:drop-shadow(0 1px 5px rgba(0,0,0,.85))}
 }
 
-/* ---------- بار الموبايل: صف مرتب + صف تنقل تحته ---------- */
+/* ---------- بار الموبايل: صفوف مرتبة، مفيش أي تداخل ---------- */
 @media (max-width:899px){
-  .hd .hd-in{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
-    grid-template-areas:"brand act" "nav nav"!important;
-    align-items:center!important;column-gap:.45rem!important;row-gap:.28rem!important;
-    padding:.5rem clamp(.6rem,3vw,.9rem) .3rem!important}
-  .hd .brand{grid-area:brand;justify-self:start;min-width:0;max-width:100%;
-    padding:.16rem .4rem!important;gap:.45rem!important}
+  .hd .hd-in{display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"brand" "act" "nav"!important;
+    row-gap:.22rem!important;column-gap:0!important;
+    padding:.45rem clamp(.55rem,2.6vw,.9rem) .28rem!important;align-items:center!important}
+  .hd .brand{grid-area:brand;justify-self:start;max-width:100%;min-width:0;
+    padding:0!important;gap:.4rem!important;background:none!important;border:0!important}
+  .hd .brand::after{display:none!important}
+  .hd .brand-txt{min-width:0;max-width:100%}
+  .hd .brand-name{font-size:.92rem!important;line-height:1.2!important;max-width:100%!important;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hd .brand-sub{font-size:.64rem!important;line-height:1.2!important;max-width:100%!important;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hd a.brand .brand-mark{width:34px!important;height:34px!important;padding:4px!important;flex:none}
   .hd .hd-act{grid-area:act;justify-self:end;display:flex!important;align-items:center!important;
-    gap:.28rem!important;flex:none!important}
-  .hd .nav{grid-area:nav;width:100%!important;display:flex!important;justify-content:center!important;
-    flex-wrap:nowrap!important;overflow-x:auto!important;margin:0!important;
-    padding:.1rem 0 .18rem!important;gap:.02rem!important;background:none!important}
-  .hd .brand-txt{min-width:0}
-  .hd .brand-name{font-size:.9rem!important;line-height:1.2!important;max-width:44vw;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .hd .brand-sub{font-size:.63rem!important;line-height:1.2!important;max-width:44vw;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .hd a.brand .brand-mark{width:34px!important;height:34px!important;padding:4px!important}
-  .hd .btn-sm{padding:.3rem .52rem!important;font-size:.7rem!important;border-radius:999px!important;line-height:1.25!important}
-  .hd .lang{font-size:.72rem!important;padding:.28rem .34rem!important;gap:.12rem!important}
-  .hd .sbtn{width:28px!important;height:28px!important;padding:0!important}
-  .hd .sbtn svg{width:15px!important;height:15px!important}
+    flex-wrap:nowrap!important;gap:.28rem!important;min-width:0;max-width:100%}
+  .hd .btn-sm{padding:.28rem .5rem!important;font-size:.68rem!important;border-radius:999px!important;line-height:1.25!important}
+  .hd .lang{font-size:.7rem!important;padding:.24rem .3rem!important;gap:.1rem!important}
+  .hd .sbtn{width:26px!important;height:26px!important;padding:0!important;flex:none}
+  .hd .sbtn svg{width:14px!important;height:14px!important}
   .hd .hd-home{display:none!important}
-  .hd .nav a{font-size:.74rem!important;padding:.3rem .42rem!important}
+  .hd .nav{grid-area:nav;width:100%!important;max-width:100%!important;display:flex!important;
+    flex-wrap:nowrap!important;justify-content:center!important;overflow-x:auto!important;
+    margin:0!important;padding:.08rem 0 .12rem!important;gap:0!important;background:none!important;
+    border:0!important;min-width:0}
+  .hd .nav a{font-size:.72rem!important;padding:.26rem .38rem!important;white-space:nowrap!important}
   .hd{background:transparent!important;border-bottom-color:rgba(233,195,196,.08)!important}
-  /* الغلاف يبدأ تحت البار، فصف التنقل مش فوق صورة الهيرو */
   .pv-hero{margin-top:0!important}
   .pv-in{padding-top:clamp(.8rem,3.4vw,1.2rem)!important}
+}
+@media (min-width:520px) and (max-width:899px){
+  .hd .hd-in{grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand act" "nav nav"!important}
+  .hd .hd-act{justify-self:end}
+  .hd .brand-name{font-size:.95rem!important}
 }

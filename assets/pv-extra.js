@@ -187,8 +187,7 @@
     if (!key || !SECS[key]) return;
     a.setAttribute('aria-expanded', 'false');
     a.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
+      /* الدوس بينقل على الصفحة على طول */
       var wasOpen = openKey === key;
       var mnav = document.getElementById('nav');
       var burger = document.getElementById('burger');
@@ -236,6 +235,7 @@
     var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
     root.classList.toggle('pv-hd-static', !fixed);
     root.style.setProperty('--pv-hdtop', (fixed ? h : 0) + 'px');
+    if (h) root.style.setProperty('--hd-h', h + 'px');
     root.classList.toggle('pv-past', window.scrollY > Math.max(h - 2, 24));
   }
   var lastH = -1;
@@ -245,6 +245,7 @@
     if (h !== lastH) {
       lastH = h;
       root.style.setProperty('--pv-hdtop', h + 'px');
+      if (h) root.style.setProperty('--hd-h', h + 'px');
       var bar = document.querySelector('.pv-bar');
       var nav = document.querySelector('.pv-secnav');
       var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
