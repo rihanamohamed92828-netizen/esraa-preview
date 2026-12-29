@@ -198,5 +198,21 @@
 @media (max-width:899px){.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark,.brand-mark{width:34px!important;height:34px!important;border-radius:8px!important;object-fit:cover!important;background:#2b2b30!important;position:relative!important;top:14px!important;transform:none!important}}
 @media (min-width:900px){.hd a.brand .brand-mark,.hd .brand-mark,.brand-mark{width:30px!important;height:30px!important;border-radius:7px!important;object-fit:cover!important;background:#2b2b30!important;position:relative!important;top:7px!important;transform:none!important}}
 </style>
+<style id="bar-clear">
+.subnav,.subnav.open{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important}
+main{scroll-margin-top:120px}
+</style>
+<script id="bar-clear-js">
+(function(){function fix(){
+  var b=document.querySelector('.subnav')||document.querySelector('.bar'); if(!b) return;
+  var r=b.getBoundingClientRect(); var h1=document.querySelector('main h1')||document.querySelector('h1'); if(!h1) return;
+  var hb=h1.getBoundingClientRect();
+  var need=Math.round(r.bottom-hb.top);
+  var m=document.querySelector('main')||document.body;
+  if(need>1){ m.style.paddingTop=((parseFloat(getComputedStyle(m).paddingTop)||0)+need)+'px'; }
+}
+window.addEventListener('load',fix); setTimeout(fix,250); setTimeout(fix,900); setTimeout(fix,1800);
+window.addEventListener('resize',function(){setTimeout(fix,120);});})();
+</script>
 </body>
 </html>
