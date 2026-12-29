@@ -33,7 +33,7 @@
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
         it.open();
-        var y = it.el.getBoundingClientRect().top + window.scrollY - (bar.offsetHeight + hd.offsetHeight + 8);
+        var y = it.el.getBoundingClientRect().top + window.scrollY - (bar.offsetHeight + hdBottom() + 8);
         window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
         [].forEach.call(box.querySelectorAll('a'), function (o) { o.removeAttribute('aria-current'); });
         a.setAttribute('aria-current', 'true');
@@ -60,14 +60,23 @@
       '.grpbar-in a{font-size:10.5px;padding:.24rem .34rem}}'
     ].join('');
     document.head.appendChild(st);
-    function setTop() { bar.style.top = (hd ? hd.offsetHeight : 65) + 'px'; }
+    function hdBottom() {
+      if (!hd) return 65;
+      var t = hd.getBoundingClientRect().top, m = hd.offsetHeight;
+      [].forEach.call(hd.querySelectorAll('.hd-in > *, .nav a, .brand, .hd-act'), function (c) {
+        var r = c.getBoundingClientRect();
+        if (r.height > 0 && r.width > 0 && r.bottom - t > m) m = r.bottom - t;
+      });
+      return Math.ceil(m);
+    }
+    function setTop() { bar.style.top = hdBottom() + 'px'; }
     setTop();
     window.addEventListener('resize', setTop);
     window.addEventListener('orientationchange', setTop);
     if (window.ResizeObserver && hd) new ResizeObserver(setTop).observe(hd);
     var last = null;
     function spy() {
-      var y = window.scrollY + (hd ? hd.offsetHeight : 65) + bar.offsetHeight + 60, cur = null;
+      var y = window.scrollY + hdBottom() + bar.offsetHeight + 60, cur = null;
       items.forEach(function (it) { if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = it; });
       if (!cur) cur = items[0];
       if (cur === last) return;
