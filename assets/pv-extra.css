@@ -862,3 +862,10 @@ body.journey-page .jr-t h3::after{
   .pv-list-h{font-size:.95rem}
   .pv-list-ul a{font-size:.84rem;padding:.55rem .7rem}
 }
+
+/* صفحة كل الخدمات/المشكلات: مجموعات بتتفتح من البار */
+.pv-list-g{padding:.15rem 0 .1rem}
+.pv-list-g .pv-list-ul{display:none}
+.pv-list-g.is-open .pv-list-ul{display:grid}
+.pv-list-h{cursor:pointer}
+.pv-list-g.is-open .pv-list-h{color:#ffd98a}

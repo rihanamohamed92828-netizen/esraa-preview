@@ -776,3 +776,36 @@
   document.body.appendChild(bar);
   if (window.pvPlaceBars) setTimeout(window.pvPlaceBars, 60);
 })();
+
+
+/* FIX: بار المجموعات في صفحة كل الخدمات/المشكلات */
+(function () {
+  var list = document.querySelector('.pv-list');
+  if (!list) return;
+  var groups = [].slice.call(list.querySelectorAll('.pv-list-g'));
+  if (!groups.length) return;
+  var bar = document.createElement('div');
+  bar.className = 'pv-gbar pv-fixbar';
+  var inn = document.createElement('div');
+  inn.className = 'pv-gbar-in';
+  var chips = groups.map(function (g, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pv-gtab' + (i === 0 ? ' is-on' : '');
+    var h = g.querySelector('.pv-list-h');
+    b.textContent = h ? h.textContent.trim() : ('#' + i);
+    b.addEventListener('click', function () {
+      groups.forEach(function (x) { x.classList.remove('is-open'); });
+      chips.forEach(function (c) { c.classList.remove('is-on'); });
+      g.classList.add('is-open');
+      b.classList.add('is-on');
+      var top = g.getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+    inn.appendChild(b);
+    return b;
+  });
+  bar.appendChild(inn);
+  document.body.appendChild(bar);
+  if (window.pvPlaceBars) setTimeout(window.pvPlaceBars, 80);
+})();

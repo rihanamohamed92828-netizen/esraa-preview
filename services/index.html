@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="assets/phone-20261232c.css">
 <link rel="stylesheet" href="assets/glow-20261232c.css">
 <link rel="stylesheet" href="assets/motion2.css">
-<link rel="stylesheet" href="assets/pv-extra.css?v=20261229y">
+<link rel="stylesheet" href="assets/pv-extra.css?v=20261229z">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
 </div></section>
 <section class="sec" id="all"><div class="glow glow-c" aria-hidden="true"></div><div class="sec-in">
 <div class="pv-list">
-<div class="pv-list-g">
+<div class="pv-list-g is-open" id="g-advanced" data-g="advanced">
 <h2 class="pv-list-h">التقويم المتقدم</h2>
 <ul class="pv-list-ul">
 <li><a href="advanced/impacted-teeth/">علاج الأسنان المطمورة<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -89,7 +89,7 @@
 <li><a href="advanced/surgical-orthodontics/">التقويم المصاحب لجراحات الفكين<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="advanced/tads/">المسامير التقويمية<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-assessment" data-g="assessment">
 <h2 class="pv-list-h">الكشف والتشخيص</h2>
 <ul class="pv-list-ul">
 <li><a href="assessment/consultation/">الكشف والاستشارة التقويمية<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -97,14 +97,14 @@
 <li><a href="assessment/growth-facial-analysis/">تحليل نمو الفكين وتناسق الوجه<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="assessment/treatment-plan/">خطة علاج شخصية<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-care" data-g="care">
 <h2 class="pv-list-h">المتابعة والطوارئ</h2>
 <ul class="pv-list-ul">
 <li><a href="care/emergencies/">طوارئ التقويم<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="care/oral-hygiene/">العناية بصحة الفم أثناء التقويم<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="care/regular-followup/">جلسات المتابعة الدورية<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-early" data-g="early">
 <h2 class="pv-list-h">تقويم الأطفال والتدخل المبكر</h2>
 <ul class="pv-list-ul">
 <li><a href="early/eruption-guidance/">متابعة وتوجيه بزوغ الأسنان<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -115,7 +115,7 @@
 <li><a href="early/space-maintainers/">حافظات المسافة<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="early/space-regaining/">استعادة المسافات<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-options" data-g="options">
 <h2 class="pv-list-h">أنواع تقويم الأسنان</h2>
 <ul class="pv-list-ul">
 <li><a href="options/ceramic-braces/">التقويم الخزفي التجميلي<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -125,7 +125,7 @@
 <li><a href="options/removable-appliances/">التقويم المتحرك<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="options/self-ligating/">التقويم ذاتي الإغلاق<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-retention" data-g="retention">
 <h2 class="pv-list-h">التثبيت بعد التقويم</h2>
 <ul class="pv-list-ul">
 <li><a href="retention/clear-retainer/">المثبت الشفاف<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -133,7 +133,7 @@
 <li><a href="retention/hawley-retainer/">المثبت المتحرك التقليدي<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 <li><a href="retention/retention-followup/">المتابعة بعد التقويم<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
 </ul></div>
-<div class="pv-list-g">
+<div class="pv-list-g" id="g-special" data-g="special">
 <h2 class="pv-list-h">التقويم والعلاجات التخصصية</h2>
 <ul class="pv-list-ul">
 <li><a href="special/missing-teeth/">التقويم في حالات فقد الأسنان<span class="pv-list-a" aria-hidden="true">&larr;</span></a></li>
@@ -165,7 +165,7 @@
   <script src="assets/highlight.js" defer></script>
 <div class="srch" id="srch" hidden><div class="srch-box"><input id="srchIn" type="search" autocomplete="off" placeholder="ابحث في الموقع" aria-label="Search"><ul id="srchOut"></ul><button class="srch-x" id="srchX" type="button" aria-label="Close">&times;</button></div></div>
 <script src="assets/motion2.js" defer></script>
-<script src="assets/pv-extra.js?v=20261229y" defer></script>
+<script src="assets/pv-extra.js?v=20261229z" defer></script>
 <script src="assets/pv-overrides.js" defer></script>
 </body>
 </html>
