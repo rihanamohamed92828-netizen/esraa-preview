@@ -37,7 +37,7 @@ body{padding-top:65px}
   .bar2-in a{font-size:12px;padding:.3rem .8rem}
 }
 @media (max-width:899px){
-  .hd .hd-in a.brand .brand-name{font-size:11.4px!important;padding:.05rem .48rem!important}
+  .hd .hd-in a.brand .brand-name{font-size:10px!important;padding:.05rem .45rem!important}
   .hd a.brand{margin-inline-start:8px!important}
   .hd .hd-act{gap:.45rem!important}
   .hd .hd-in{overflow:visible!important}
