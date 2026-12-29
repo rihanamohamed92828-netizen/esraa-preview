@@ -8,6 +8,13 @@
 <style>
   :root{--bg:#12070a;--panel:#1b0c11;--line:rgba(233,195,196,.14);--gold:#d9a851;--gold2:#f7dc9f;
         --ink:#f6edea;--mute:rgba(246,237,234,.6);--ok:#7fd3a1;--bad:#f08a8a}
+  @font-face{font-family:"El Messiri";src:url("../assets/fonts/el-messiri-500-700.woff2") format("woff2");font-weight:500 700;font-display:swap}
+  @font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro-400-600.woff2") format("woff2");font-weight:400 600;font-display:swap}
+  html,body{font-family:"Readex Pro",system-ui,sans-serif!important}
+  h1,h2,h3,h4,.grp-nm,.box h2,button,.btn{font-family:"El Messiri","Readex Pro",serif!important}
+  input,select,textarea{font-family:"Readex Pro",system-ui,sans-serif!important}
+  button,.btn{letter-spacing:0}
+  input[type=file]::file-selector-button{font-family:"El Messiri",serif;font-size:.85rem;padding:.35rem .6rem;margin-inline-start:.5rem;border-radius:8px;border:1px solid var(--line);background:#221016;color:var(--gold2);cursor:pointer}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
        font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
