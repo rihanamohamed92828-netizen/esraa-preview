@@ -68,7 +68,7 @@ h1{font-family:"El Messiri",serif;font-weight:700;font-size:1.6rem;text-align:ce
 .item-nm{font-size:.86rem;color:var(--cream)}
 
 /* ---------- footer ---------- */
-.ft{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:1.2rem .8rem 1.6rem;border-top:1px solid var(--line);color:var(--muted);font-size:.7rem;background:#0c0507}
+
 
 /* ---------- laptop: a centred column, compact rows, no dead space ---------- */
 @media (min-width:900px){
@@ -171,3 +171,19 @@ h1{font-family:"El Messiri",serif;font-weight:700;font-size:1.6rem;text-align:ce
 }
 
 @media (min-width:900px){.bar{top:53px}}
+
+/* ---------- footer, same as the live site ---------- */
+.ft{position:relative;z-index:1;overflow:clip;border-top:1px solid rgba(233,195,196,.08);
+  padding:clamp(1.3rem,5vw,1.8rem) clamp(1.1rem,4.6vw,1.6rem) clamp(1rem,4vw,1.4rem);background:#0c0507}
+.ft-in{max-width:1080px;margin-inline:auto;display:grid;gap:1.2rem;justify-items:center;text-align:center}
+.ft-brand{display:grid;justify-items:center;gap:.4rem}
+.ft-brand img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.16);background:#3f3f3f}
+.ft-name{font-family:"El Messiri",serif;font-weight:700;font-size:1.15rem;margin:0}
+.ft-sub{font-size:.8rem;color:rgba(246,237,234,.5);letter-spacing:.06em;margin:0}
+.ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.1rem;font-size:.88rem;color:rgba(246,237,234,.74)}
+.ft-nav a{position:relative;transition:color .25s}
+.ft-nav a:hover{color:#f7efe7}
+.ft-lang{font-size:.76rem;color:rgba(246,237,234,.5);letter-spacing:.12em;margin:0}
+.ft-base{max-width:1080px;margin:1.4rem auto 0;padding-top:1.1rem;border-top:1px solid rgba(233,195,196,.08);
+  font-size:.76rem;color:rgba(246,237,234,.5);text-align:center}
+.ft-base p{margin:0}
