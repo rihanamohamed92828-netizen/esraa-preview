@@ -1222,6 +1222,13 @@
 (function(){
   var bar = document.querySelector('.subnav');
   if(!bar) return;
+  /* the site may be served from a sub-path (github pages): every link this bar
+     builds is resolved against the real site root, never a hard "/..." */
+  var PVROOT = (function(){
+    var s = document.querySelector('script[src*="site.js"]');
+    var u = s ? s.src : location.href;
+    return u.replace(/assets\/site\.js.*$/, '');
+  })();
   var box = bar.querySelector('.subnav-in');
   if(!box) return;
   /* her word at 20:41: the second bar carries the section titles only, in one row */
@@ -1237,11 +1244,14 @@
 
   function keyFor(a){
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('/about') === 0) return '/about/';
-    if (h.indexOf('/journey') === 0) return '/journey/';
-    if (h.indexOf('/services') === 0) return '/services/';
-    if (h.indexOf('/problems') === 0) return '/problems/';
-    if (h.indexOf('/before-after') === 0) return '/before-after/';
+    var p;
+    try { p = new URL(h, location.href).pathname; } catch(e){ return null; }
+    if (PVROOT && p.indexOf(PVROOT) === 0) p = '/' + p.slice(PVROOT.length);
+    if (p.indexOf('/about') === 0) return '/about/';
+    if (p.indexOf('/journey') === 0) return '/journey/';
+    if (p.indexOf('/services') === 0) return '/services/';
+    if (p.indexOf('/problems') === 0) return '/problems/';
+    if (p.indexOf('/before-after') === 0) return '/before-after/';
     if (h.indexOf('faq') !== -1) return 'faq';
     return null;
   }
@@ -1259,7 +1269,7 @@
     openKey = key;
     var lab = trigger && trigger.textContent ? trigger.textContent.trim() : '';
     box.innerHTML = (lab ? '<span class="subnav-lab">' + lab + '</span>' : '') + secs[key].map(function(it){
-      return '<a href="' + it[0] + '">' + it[1] + '</a>';
+      return '<a href="' + PVROOT + it[0].replace(/^\/+/, '') + '">' + it[1] + '</a>';
     }).join('');
     bar.classList.add('open');
     bar.style.setProperty('display','block','important');
@@ -1337,6 +1347,34 @@
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
   close();
+  /* her word: the second bar always carries the sections of the page she is
+     standing on, rebuilt from scratch on every navigation - nothing carried over */
+  (function currentPageBar(){
+    var here;
+    try { here = new URL(location.href).pathname; } catch(e){ here = location.pathname; }
+    if (PVROOT && here.indexOf(PVROOT) === 0) here = '/' + here.slice(PVROOT.length);
+    here = here.replace(/index\.html$/, '');
+    if (here === '') here = '/';
+    if (here === '/' || !secs[here]) return;
+    open(here, null);
+    /* mark the section she is inside while she scrolls */
+    var links = [].slice.call(box.querySelectorAll('a'));
+    var targets = links.map(function(a){
+      var id = (a.getAttribute('href') || '').split('#')[1];
+      return id ? document.getElementById(id) : null;
+    });
+    function spy(){
+      var best = -1, bestTop = -1e9;
+      targets.forEach(function(t,i){
+        if (!t) return;
+        var top = t.getBoundingClientRect().top - 140;
+        if (top <= 0 && top > bestTop) { bestTop = top; best = i; }
+      });
+      links.forEach(function(a,i){ a.classList.toggle('is-on', i === best); });
+    }
+    spy();
+    window.addEventListener('scroll', spy, {passive:true});
+  })();
 
   /* a problem group opens itself when a chip lands on it, so the jump is visible */
   function openHash(){

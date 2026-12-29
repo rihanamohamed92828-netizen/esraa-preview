@@ -44,7 +44,7 @@
   /* her word: the bar itself stays see-through, but the opened list gets a dark
      layer behind its titles so nothing from the page shows through the words */
   background:linear-gradient(180deg,rgba(9,3,5,.97) 0%,rgba(9,3,5,.95) 78%,rgba(9,3,5,.80) 100%)!important;
-  backdrop-filter:blur(16px) saturate(.92)!important;-webkit-backdrop-filter:blur(16px) saturate(.92)!important;
+  
   border:0!important;
   box-shadow:0 1px 0 rgba(233,178,73,.14) inset,0 22px 40px -30px rgba(0,0,0,.95)!important;
 }
@@ -109,7 +109,7 @@
   position:absolute;left:.7rem;bottom:.7rem;z-index:6;
   display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
   border:1px solid rgba(233,178,73,.75);background:rgba(9,3,5,.62);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  
   color:#e9b249;font-size:.86rem;line-height:1;text-decoration:none;
   box-shadow:0 0 18px -6px rgba(233,178,73,.55);
   transition:transform .22s var(--ease),border-color .22s,background .22s;

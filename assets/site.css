@@ -1618,7 +1618,7 @@ html[dir="ltr"] .link-more::after{content:"→"}
 .hours-link:hover .arr{transform:translateX(-3px)}
 html[dir="ltr"] .hours-link .arr{transform:scaleX(-1)}
 html[dir="ltr"] .hours-link:hover .arr{transform:scaleX(-1) translateX(-3px)}
-.srch{position:fixed;inset:0;z-index:90;background:rgba(9,4,6,.74);backdrop-filter:blur(7px);display:grid;place-items:start center;padding:calc(var(--hd-h,64px) + 1.2rem) 1rem 1rem}
+.srch{position:fixed;inset:0;z-index:90;background:rgba(9,4,6,.74);display:grid;place-items:start center;padding:calc(var(--hd-h,64px) + 1.2rem) 1rem 1rem}
 .srch[hidden]{display:none}
 .srch-box{width:min(560px,100%);background:rgba(24,12,15,.98);border:1px solid var(--line);border-radius:18px;padding:1rem;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .srch-box input{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;color:#f7efe7;font-family:inherit;font-size:.95rem;outline:none}
@@ -1783,7 +1783,7 @@ html[dir="ltr"] .hours-link:hover .arr{transform:scaleX(-1) translateX(-3px)}
 /* ---------- the bar sits over the page: no solid black strip, still readable ---------- */
 .hd{background:linear-gradient(180deg,rgba(12,5,7,.62),rgba(12,5,7,.22) 68%,rgba(12,5,7,0));
   border-bottom:1px solid rgba(233,195,196,.06);
-  backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
+  }
 .hd.scrolled{background:linear-gradient(180deg,rgba(12,5,7,.74),rgba(12,5,7,.3) 72%,rgba(12,5,7,0));
   border-bottom-color:rgba(233,195,196,.08)}
 
@@ -1800,7 +1800,7 @@ html[dir="ltr"] .hours-link:hover .arr{transform:scaleX(-1) translateX(-3px)}
 
 /* ---------- the bar is see-through: no fill, no gradient, only light type and a soft shadow ---------- */
 .hd{background:transparent!important;border-bottom:0!important;
-  backdrop-filter:blur(5px) saturate(1.02);-webkit-backdrop-filter:blur(5px) saturate(1.02)}
+  }
 .hd.scrolled{background:transparent!important;border-bottom:0!important}
 .hd-in{filter:drop-shadow(0 1px 7px rgba(0,0,0,.55))}
 .hd .brand-name,.hd .nav a,.hd .nav-glow{text-shadow:0 1px 10px rgba(0,0,0,.6)}
@@ -2087,7 +2087,7 @@ html[dir="ltr"] .hours-link:hover .arr{transform:scaleX(-1) translateX(-3px)}
 
 /* the second bar: the sub-headings under the main one */
 .subnav{position:sticky;top:var(--hd-h,72px);z-index:40;
-  background:rgba(18,7,10,.92);backdrop-filter:blur(10px);
+  background:rgba(18,7,10,.92);
   border-bottom:1px solid rgba(233,195,196,.12)}
 .subnav-in{display:flex;gap:.35rem;align-items:center;max-width:var(--maxw);margin-inline:auto;
   padding:.4rem var(--gut);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -2517,7 +2517,7 @@ html[dir="ltr"] .hours-link:hover .arr{transform:scaleX(-1) translateX(-3px)}
 /* ---------- the second bar: unmistakable when it opens ---------- */
 .subnav{position:sticky;top:0;z-index:60}
 .subnav.open{display:block;background:rgba(20,8,11,.97);border-block:1px solid rgba(233,178,73,.30);
-  box-shadow:0 26px 60px -34px rgba(0,0,0,.95);backdrop-filter:blur(10px);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.95);
   animation:subDrop .28s var(--ease,ease) both}
 @keyframes subDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .subnav.open .subnav-in{display:flex;flex-wrap:wrap;gap:.3rem;padding-block:.55rem}
@@ -3016,8 +3016,8 @@ html[dir="ltr"] .link-more.link-strong::after{content:"→"}
 @media (min-width:900px){
   .hd,.hd.scrolled,.hd.hd-away{
     background:rgba(12,5,7,.42);
-    -webkit-backdrop-filter:blur(16px) saturate(115%);
-    backdrop-filter:blur(16px) saturate(115%);
+    
+    
     border-bottom:0;box-shadow:none;
   }
   .hd .brand{
@@ -3031,8 +3031,8 @@ html[dir="ltr"] .link-more.link-strong::after{content:"→"}
   .subnav{
     position:fixed;top:var(--hd-h,71px);inset-inline:0;z-index:45;display:none;
     background:rgba(12,5,7,.42);
-    -webkit-backdrop-filter:blur(16px) saturate(115%);
-    backdrop-filter:blur(16px) saturate(115%);
+    
+    
     border-block:1px solid rgba(233,178,73,.22);box-shadow:none;
   }
   .subnav.open{display:block}
@@ -4515,7 +4515,7 @@ html[lang="en"] .jr-en{display:none}
    mixing with the page, and the links fit on one line from 360 up.
    ========================================================================== */
 @media (max-width:899px){
-  .hd{background:rgba(12,5,7,.93);backdrop-filter:blur(16px) saturate(1.06);
+  .hd{background:rgba(12,5,7,.93);
       border-bottom:1px solid rgba(233,178,73,.22)}
   .hd.scrolled{background:rgba(12,5,7,.97)}
   .hd-in{padding-inline:14px;row-gap:6px}
@@ -4582,7 +4582,7 @@ html[lang="en"] .jr-en{display:none}
 .cases-btn[data-cases-prev]{display:none}
 .is-gallery .page-lede{color:rgba(246,237,234,.36)}
 .subnav,.subnav.open,.subnav.bar-fixed{
-  display:block;background:transparent!important;backdrop-filter:none!important;
+  display:block;background:transparent!important;
   border:0!important;box-shadow:none!important;
 }
 .subnav-in{padding-block:.4rem}
@@ -4607,7 +4607,7 @@ html[lang="en"] .jr-en{display:none}
 
 /* the second bar takes its own space under the header instead of sitting over the page */
 .subnav,.subnav.open{position:static!important;inset:auto!important;margin:0!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  background:transparent!important;border:0!important;box-shadow:none!important;}
 .subnav-in{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:.3rem;
   padding-block:.4rem;max-width:var(--maxw);margin-inline:auto}
 .subnav-in a{white-space:nowrap}
@@ -4734,10 +4734,10 @@ html[lang="en"] .jr-en{display:none}
    and the second bar is no longer a strip that sits there: it drops under the
    main bar only when a chip of the main bar is tapped. */
 .hd,.hd.scrolled{background:transparent!important;border-bottom-color:transparent!important;
-  box-shadow:none!important;backdrop-filter:none!important}
+  box-shadow:none!important;}
 .subnav{position:fixed!important;inset:auto 0 auto 0!important;top:var(--hd-h,71px)!important;
   z-index:44!important;margin:0!important;background:transparent!important;border:0!important;
-  box-shadow:none!important;backdrop-filter:none!important;display:none}
+  box-shadow:none!important;display:none}
 .subnav.open{display:block!important}
 .subnav .subnav-in{display:flex!important;flex-wrap:nowrap!important;gap:.3rem;
   overflow-x:auto;padding:.35rem 14px .6rem!important;max-width:var(--maxw);margin-inline:auto;
@@ -5280,9 +5280,9 @@ section[id],main [id],.sec,.jr-step[id],.sec-hd[id]{scroll-margin-top:calc(var(-
 
 /* her word: both bars see-through, and the second bar drops with everything inside the section */
 .hd{background:transparent!important;border-bottom-color:rgba(233,195,196,.06)!important}
-.hd.scrolled{background:rgba(14,6,9,.42)!important;backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px)}
+.hd.scrolled{background:rgba(14,6,9,.42)!important;}
 .subnav.open{background:transparent!important;border-block:0!important}
-.subnav.open .subnav-in{background:rgba(14,6,9,.55);backdrop-filter:blur(14px) saturate(1.05);-webkit-backdrop-filter:blur(14px);
+.subnav.open .subnav-in{background:rgba(14,6,9,.55);
   border:1px solid rgba(233,178,73,.20);border-radius:16px;margin:.35rem auto .5rem;padding:.6rem .7rem;
   max-height:min(62vh,460px);overflow-y:auto;box-shadow:0 26px 60px -40px rgba(0,0,0,.9)}
 .subnav.open .subnav-in a{background:rgba(255,255,255,.02)}
@@ -5334,7 +5334,7 @@ section[id],main [id],.sec,.jr-step[id],.sec-hd[id]{scroll-margin-top:calc(var(-
   display:none;left:0;right:0}
 .subnav.open{display:block!important;background:rgba(12,5,7,.42)!important;
   border-block:1px solid rgba(233,178,73,.26);
-  backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05);
+  
   box-shadow:0 26px 60px -42px rgba(0,0,0,.95);animation:subDrop .24s var(--ease,ease) both}
 .subnav.open .subnav-in{display:flex;flex-wrap:wrap;gap:.34rem;
   padding-block:.55rem .6rem;max-height:min(56vh,430px);overflow-y:auto;
@@ -5403,7 +5403,7 @@ section[id],main [id],.sec,.jr-step[id],.sec-hd[id]{scroll-margin-top:calc(var(-
 }
 /* ---------- the second bar: one tidy row of section titles, nothing else ---------- */
 .subnav.open{background:rgba(12,5,7,.42)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+  }
 .subnav.open .subnav-in{display:flex!important;flex-wrap:nowrap;align-items:center;
   gap:0;padding-block:.45rem;overflow-x:auto;overflow-y:hidden;width:100%;
   scrollbar-width:none;-ms-overflow-style:none}

@@ -46,7 +46,7 @@ body.journey-page .jr-card{padding-block:1.15rem}
 .pv-bar{
   position:sticky;top:var(--hd-h,71px);z-index:44;
   background:rgba(18,7,10,.86);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  
   border-bottom:1px solid rgba(233,178,73,.2);
 }
 .pv-bar-in{
@@ -250,7 +250,7 @@ body.journey-page .jr-card.jc-card:nth-child(3n) .jc-num{animation-delay:-3s}
 .pv-secnav{
   position:fixed;inset-inline:0;top:var(--pv-hdtop,0px);z-index:43;
   background:rgba(14,5,9,.94);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  
   border-bottom:1px solid rgba(233,178,73,.22);
 }
 .pv-secnav-in{
@@ -298,7 +298,7 @@ main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + v
 .pv-gbar{
   position:fixed;inset-inline:0;top:calc(var(--pv-hdtop,0px) + var(--pv-secnavh,0px));
   z-index:41;background:rgba(14,5,9,.94);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  
   border-bottom:1px solid rgba(233,178,73,.22);
 }
 .pv-gbar-in{
@@ -352,7 +352,7 @@ main section[id],main article[id]{scroll-margin-top:calc(var(--pv-hdtop,0px) + v
 .pv-types{
   position:fixed;inset-inline:0;top:calc(var(--pv-hdtop,0px) + var(--pv-secnavh,0px));
   z-index:41;background:rgba(14,5,9,.94);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  
   border-bottom:1px solid rgba(233,178,73,.22);
 }
 .pv-types-in{
@@ -481,9 +481,9 @@ body.pv-hasbar .pv-bar{display:none!important}
 
 /* شفافية البارين + هيدر RTL: اللوجو يمين وعناصر التنقل شمال زي اللايف */
 .hd .hd-in{direction:rtl!important}
-.hd{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
-.hd.scrolled{background:rgba(12,5,7,.55)!important;backdrop-filter:blur(10px)!important}
-.pv-subnav.pv-subnav{background:rgba(43,43,48,.42)!important;backdrop-filter:blur(10px)!important;
+.hd{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;}
+.hd.scrolled{background:rgba(12,5,7,.55)!important;}
+.pv-subnav.pv-subnav{background:rgba(43,43,48,.42)!important;
   border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
 
 /* ================= FIX18: حركة واضحة على كل الصفحات ================= */
@@ -608,7 +608,7 @@ body.pv-hasbar .pv-bar{display:none!important}
     position:fixed!important;inset-inline:0!important;left:0!important;right:0!important;
     width:100%!important;max-width:100%!important;z-index:42!important;
     background:rgba(14,5,9,.94)!important;border-bottom:1px solid rgba(233,178,73,.22)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+    
     margin:0!important;
   }
   .pv-fixbar .pv-bar-in{display:none!important}
@@ -839,7 +839,7 @@ body.journey-page .jr-t h3::after{
 .case-slide{--cut:50%}
 .pv-secbar{position:fixed;inset-inline:0;z-index:42;background:rgba(14,5,9,.94);
   border-bottom:1px solid rgba(233,178,73,.22);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+  }
 .pv-secbar-in{display:flex;align-items:center;gap:.32rem;max-width:var(--maxw);margin-inline:auto;
   padding:.28rem 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pv-secbar-in::-webkit-scrollbar{display:none}
@@ -927,3 +927,10 @@ body.journey-page .jr-t h3::after{
 @media (max-width:519px){
   .pv-eyebrow span{font-size:1.08rem!important;padding:.18em .95em!important}
 }
+
+/* her word: no glass, no blur - every bar and the header sit on a solid colour */
+.hd{background:#0c0507!important;background-image:none!important}
+.subnav,.subnav.open{background:#170a10!important;background-image:none!important;border-block:1px solid rgba(233,178,73,.18)!important}
+.subnav .subnav-in a{background:rgba(233,178,73,.07)!important}
+.subnav .subnav-in a:hover,.subnav .subnav-in a.is-on{color:#2a1017!important;background:linear-gradient(180deg,#f7dc9f,#e6b665)!important;border-color:transparent!important}
+.pv-gbar,.pv-gtabs,.pv-secbar,.pv-types{background:#170a10!important;background-image:none!important}
