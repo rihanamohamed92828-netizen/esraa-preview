@@ -944,3 +944,10 @@ details.pv-gcard>summary.pv-gcard-hd::-webkit-details-marker{display:none}
 details.pv-gcard>summary.pv-gcard-hd::marker{content:''}
 details.pv-gcard[open] .pv-icards{display:grid}
 
+
+@media (min-width:900px){
+.pv-list{max-width:760px!important;margin-inline:auto!important}
+.pv-gcard-hd{justify-content:flex-start!important}
+.pv-gcard-txt{flex:0 1 auto!important}
+.pv-gcard-arr{margin-inline-start:.4rem!important}
+}
