@@ -662,7 +662,7 @@
   var lastKey = '';
 
   function collect() {
-    var list = document.querySelectorAll('.pv-bar,.pv-types,.pv-gbar');
+    var list = document.querySelectorAll('.pv-bar,.pv-types,.pv-gbar,.pv-secbar');
     bars = [];
     for (var i = 0; i < list.length; i++) {
       list[i].classList.add('pv-fixbar');
@@ -746,4 +746,33 @@
       if (window.pvPlaceBars) window.pvPlaceBars();
     })
     .catch(function () {});
+})();
+
+
+/* FIX: بار الأقسام في كل صفحة (زي الأصل) */
+(function () {
+  if (document.querySelector('.pv-bar,.pv-types,.pv-gbar')) return;
+  var main = document.querySelector('main');
+  if (!main) return;
+  var secs = [].slice.call(main.querySelectorAll('section[id],article[id]')).filter(function (s) {
+    return s.querySelector('h1,h2');
+  });
+  if (!secs.length) return;
+  var bar = document.createElement('div');
+  bar.className = 'pv-secbar pv-fixbar';
+  var inn = document.createElement('div');
+  inn.className = 'pv-secbar-in';
+  secs.forEach(function (s) {
+    var h = s.querySelector('h1,h2');
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.textContent = (h.textContent || '').trim().slice(0, 34);
+    var ar = h.getAttribute('data-ar'), en = h.getAttribute('data-en');
+    if (ar) a.setAttribute('data-ar', ar);
+    if (en) a.setAttribute('data-en', en);
+    inn.appendChild(a);
+  });
+  bar.appendChild(inn);
+  document.body.appendChild(bar);
+  if (window.pvPlaceBars) setTimeout(window.pvPlaceBars, 60);
 })();

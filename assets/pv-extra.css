@@ -820,3 +820,29 @@ body.journey-page .jr-t h3::after{
 .case-range{touch-action:pan-y!important;-webkit-user-select:none;user-select:none}
 .cases-card .case-slide{aspect-ratio:4/3;height:auto}
 .cases-card .case-slide .case-img{object-fit:cover;background-size:cover;background-position:center}
+
+/* =========================================================
+   FIX · اللوجو زي الأصل بالظبط + بار الأقسام في كل صفحة + المعرض
+   ========================================================= */
+.hd a.brand .brand-mark{
+  width:20px!important;height:20px!important;padding:2px!important;
+  border:1px solid rgba(233,178,73,.35)!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;
+  object-fit:contain!important;top:0!important;
+}
+@media (max-width:899px){
+  html body .hd a.brand .brand-mark{width:27px!important;height:27px!important;padding:4px!important;top:0!important}
+}
+.gal-cases .gal-case .gal-case-tag{display:none!important}
+.case-grip{width:44px!important;height:44px!important;left:var(--cut,50%)!important;
+  transform:translate(-50%,-50%)!important;touch-action:none!important}
+.case-slide{--cut:50%}
+.pv-secbar{position:fixed;inset-inline:0;z-index:42;background:rgba(14,5,9,.94);
+  border-bottom:1px solid rgba(233,178,73,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.pv-secbar-in{display:flex;align-items:center;gap:.32rem;max-width:var(--maxw);margin-inline:auto;
+  padding:.28rem 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pv-secbar-in::-webkit-scrollbar{display:none}
+.pv-secbar a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:.7rem;font-weight:600;
+  padding:.3rem .58rem;border-radius:999px;color:rgba(246,237,234,.74);border:1px solid rgba(233,178,73,.22)}
+.pv-secbar a:hover{color:#ffd98a;border-color:rgba(233,178,73,.45)}
