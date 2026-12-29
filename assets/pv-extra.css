@@ -475,5 +475,12 @@ body.pv-hasbar .pv-bar{display:none!important}
 .pv-subnav .pv-subnav-in a:hover,.pv-subnav .pv-subnav-in a:focus-visible{background:rgba(255,255,255,.12)!important;color:#fff!important}
 .pv-subnav .pv-subnav-in a+a,.pv-subnav .pv-subnav-in>*+*{border-inline-start:0!important}
 
+/* شفافية البارين + هيدر RTL: اللوجو يمين وعناصر التنقل شمال زي اللايف */
+.hd .hd-in{direction:rtl!important}
+.hd{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.hd.scrolled{background:rgba(12,5,7,.55)!important;backdrop-filter:blur(10px)!important}
+.pv-subnav.pv-subnav{background:rgba(43,43,48,.42)!important;backdrop-filter:blur(10px)!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}
