@@ -1897,31 +1897,4 @@
    right with the doctor's title under it, the same nav row with the same items
    in the same order, the button on the left, and nothing boxed or filled. */
 (function(){
-  var st = document.createElement('style');
-  st.textContent = [
-    '.hd .brand{background:none!important;background-image:none!important;border:0!important;',
-    'border-radius:0!important;box-shadow:none!important;padding:0!important;gap:.55rem!important;',
-    'flex:0 0 auto!important;overflow:visible!important;max-width:none!important}',
-    '.hd .brand:hover .brand-mark{transform:none!important;box-shadow:none!important}',
-    '.hd .brand-mark{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}',
-    '.hd .brand-txt{display:flex!important;flex-direction:column!important;justify-content:center!important}',
-    '.hd .brand-name{font-weight:700!important;letter-spacing:0!important}',
-    '.hd .brand-sub{display:block!important;margin-top:2px!important;font-weight:400!important;',
-    'font-size:.66rem!important;line-height:1.15!important;color:rgba(246,237,234,.66)!important;',
-    'white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}',
-    '.hd .nav a,.hd .nav-glow{position:relative!important}',
-    '.hd .nav a[aria-current="page"],.hd .nav-glow[aria-current="page"]{',
-    'text-decoration-line:underline!important;text-decoration-color:rgba(233,178,73,.8)!important;',
-    'text-decoration-thickness:2px!important;text-underline-offset:7px!important}',
-    '@media (min-width:900px){',
-    '.hd .nav{gap:1.1rem!important}',
-    '.hd .brand-name{font-size:1.02rem!important}',
-    '}',
-    '@media (max-width:899px){',
-    '.hd .brand-name{font-size:.86rem!important}',
-    '.hd .brand-sub{font-size:.58rem!important;margin-top:1px!important}',
-    '.hd .brand{gap:.4rem!important}',
-    '}'
-  ].join('\n');
-  document.head.appendChild(st);
-})();
+  /* header styles live in assets/hdr.css */
