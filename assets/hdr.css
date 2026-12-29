@@ -4,7 +4,7 @@
   backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,195,178,.12);font-family:var(--text,system-ui)}
 .hd-in{height:100%;display:flex;align-items:center;gap:.6rem;padding:0 12px;max-width:1440px;margin:0 auto}
 .hd a.brand{display:flex;align-items:center;gap:.55rem;min-width:0;text-decoration:none}
-.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark{width:34px!important;height:34px!important;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#2b2b30;transform:translateY(14px)}
+.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark{width:34px!important;height:34px!important;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#2b2b30;transform:translateY(14px);animation:none!important}
 .hd a.brand .brand-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;line-height:1.12;margin:0!important;padding:0!important}
 .hd a.brand .brand-name{font-size:13.76px!important;font-weight:700;color:#f6edea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd a.brand .brand-sub{margin:0!important;line-height:1.05!important;font-size:9.28px!important;color:rgba(246,237,234,.66);white-space:nowrap}
@@ -28,7 +28,7 @@ body{padding-top:65px}
   .hd{height:58px}
   body{padding-top:58px}
   .hd-in{padding:0 20px}
-  .hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark{width:30px!important;height:30px!important;border-radius:7px;transform:translateY(14px)}
+  .hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark{width:30px!important;height:30px!important;border-radius:7px;transform:translateY(14px);animation:none!important}
   .hd a.brand .brand-name{font-size:16.32px!important}
   .hd a.brand .brand-sub{font-size:10.56px!important}
   .hd .nav{font-size:14.4px;gap:17.6px}
