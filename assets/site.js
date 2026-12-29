@@ -339,9 +339,9 @@
     hd.classList.toggle("scrolled", y > 14);
     /* the bar stays on screen: reading down it eases up a touch, reading up it
        settles back. direction is measured right here, so it needs no frame tick. */
-    if (y <= 110) hd.classList.remove("hd-away");
-    else if (dy > 1) hd.classList.add("hd-away");
-    else if (dy < -1) hd.classList.remove("hd-away");
+    /* her word (8:16 PM): the bar stays on screen wherever she is on the page -
+       it never slides away, going down or up. */
+    hd.classList.remove("hd-away");
   }
   /* the bar is fixed now, so the page carries its height as --hd-h and every
      anchor offset and the mobile drawer follow it */
