@@ -780,3 +780,9 @@ body.journey-page .jr-t h3::after{
   html body .hd .nav a{font-size:.63rem!important}
   html body .hd .nav{gap:.16rem!important}
 }
+
+/* ٣٦٠ بالظبط: الستة كلهم جوه الشاشة */
+@media (max-width:389px){
+  html body .hd .nav{gap:.1rem!important}
+  html body .hd .nav a{font-size:.58rem!important;letter-spacing:-.03em!important;padding-inline:0!important}
+}
