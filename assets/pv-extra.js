@@ -795,7 +795,7 @@
   var chips = groups.map(function (g, i) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'pv-gtab' + (i === 0 ? ' is-on' : '');
+    b.className = 'pv-gtab';
     var h = g.querySelector('.pv-list-h,.pv-gcard-name');
     b.textContent = h ? h.textContent.trim() : ('#' + i);
     b.addEventListener('click', function () {
