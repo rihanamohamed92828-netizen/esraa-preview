@@ -41,7 +41,7 @@ img{max-width:100%;display:block}
 h1{font-family:"El Messiri",serif;font-weight:700;font-size:1.6rem;text-align:center;margin:1.6rem 1rem .9rem}
 
 /* ---------- section bar ---------- */
-.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:.1rem .6rem .35rem;background:transparent;border:0;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:.1rem .6rem .35rem;background:#0c0507;border:0;position:sticky;top:62px;z-index:40;overflow-x:auto;scrollbar-width:none}
 .bar::-webkit-scrollbar{display:none}
 .bar a{flex:0 0 auto;font-family:"Readex Pro",system-ui,sans-serif;font-size:9.28px;font-weight:600;letter-spacing:-.03em;line-height:11.14px;padding:4.8px 1.92px;margin-inline:.14rem;color:rgba(246,237,234,.78);background:none;border:0;border-radius:0;white-space:nowrap}
 .bar a[aria-current="page"]{color:#f7efe7;border-bottom:2px solid #e9b249}
@@ -169,3 +169,5 @@ h1{font-family:"El Messiri",serif;font-weight:700;font-size:1.6rem;text-align:ce
   .cond-tx small{font-size:.66rem;line-height:1.45}
   .cond-grid{gap:.45rem}
 }
+
+@media (min-width:900px){.bar{top:53px}}
