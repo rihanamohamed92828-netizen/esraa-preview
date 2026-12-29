@@ -3,9 +3,9 @@
 .hd{position:fixed;inset:0 0 auto 0;z-index:60;height:65px;background:rgba(18,7,10,.82);
   backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,195,178,.12);font-family:var(--text,system-ui)}
 .hd-in{height:100%;display:flex;align-items:center;gap:.6rem;padding:0 12px;max-width:1440px;margin:0 auto}
-.hd .brand{display:flex;align-items:center;gap:.5rem;min-width:0;text-decoration:none}
-.hd .brand-mark{width:22px;height:22px;border-radius:0;object-fit:contain;flex:0 0 auto}
-.hd .brand-txt{display:flex;flex-direction:column;min-width:0}
+.hd .brand{display:flex;align-items:center;gap:.55rem;min-width:0;text-decoration:none}
+.hd .brand-mark{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#2b2b30}
+.hd .brand-txt{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.15}
 .hd .brand-name{font-size:9.28px;font-weight:700;color:#f6edea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd .brand-sub{font-size:7.68px;color:rgba(246,237,234,.66);white-space:nowrap}
 .hd .nav{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-size:9.28px;font-weight:600}
@@ -17,7 +17,6 @@
 .hd .burger{display:none}
 body{padding-top:65px}
 
-main{padding-top:.9rem}
 .bar2{position:relative;z-index:5;background:#170a10;border-bottom:1px solid rgba(233,178,73,.18)}
 .bar2-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.28rem;padding:.32rem 10px;
   max-width:1440px;margin:0 auto}
@@ -29,7 +28,7 @@ main{padding-top:.9rem}
   .hd{height:58px}
   body{padding-top:58px}
   .hd-in{padding:0 20px}
-  .hd .brand-mark{width:20px;height:20px}
+  .hd .brand-mark{width:30px;height:30px;border-radius:7px}
   .hd .brand-name{font-size:16.32px}
   .hd .brand-sub{font-size:10.56px}
   .hd .nav{font-size:14.4px;gap:17.6px}
@@ -38,7 +37,6 @@ main{padding-top:.9rem}
   .bar2-in a{font-size:12px;padding:.3rem .8rem}
 }
 @media (max-width:899px){
-  main{padding-top:.7rem}
   .hd .nav{display:none}
   .hd .burger{display:inline-flex;flex-direction:column;gap:3px;width:18px}
   .hd .burger span{display:block;height:1.5px;background:currentColor;border-radius:2px}
