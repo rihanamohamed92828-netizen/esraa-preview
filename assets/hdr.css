@@ -37,6 +37,10 @@ body{padding-top:65px}
   .bar2-in a{font-size:12px;padding:.3rem .8rem}
 }
 @media (max-width:899px){
+  .hd a.brand .brand-name{font-size:11.8px!important;padding:.06rem .5rem!important}
+  .hd a.brand{margin-inline-start:8px!important}
+  .hd .hd-act{gap:.45rem!important}
+  .hd .hd-in{overflow:visible!important}
   .hd .nav{display:none}
   .hd .burger{display:inline-flex;flex-direction:column;gap:3px;width:18px}
   .hd .burger span{display:block;height:1.5px;background:currentColor;border-radius:2px}
