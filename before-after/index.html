@@ -32,6 +32,13 @@
 <link rel="stylesheet" href="../assets/glow-20261232d.css">
 <link rel="stylesheet" href="../assets/motion2.css">
 <link rel="stylesheet" href="../assets/pv-extra.css?v=20261232k">
+<style>
+/* two small arrows centred inside the compare handle */
+.case-grip{display:flex!important;align-items:center;justify-content:center;gap:5px!important;line-height:1;overflow:visible;direction:ltr}
+.case-grip .cg-l,.case-grip .cg-r{display:flex;align-items:center;justify-content:center;color:#7e2438;line-height:0}
+.case-grip .cg-l svg,.case-grip .cg-r svg{display:block}
+@media (max-width:520px){.case-grip{width:36px!important;height:36px!important}.case-grip .cg-l svg,.case-grip .cg-r svg{width:6px;height:10px}}
+</style>
 </head>
 <body class="is-gallery">
 
@@ -93,7 +100,7 @@
           <div class="case-img case-after" style="background-image:url(../img/cases/case-1-after.jpg)"></div>
           <span class="case-tag case-tag-a" data-ar="قبل" data-en="Before">قبل</span>
           <span class="case-tag case-tag-b" data-ar="بعد" data-en="After">بعد</span>
-          <b class="case-grip" aria-hidden="true"></b>
+          <b class="case-grip" aria-hidden="true"><span class="cg-l"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.6 7 6 13"/></svg></span><span class="cg-r"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1 6.4 7 2 13"/></svg></span></b>
           <input class="case-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب المقبض للمقارنة بين قبل وبعد">
         </figure>
         <figure class="case-slide" data-case="1">
@@ -102,7 +109,7 @@
           <div class="case-img case-after" style="background-image:url(../img/cases/case-2-after.jpg)"></div>
           <span class="case-tag case-tag-a" data-ar="قبل" data-en="Before">قبل</span>
           <span class="case-tag case-tag-b" data-ar="بعد" data-en="After">بعد</span>
-          <b class="case-grip" aria-hidden="true"></b>
+          <b class="case-grip" aria-hidden="true"><span class="cg-l"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.6 7 6 13"/></svg></span><span class="cg-r"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1 6.4 7 2 13"/></svg></span></b>
           <input class="case-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب المقبض للمقارنة بين قبل وبعد">
         </figure>
         <figure class="case-slide" data-case="2">
@@ -111,7 +118,7 @@
           <div class="case-img case-after" style="background-image:url(../img/cases/case-3-after.jpg)"></div>
           <span class="case-tag case-tag-a" data-ar="قبل" data-en="Before">قبل</span>
           <span class="case-tag case-tag-b" data-ar="بعد" data-en="After">بعد</span>
-          <b class="case-grip" aria-hidden="true"></b>
+          <b class="case-grip" aria-hidden="true"><span class="cg-l"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.6 7 6 13"/></svg></span><span class="cg-r"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1 6.4 7 2 13"/></svg></span></b>
           <input class="case-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب المقبض للمقارنة بين قبل وبعد">
         </figure>
         <figure class="case-slide" data-case="3">
@@ -120,7 +127,7 @@
           <div class="case-img case-after" style="background-image:url(../img/cases/case-4-after.jpg)"></div>
           <span class="case-tag case-tag-a" data-ar="قبل" data-en="Before">قبل</span>
           <span class="case-tag case-tag-b" data-ar="بعد" data-en="After">بعد</span>
-          <b class="case-grip" aria-hidden="true"></b>
+          <b class="case-grip" aria-hidden="true"><span class="cg-l"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.6 7 6 13"/></svg></span><span class="cg-r"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1 6.4 7 2 13"/></svg></span></b>
           <input class="case-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب المقبض للمقارنة بين قبل وبعد">
         </figure>
         <figure class="case-slide" data-case="4">
@@ -129,7 +136,7 @@
           <div class="case-img case-after" style="background-image:url(../img/cases/case-5-after.jpg)"></div>
           <span class="case-tag case-tag-a" data-ar="قبل" data-en="Before">قبل</span>
           <span class="case-tag case-tag-b" data-ar="بعد" data-en="After">بعد</span>
-          <b class="case-grip" aria-hidden="true"></b>
+          <b class="case-grip" aria-hidden="true"><span class="cg-l"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.6 7 6 13"/></svg></span><span class="cg-r"><svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1 6.4 7 2 13"/></svg></span></b>
           <input class="case-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب المقبض للمقارنة بين قبل وبعد">
         </figure>
       </div>
