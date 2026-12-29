@@ -763,3 +763,10 @@ body.journey-page .jr-t h3::after{
   html body .hd .brand-txt{display:none!important}
   html body .hd .brand{max-width:44px!important;overflow:visible!important}
 }
+
+/* شرايح المجموعات في سطر لوحدها فوق شرايح الأنواع */
+.pv-gtabs{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:.3rem;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:.26rem 12px .06rem!important;max-width:100%}
+.pv-gtabs::-webkit-scrollbar{display:none}
+.pv-gtabs .pv-gtab{font-size:.68rem!important;padding:.26rem .55rem!important}

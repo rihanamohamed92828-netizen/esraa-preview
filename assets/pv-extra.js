@@ -742,7 +742,7 @@
         a.textContent = g.name;
         box.appendChild(a);
       });
-      strip.insertBefore(box, strip.firstChild);
+      strip.parentNode.insertBefore(box, strip);
       if (window.pvPlaceBars) window.pvPlaceBars();
     })
     .catch(function () {});
