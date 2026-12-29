@@ -688,3 +688,50 @@ body.journey-page .jr-t h3::after{
   border-color:transparent!important;font-weight:800!important;
 }
 .pv-bar-strip .pv-sib.is-on::after,.pv-gbar .pv-gtab.is-on::after{display:none!important}
+
+
+/* =========================================================
+   FIX · ريكورد ريحانة (٤ حاجات)
+   ========================================================= */
+/* ٣- زرار واحد: «شوف الحالات» بس، وبنعرض الحالات نفسها على طول */
+@media (max-width:899px){
+  .more-row .gal-open-btn,.more-row .gal-hand{display:none!important}
+  .more-row .gal-link-big{display:inline-flex!important;margin-inline:auto!important}
+  #galRow[hidden]{display:flex!important}
+}
+/* ٤- الحالات كلها جنب بعض بنفس المقاس، سحب أفقي زي اللايف */
+@media (max-width:899px){
+  .gal-cases{align-items:stretch!important;gap:.55rem!important}
+  .gal-case{flex:0 0 clamp(148px,43vw,210px)!important;scroll-snap-align:start!important}
+  .gal-case-img{aspect-ratio:4/3!important}
+}
+
+
+/* =========================================================
+   FIX · اللوجو في نفس مستوى باقي عناصر البار + شكله زي الأصل
+   ========================================================= */
+@media (max-width:519px){
+  html body .hd .hd-in{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand act" "nav nav"!important;
+    align-items:center!important;column-gap:.45rem!important;row-gap:.18rem!important;
+  }
+  html body .hd .brand{
+    grid-area:brand!important;justify-self:start!important;
+    min-width:0!important;max-width:none!important;
+    display:inline-flex!important;align-items:center!important;gap:.34rem!important;
+  }
+  html body .hd .hd-act{grid-area:act!important;justify-self:end!important;align-items:center!important}
+  html body .hd .brand-mark{width:34px!important;height:34px!important;padding:4px!important;flex:none!important}
+  html body .hd .brand-txt{min-width:0!important;overflow:hidden!important}
+  html body .hd .brand-name{font-size:.76rem!important;max-width:38vw!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;display:block!important}
+  html body .hd .brand-sub{font-size:.56rem!important}
+}
+/* الدائرة والنقشة زي الأصل: دايرة دهبية رفيعة واللوجو جواها في النص */
+.hd a.brand .brand-mark{
+  border:1.5px solid rgba(233,178,73,.62)!important;border-radius:50%!important;
+  background:radial-gradient(circle at 50% 36%,rgba(233,178,73,.18),rgba(233,178,73,.04) 72%)!important;
+  box-shadow:0 0 0 3px rgba(233,178,73,.07),inset 0 0 8px rgba(233,178,73,.10)!important;
+  object-fit:contain!important;
+}
