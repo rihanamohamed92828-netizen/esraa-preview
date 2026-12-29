@@ -657,3 +657,34 @@ body.journey-page .jr-t h3::after{
 @media (prefers-reduced-motion:reduce){
   .pv-gtab.is-on,.cat-card .cat-ico,.pr-g .pr-ico,.svc-tile .st-ico{animation:none!important}
 }
+
+
+/* =========================================================
+   FIX · مراجعة ريحانة (٥ سكرين شوت)
+   ========================================================= */
+/* ١- اللوجو جوه الشاشة بمسافة متساوية من الحرفين */
+@media (max-width:899px){
+  html body .hd .hd-in{padding-inline:14px!important;box-sizing:border-box!important}
+  html body .hd .brand{padding-inline:.15rem!important;margin-inline-end:0!important}
+  html body .hd .brand-mark{margin-inline-start:0!important}
+  html body .hd{overflow:visible!important}
+}
+/* ٢- زرار واحد في المعرض: «شوف الصور» بس، واللينك التاني بيتشال على الموبايل */
+@media (max-width:899px){
+  .more-row .gal-link-big{display:none!important}
+  .more-row{justify-content:center!important;gap:.6rem!important}
+}
+/* ٣- بار القسم يعرض أنواع القسم الحالي بس (مش الخدمات/المشكلات) */
+.pv-bar-strip .pv-q,.pv-bar-strip .pv-sep{display:none!important}
+/* ٤- كروت الخدمات والمشكلات: ارتفاعات متساوية، وآخر كارت لوحده ياخد عرض الصف */
+.cat-grid{align-items:stretch!important;grid-auto-rows:1fr}
+.cat-card{height:100%!important}
+@media (max-width:899px){
+  .cat-grid .cat-card:last-child:nth-child(odd){grid-column:1/-1!important}
+}
+/* ٥- القسم الحالي واضح في البار */
+.pv-bar-strip .pv-sib.is-on,.pv-gbar .pv-gtab.is-on{
+  color:#2a1017!important;background:linear-gradient(180deg,#f7dc9f,#e6b665)!important;
+  border-color:transparent!important;font-weight:800!important;
+}
+.pv-bar-strip .pv-sib.is-on::after,.pv-gbar .pv-gtab.is-on::after{display:none!important}
