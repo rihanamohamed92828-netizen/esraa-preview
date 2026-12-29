@@ -735,3 +735,12 @@ body.journey-page .jr-t h3::after{
   box-shadow:0 0 0 3px rgba(233,178,73,.07),inset 0 0 8px rgba(233,178,73,.10)!important;
   object-fit:contain!important;
 }
+
+/* مجموعة القسم جوه بار صفحة التفاصيل: شرايح بتبدّل المجموعة */
+.pv-gtabs{display:flex;align-items:center;gap:.3rem;flex:0 0 auto;margin-inline-end:.1rem}
+.pv-gtabs .pv-gtab{
+  flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:.7rem;
+  padding:.3rem .58rem;border-radius:999px;color:rgba(246,237,234,.72);
+  border:1px solid rgba(233,178,73,.22);
+}
+.pv-gtabs .pv-gtab.is-on{color:#2a1017!important;background:linear-gradient(180deg,#f7dc9f,#e6b665)!important;border-color:transparent!important}

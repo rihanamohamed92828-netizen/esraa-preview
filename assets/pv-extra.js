@@ -711,3 +711,39 @@
   document.addEventListener('pv:lang', function () { setTimeout(loop, 120); });
   window.pvPlaceBars = loop;
 })();
+
+
+/* =========================================================
+   FIX · صفحة الأنواع (شبكة المربعات) اتشالت: البار بقى هو اللي
+   بيتنقل بين مجموعات القسم، وكل مجموعة تفتح أول نوع فيها.
+   ========================================================= */
+(function () {
+  var m = location.pathname.match(/\/(services|problems)\/([^\/]+)\//);
+  if (!m) return;
+  var sec = m[1], cur = m[2];
+  var strip = document.querySelector('.pv-bar-strip');
+  var meta = document.querySelector('meta[name="pv-assets"]');
+  if (!strip || !meta) return;
+  var assets = meta.getAttribute('content');
+  var base = assets.replace(/assets\/?$/, '') + sec + '/';
+  fetch(assets + 'groups.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var groups = d[sec] || [];
+      if (!groups.length) return;
+      var box = document.createElement('div');
+      box.className = 'pv-gtabs';
+      groups.forEach(function (g) {
+        var a = document.createElement('a');
+        a.className = 'pv-gtab' + (g.slug === cur ? ' is-on' : '');
+        a.href = base + g.slug + '/' + g.items[0].slug + '/';
+        a.setAttribute('data-ar', g.name);
+        a.setAttribute('data-en', g.name_en);
+        a.textContent = g.name;
+        box.appendChild(a);
+      });
+      strip.insertBefore(box, strip.firstChild);
+      if (window.pvPlaceBars) window.pvPlaceBars();
+    })
+    .catch(function () {});
+})();
