@@ -29,6 +29,7 @@ body{padding-top:65px}
   body{padding-top:58px}
   .hd-in{padding:0 20px}
   .hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark,.hd .brand-mark{width:30px!important;height:30px!important;border-radius:7px}
+  .hd a.brand .brand-txt{transform:translateY(-7px)}
   .hd .brand-name{font-size:16.32px}
   .hd .brand-sub{font-size:10.56px}
   .hd .nav{font-size:14.4px;gap:17.6px}
