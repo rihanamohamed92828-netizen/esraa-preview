@@ -1693,7 +1693,7 @@
     'border-bottom:0!important;box-shadow:none!important}',
     '.hd .brand-name,.hd .brand-sub,.hd .nav a,.hd .nav-glow,.hd .lang,.hd .sbtn{',
     'text-shadow:0 1px 2px rgba(0,0,0,.96),0 0 5px rgba(0,0,0,.92),0 0 14px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.65)!important}',
-    '.hd,.hd.scrolled,.hd.hd-away{position:static!important;inset:auto!important;',
+    '.hd,.hd.scrolled,.hd.hd-away{position:fixed!important;inset:0 0 auto 0!important;',
     'transform:none!important}',
     '.subnav,.subnav.open,.subnav.bar-fixed{position:static!important;inset:auto!important;',
     'top:auto!important}',
