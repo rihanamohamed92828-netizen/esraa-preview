@@ -5580,3 +5580,15 @@ html[dir="ltr"] .cat-grid.idx-cards .cat-card .arr::before{
 /* active nav item: plain text, no box, single layer */
 .hd .nav-glow,.nav-glow{background:none!important;border:0!important;box-shadow:none!important;animation:none!important;text-shadow:none!important}
 .nav-glow::before,.nav-glow::after{content:none!important;display:none!important}
+
+/* header matched to the live bar */
+@media (max-width:899px){
+  .hd{height:78px!important;min-height:78px!important}
+  body{padding-top:78px!important}
+  .hd .hd-in{height:78px!important}
+}
+@media (min-width:900px){
+  .hd .brand-mark{width:20px!important;height:20px!important}
+  .hd{height:58px!important;min-height:58px!important}
+}
+.hd .brand-mark{flex:0 0 auto}
