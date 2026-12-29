@@ -812,3 +812,11 @@ body.journey-page .jr-t h3::after{
   html body .hd .brand-txt{display:flex!important;flex-direction:column!important;justify-content:center!important}
   html body .hd .hd-act{align-self:center!important}
 }
+
+/* محاذاة اللوجو بالظبط + سلايدر قبل/بعد أسهل في السحب على اللمس */
+@media (max-width:519px){
+  html body .hd a.brand .brand-mark{top:7px!important}
+}
+.case-range{touch-action:pan-y!important;-webkit-user-select:none;user-select:none}
+.cases-card .case-slide{aspect-ratio:4/3;height:auto}
+.cases-card .case-slide .case-img{object-fit:cover;background-size:cover;background-position:center}
