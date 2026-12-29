@@ -1,7 +1,7 @@
 
 /* ===== header + second bar: one component, one file ===== */
-.hd{position:fixed;inset:0 0 auto 0;z-index:60;height:65px;background:rgba(18,7,10,.82);
-  backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,195,178,.12);font-family:var(--text,system-ui)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;height:65px;background:transparent;border-bottom:0;box-shadow:none;font-family:var(--text,system-ui)}
+.hd.scrolled{background:rgba(12,5,7,.55)}
 .hd-in{height:100%;display:flex;align-items:center;gap:.6rem;padding:0 12px;max-width:1440px;margin:0 auto}
 .hd a.brand{display:flex;align-items:center;gap:.55rem;min-width:0;text-decoration:none}
 .hd .hd-in a.brand img.brand-mark,.hd a.brand img.brand-mark,.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark{width:34px!important;height:34px!important;border-radius:8px!important;object-fit:cover!important;flex:0 0 auto;background:#2b2b30!important;padding:0!important;border:0!important;box-shadow:none!important;transform:translateY(12px);animation:none!important}
