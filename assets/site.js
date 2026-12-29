@@ -1227,7 +1227,9 @@
   var PVROOT = (function(){
     var s = document.querySelector('script[src*="site.js"]');
     var u = s ? s.src : location.href;
-    return u.replace(/assets\/site\.js.*$/, '');
+    try { u = new URL(u, location.href).pathname; } catch(e) {}
+    u = u.replace(/assets\/site\.js.*$/, '');
+    return u.charAt(u.length - 1) === '/' ? u : u + '/';
   })();
   var box = bar.querySelector('.subnav-in');
   if(!box) return;
