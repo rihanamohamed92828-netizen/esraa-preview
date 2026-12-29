@@ -686,6 +686,7 @@
     var extra = 0;
     var gb = document.querySelector('.pv-gbar.pv-fixbar');
     if (gb && mobile) extra = Math.round(gb.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--pv-bars', extra + 'px');
     if (h) document.body.style.paddingTop = (h + extra) + 'px';
   }
 
