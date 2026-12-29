@@ -478,7 +478,7 @@
   /* البار زي اللايف بالظبط: نفس ترتيب اللايف + معرض الصور، ومفيش أي عنصر زيادة */
   var nav = hd.querySelector('.nav');
   if (nav) {
-    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'معرض الصور', 'أسئلة'];
+    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة', 'معرض الصور'];
     var links = [].slice.call(nav.children).filter(function (l) { return l.tagName === 'A'; });
     links.forEach(function (l) {
       var k = (l.getAttribute('data-ar') || l.textContent || '').trim();
