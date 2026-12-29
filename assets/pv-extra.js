@@ -683,7 +683,10 @@
     document.documentElement.style.setProperty('--hd-h', h + 'px');
     document.documentElement.style.setProperty('--pv-secnavh', '0px');
     document.documentElement.style.setProperty('--pv-bars', '0px');
-    if (h) document.body.style.paddingTop = h + 'px';
+    var extra = 0;
+    var gb = document.querySelector('.pv-gbar.pv-fixbar');
+    if (gb && mobile) extra = Math.round(gb.getBoundingClientRect().height);
+    if (h) document.body.style.paddingTop = (h + extra) + 'px';
   }
 
   function loop() {
