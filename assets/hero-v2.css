@@ -234,7 +234,6 @@
 .hd .hd-home:hover{background:rgba(217,168,81,.14)}
 @media (max-width:899px){
   .hd .hd-home{display:none}
-  .hd{background:linear-gradient(180deg,rgba(12,5,7,.86) 0%,rgba(12,5,7,.55) 78%,rgba(12,5,7,.12) 100%)!important}
 }
 
 @media (max-width:899px){
@@ -245,7 +244,6 @@
 }
 
 @media (max-width:899px){
-  .pv-hero{margin-top:0!important}
-  .pv-in{padding-top:clamp(.8rem,3.4vw,1.2rem)!important}
-  .hd{background:rgba(12,5,7,.94)!important;border-bottom:1px solid rgba(233,195,196,.10)!important}
+  .hd .nav a,.hd .brand-name,.hd .brand-sub,.hd .lang,.hd .hd-home{text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.75)}
+  .hd .brand-mark{filter:drop-shadow(0 1px 5px rgba(0,0,0,.85))}
 }
