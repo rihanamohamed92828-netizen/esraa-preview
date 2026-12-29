@@ -59,5 +59,10 @@
 </details></div>
 </main>
 <footer class="ft"><span>© 2026 د. إسراء عبد الناصر صبره</span><span>تصميم وتطوير Instinct</span></footer>
+<script>(function(){var b=document.querySelector(".bar");if(!b)return;var ls=[].slice.call(b.querySelectorAll("a"));
+var tg=ls.map(function(a){var id=a.getAttribute("href");return id&&id.length>1?document.querySelector(id):null});
+function u(){var best=-1;for(var i=0;i<tg.length;i++){if(tg[i]&&tg[i].getBoundingClientRect().top<160)best=i;}
+ls.forEach(function(a){a.removeAttribute("aria-current")});if(best>=0)ls[best].setAttribute("aria-current","page");}
+u();window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);})();</script>
 </body>
 </html>
