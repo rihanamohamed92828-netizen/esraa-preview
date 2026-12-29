@@ -1,0 +1,45 @@
+
+/* ===== header + second bar: one component, one file ===== */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;height:65px;background:rgba(18,7,10,.82);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,195,178,.12);font-family:var(--text,system-ui)}
+.hd-in{height:100%;display:flex;align-items:center;gap:.6rem;padding:0 12px;max-width:1440px;margin:0 auto}
+.hd .brand{display:flex;align-items:center;gap:.5rem;min-width:0;text-decoration:none}
+.hd .brand-mark{width:22px;height:22px;border-radius:0;object-fit:contain;flex:0 0 auto}
+.hd .brand-txt{display:flex;flex-direction:column;min-width:0}
+.hd .brand-name{font-size:9.28px;font-weight:700;color:#f6edea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .brand-sub{font-size:7.68px;color:rgba(246,237,234,.66);white-space:nowrap}
+.hd .nav{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-size:9.28px;font-weight:600}
+.hd .nav a{color:rgba(246,237,234,.82);text-decoration:none;padding:4.8px 1.92px;white-space:nowrap;background:none;border:0}
+.hd .nav a:hover,.hd .nav a[aria-current="page"]{color:#f7dc9f}
+.hd-act{display:flex;align-items:center;gap:.4rem}
+.hd .sbtn,.hd .lang,.hd .burger{background:none;border:0;color:rgba(246,237,234,.8);cursor:pointer;padding:0}
+.hd .lang{font-size:9.28px;display:flex;gap:2px;align-items:center}
+.hd .burger{display:none}
+body{padding-top:65px}
+
+.bar2{position:relative;z-index:5;background:#170a10;border-bottom:1px solid rgba(233,178,73,.18)}
+.bar2-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.28rem;padding:.32rem 10px;
+  max-width:1440px;margin:0 auto}
+.bar2-in a{color:rgba(246,237,234,.86);text-decoration:none;font-size:9.28px;line-height:1.9;
+  padding:.22rem .5rem;border:1px solid rgba(233,195,178,.16);border-radius:999px;background:rgba(255,255,255,.03);white-space:nowrap}
+.bar2-in a:hover,.bar2-in a[aria-current="page"]{color:#2a1017;background:linear-gradient(180deg,#f7dc9f,#e6b665);border-color:transparent}
+
+@media (min-width:900px){
+  .hd{height:58px}
+  body{padding-top:58px}
+  .hd-in{padding:0 20px}
+  .hd .brand-mark{width:20px;height:20px}
+  .hd .brand-name{font-size:16.32px}
+  .hd .brand-sub{font-size:10.56px}
+  .hd .nav{font-size:14.4px;gap:17.6px}
+  .hd .nav a{padding:8px 12px}
+  .hd .lang{font-size:12px}
+  .bar2-in a{font-size:12px;padding:.3rem .8rem}
+}
+@media (max-width:899px){
+  .hd .nav{display:none}
+  .hd .burger{display:inline-flex;flex-direction:column;gap:3px;width:18px}
+  .hd .burger span{display:block;height:1.5px;background:currentColor;border-radius:2px}
+  .bar2-in{gap:.24rem;padding:.3rem 8px}
+  .bar2-in a{font-size:9px;padding:.18rem .42rem}
+}

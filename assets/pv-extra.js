@@ -457,93 +457,11 @@
 })();
 
 /* =========================================================
-   الغلاف الجديد: لوجو إنجليزي + زرار الرئيسية + ترتيب البار
-   ========================================================= */
-(function () {
-  var hd = document.querySelector('header.hd') || document.querySelector('.hd');
-  if (!hd) return;
+   /* header/bar handled by hdr.py + assets/hdr.css */
 
-  var name = hd.querySelector('.brand-name');
-  var sub = hd.querySelector('.brand-sub');
-  /* الاسم العربي في البار، والإنجليزي الصغير تحته */
-  if (name) {
-    name.classList.remove('pv-brand-en');
-  }
-  if (sub) {
-    sub.setAttribute('data-ar', 'Esraa Sabrah');
-    sub.setAttribute('data-en', 'Esraa Sabrah');
-    sub.textContent = 'Esraa Sabrah';
-  }
+  /* /* header/bar handled by hdr.py + assets/hdr.css */
 
-  /* البار زي اللايف بالظبط: نفس ترتيب اللايف + معرض الصور، ومفيش أي عنصر زيادة */
-  var nav = hd.querySelector('.nav');
-  if (nav) {
-    var want = ['عن الطبيبة', 'رحلة العلاج', 'الخدمات', 'المشكلات', 'أسئلة', 'معرض الصور'];
-    var links = [].slice.call(nav.children).filter(function (l) { return l.tagName === 'A'; });
-    links.forEach(function (l) {
-      var k = (l.getAttribute('data-ar') || l.textContent || '').trim();
-      if (want.indexOf(k) === -1) l.style.setProperty('display', 'none', 'important');
-    });
-    links.sort(function (a, b) {
-      var ia = want.indexOf((a.getAttribute('data-ar') || a.textContent || '').trim());
-      var ib = want.indexOf((b.getAttribute('data-ar') || b.textContent || '').trim());
-      if (ia < 0) ia = 99;
-      if (ib < 0) ib = 99;
-      return ia - ib;
-    });
-    links.forEach(function (l) { nav.appendChild(l); });
-    var stray = nav.querySelector('.pv-home');
-    if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
-  }
-
-  var tag = document.querySelector('.pv-tag span');
-  if (tag) {
-    tag.setAttribute('data-ar', 'لابستامه أجمل .. مدى الحياة');
-    tag.setAttribute('data-en', 'For a more beautiful smile .. for life');
-    tag.textContent = 'لابستامه أجمل .. مدى الحياة';
-  }
-})();
-
-  /* على الموبايل: البار بيتزحلق أفقي بدل ما الكلام يلزق في بعضه */
-  (function () {
-    var nav = document.querySelector('.hd .nav');
-    if (!nav) return;
-    function fit() {
-      var small = window.innerWidth <= 899;
-      var set = function (el, prop, val) {
-        if (small) el.style.setProperty(prop, val, 'important');
-        else el.style.removeProperty(prop);
-      };
-      set(nav, 'gap', '.5rem');
-      set(nav, 'justify-content', 'flex-start');
-      set(nav, 'flex-wrap', 'nowrap');
-      set(nav, 'overflow-x', 'auto');
-      [].forEach.call(nav.children, function (a) {
-        set(a, 'flex', '0 0 auto');
-        set(a, 'padding-inline', '.12rem');
-        set(a, 'margin-inline', '.14rem');
-      });
-    }
-    fit();
-    window.addEventListener('resize', fit);
-  })();
-
-/* صفحات التصنيف: بار الأنواع كامل العرض وثابت، والبار القديم يختفي */
-(function () {
-  var types = document.querySelector('.pv-types');
-  if (!types) return;
-  document.body.classList.add('pv-hasbar');
-  function measure() {
-    var h = Math.round(types.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--pv-typesh', h + 'px');
-    var nav = document.querySelector('.pv-secnav');
-    var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--pv-bars', (navH + h) + 'px');
-  }
-  measure();
-  window.addEventListener('resize', measure);
-  setTimeout(measure, 400);
-})();
+/* /* header/bar handled by hdr.py + assets/hdr.css */
 
 /* زر «شوف الصور»: يعرض/يخفي صور الحالات جانب بعض */
 (function () {
