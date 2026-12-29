@@ -919,8 +919,6 @@ body.journey-page .jr-t h3::after{
 .pv-gcard-img.is-art img{width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 
 /* كلمة «دكتورة» فوق الاسم: من غير الخطين وأوضح وأكبر على الموبايل */
-.pv-eyebrow::before,.pv-eyebrow::after{display:none!important;content:none!important}
-.pv-eyebrow{gap:0!important;justify-content:center!important}
 .pv-eyebrow span{
   font-size:1.02rem!important;font-weight:800!important;letter-spacing:.02em;
   color:#f7dc9f!important;background:rgba(233,178,73,.14);border:1px solid rgba(233,178,73,.42);
