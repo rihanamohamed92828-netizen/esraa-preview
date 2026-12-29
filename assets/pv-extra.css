@@ -90,12 +90,16 @@ body.journey-page .jr-card{padding-block:1.15rem}
 /* ---------- the gallery gets its own name in the bar ---------- */
 .hd .nav a[data-ar="معرض الصور"]{white-space:nowrap}
 
-/* ---------- the old gold logo, readable in the bar ---------- */
+/* ---------- العلامة جوه دايرة زي الموقع القديم ---------- */
 .hd a.brand .brand-mark{
-  width:40px!important;height:40px!important;padding:0!important;border:0;border-radius:0;background:none;
+  width:40px!important;height:40px!important;padding:5px!important;box-sizing:border-box;
+  border:1.5px solid rgba(233,178,73,.6)!important;border-radius:50%!important;
+  background:radial-gradient(circle at 50% 38%,rgba(233,178,73,.16),rgba(233,178,73,.05) 70%)!important;
+  box-shadow:0 0 0 3px rgba(233,178,73,.08),inset 0 0 8px rgba(233,178,73,.12);
   -webkit-mask-image:none;mask-image:none;object-fit:contain;
 }
-@media (max-width:899px){.hd a.brand .brand-mark{width:34px!important;height:34px!important}}
+.hd a.brand:hover .brand-mark{box-shadow:0 0 0 4px rgba(233,178,73,.18),inset 0 0 10px rgba(233,178,73,.2)}
+@media (max-width:899px){.hd a.brand .brand-mark{width:36px!important;height:36px!important;padding:4px!important}}
 .brand{gap:.55rem}
 
 /* ---------- the hero name reads as one word ---------- */
@@ -481,6 +485,59 @@ body.pv-hasbar .pv-bar{display:none!important}
 .hd.scrolled{background:rgba(12,5,7,.55)!important;backdrop-filter:blur(10px)!important}
 .pv-subnav.pv-subnav{background:rgba(43,43,48,.42)!important;backdrop-filter:blur(10px)!important;
   border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
+
+/* ================= FIX18: حركة واضحة على كل الصفحات ================= */
+@keyframes pvRise{0%{opacity:0;transform:translate3d(0,72px,0) scale(.93)}
+  55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pvRiseR{0%{opacity:0;transform:translate3d(84px,26px,0) scale(.94) rotate(1.6deg)}100%{opacity:1;transform:none}}
+@keyframes pvRiseL{0%{opacity:0;transform:translate3d(-84px,26px,0) scale(.94) rotate(-1.6deg)}100%{opacity:1;transform:none}}
+@keyframes pvPop{0%{opacity:0;transform:scale(.8) rotate(-2deg)}62%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
+.js .rv.in{animation:pvRise .95s cubic-bezier(.16,.84,.28,1) both!important;
+  animation-delay:calc(var(--i,0) * 95ms)!important}
+.js .sec-hd.rv.in h2,.js .page-h1.rv.in{animation:pvRise .9s cubic-bezier(.16,.84,.28,1) both!important}
+.js .cat-grid .cat-card.rv.in,.js .prc-list .prc.rv.in,.js .jr-list .jr-card.rv.in,
+.js .pr-groups .pr-g.rv.in{animation:pvPop .9s cubic-bezier(.22,1.2,.36,1) both!important;
+  animation-delay:calc(var(--i,0) * 105ms)!important}
+.js .hero-media.rv.in{animation:pvRiseL 1s cubic-bezier(.16,.84,.28,1) both!important}
+.js .hero-name.rv.in{animation:pvRiseR 1s cubic-bezier(.16,.84,.28,1) both!important}
+.js .book.rv.in,.js .book-form.rv.in,.js .svc-hero.rv.in{animation:pvRise .95s cubic-bezier(.16,.84,.28,1) both!important}
+
+/* حركة مستمرة محسوسة */
+@keyframes pvFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes pvBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pvDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-26px,20px,0) scale(1.1)}}
+@keyframes pvSweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+.pv-logo{animation:pvBreath 6s ease-in-out infinite!important}
+.hd a.brand .brand-mark{animation:pvFloat 5.5s ease-in-out infinite!important}
+.jr-ico,.cat-card .arr,.prc-img{animation:pvFloat 6.5s ease-in-out infinite!important}
+.cat-card:nth-child(2n) .arr,.jr-card:nth-child(2n) .jr-ico,.prc:nth-child(2n) .prc-img{
+  animation-duration:7.8s!important;animation-delay:.7s!important}
+.glow{animation:pvDrift 11s ease-in-out infinite!important}
+.glow-b{animation-duration:13s!important;animation-direction:alternate!important}
+.glow-c{animation-duration:15s!important}
+
+/* أزرار الحجز: لمعة دايمة + ضغطة */
+.btn,.pv-btn,.book-cta,.book-submit{position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .3s cubic-bezier(.22,1.2,.36,1),box-shadow .3s,filter .3s}
+.btn::after,.pv-btn::after,.book-cta::after,.book-submit::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);
+  animation:pvSweep 5.5s ease-in-out infinite}
+.btn:hover,.pv-btn:hover,.book-cta:hover,.book-submit:hover{transform:translateY(-3px) scale(1.02);
+  box-shadow:0 18px 34px -18px rgba(217,168,81,.85)}
+.btn:active,.pv-btn:active,.book-cta:active,.book-submit:active{transform:translateY(0) scale(.96)}
+@media (hover:hover){
+  .cat-card:hover,.pr-g:hover{transform:translateY(-10px)!important;
+    box-shadow:0 30px 52px -30px rgba(0,0,0,.95),0 0 0 1px rgba(233,178,73,.34) inset!important}
+  .prc:hover,.jr-card:hover{transform:translateY(-7px)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .pv-logo,.hd a.brand .brand-mark,.jr-ico,.cat-card .arr,.prc-img,.glow{animation:none!important}
+  .btn::after,.pv-btn::after,.book-cta::after,.book-submit::after{animation:none!important;display:none!important}
+  .js .rv.in,.js .sec-hd.rv.in h2,.js .cat-grid .cat-card.rv.in,.js .prc-list .prc.rv.in,
+  .js .jr-list .jr-card.rv.in,.js .pr-groups .pr-g.rv.in,.js .hero-media.rv.in,.js .hero-name.rv.in{
+    animation:none!important;opacity:1!important;transform:none!important}
+}
 
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}

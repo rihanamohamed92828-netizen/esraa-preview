@@ -463,16 +463,14 @@
 
   var name = hd.querySelector('.brand-name');
   var sub = hd.querySelector('.brand-sub');
+  /* الاسم العربي في البار، والإنجليزي الصغير تحته */
   if (name) {
-    name.setAttribute('data-ar', 'Esraa Sabrah');
-    name.setAttribute('data-en', 'Esraa Sabrah');
-    name.textContent = 'Esraa Sabrah';
-    name.classList.add('pv-brand-en');
+    name.classList.remove('pv-brand-en');
   }
   if (sub) {
-    sub.setAttribute('data-ar', 'Orthodontist');
-    sub.setAttribute('data-en', 'Orthodontist');
-    sub.textContent = 'Orthodontist';
+    sub.setAttribute('data-ar', 'Esraa Sabrah');
+    sub.setAttribute('data-en', 'Esraa Sabrah');
+    sub.textContent = 'Esraa Sabrah';
   }
 
   /* البار زي اللايف بالظبط: نفس ترتيب اللايف + معرض الصور، ومفيش أي عنصر زيادة */
