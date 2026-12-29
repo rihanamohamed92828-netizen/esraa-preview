@@ -650,75 +650,64 @@
 
 
 /* =========================================================
-   FIX · الهيدر والشرايط: طبقة واحدة بس على الموبايل
-   بننقل شريط الصفحة جوه الهيدر نفسه (static) بدل ما يكون ثابت فوقه،
-   فمستحيل يحصل تراكب مهما كان ارتفاع الهيدر أو مقاس الشاشة.
+   FIX · طبقة واحدة بس: البار الثابت بيقعد تحت الهيدر بالظبط،
+   ولما الهيدر يطلع مع السكرول البار يفضل ثابت في أول الشاشة (top:0).
+   مفيش أي احتمال تراكب لأن المكان بيتقاس لايف من rect الهيدر.
    ========================================================= */
 (function () {
   var hd = document.querySelector('.hd');
   if (!hd) return;
   var mq = window.matchMedia('(max-width:899px)');
-  var adopted = [];
+  var bars = [];
+  var lastKey = '';
 
-  function measure() {
-    var h = Math.round(hd.getBoundingClientRect().height);
-    if (!h) return;
-    document.documentElement.style.setProperty('--pv-hdtop', h + 'px');
-    document.documentElement.style.setProperty('--hd-h', h + 'px');
-    document.documentElement.style.setProperty('--pv-bars', '0px');
-    document.body.style.paddingTop = h + 'px';
-  }
-
-  function adopt(el) {
-    if (!el || el.__pvHome || el.__pvSkip) return;
-    if (!mq.matches) { el.__pvSkip = true; setTimeout(function(){ if(el) el.__pvSkip = false; }, 1200); return; }
-    el.__pvHome = { parent: el.parentNode, next: el.nextSibling };
-    el.classList.add('pv-inhd');
-    hd.appendChild(el);
-    adopted.push(el);
-    measure();
-    setTimeout(measure, 160);
-    setTimeout(measure, 700);
-  }
-
-  function release(el) {
-    if (!el || !el.__pvHome) return;
-    var h = el.__pvHome;
-    el.__pvHome = null;
-    el.classList.remove('pv-inhd');
-    if (h.next && h.next.parentNode === h.parent) h.parent.insertBefore(el, h.next);
-    else h.parent.appendChild(el);
-    adopted = adopted.filter(function (x) { return x !== el; });
-    measure();
-  }
-
-  window.pvAdoptBar = adopt;
-  window.pvMeasureHeader = measure;
-
-  function scan() {
+  function collect() {
     var list = document.querySelectorAll('.pv-bar,.pv-types,.pv-gbar');
-    for (var i = 0; i < list.length; i++) adopt(list[i]);
+    bars = [];
+    for (var i = 0; i < list.length; i++) {
+      list[i].classList.add('pv-fixbar');
+      bars.push(list[i]);
+    }
   }
 
-  scan();
-  setTimeout(scan, 350);
-  setTimeout(scan, 1200);
-  setTimeout(scan, 2400);
+  function place() {
+    var mobile = mq.matches;
+    var hb = Math.round(hd.getBoundingClientRect().bottom);
+    var h = Math.round(hd.getBoundingClientRect().height);
+    var top = Math.max(0, hb);
+    for (var i = 0; i < bars.length; i++) {
+      if (mobile) bars[i].style.top = top + 'px';
+      else bars[i].style.top = '';
+    }
+    document.documentElement.style.setProperty('--pv-hdtop', top + 'px');
+    document.documentElement.style.setProperty('--hd-h', h + 'px');
+    document.documentElement.style.setProperty('--pv-secnavh', '0px');
+    document.documentElement.style.setProperty('--pv-bars', '0px');
+    if (h) document.body.style.paddingTop = h + 'px';
+  }
 
+  function loop() {
+    collect();
+    place();
+  }
+
+  var raf = 0;
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; place(); });
+  }
+
+  loop();
+  [60, 200, 600, 1400, 2600].forEach(function (t) { setTimeout(loop, t); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', loop);
+  if (mq.addEventListener) mq.addEventListener('change', loop);
+  window.addEventListener('load', loop);
+  if (window.ResizeObserver) { new ResizeObserver(place).observe(hd); }
   if (window.MutationObserver) {
-    var mo = new MutationObserver(function () { scan(); });
+    var mo = new MutationObserver(function () { loop(); });
     mo.observe(document.body, { childList: true, subtree: true });
   }
-
-  function onSize() {
-    if (!mq.matches) { adopted.slice().forEach(release); }
-    else { scan(); }
-    measure();
-  }
-  window.addEventListener('resize', onSize);
-  if (mq.addEventListener) mq.addEventListener('change', onSize);
-  if (window.ResizeObserver) { new ResizeObserver(measure).observe(hd); }
-  window.addEventListener('load', measure);
-  document.addEventListener('pv:lang', function () { setTimeout(measure, 120); });
-  [0, 80, 240, 600, 1400, 2600].forEach(function (t) { setTimeout(measure, t); });
+  document.addEventListener('pv:lang', function () { setTimeout(loop, 120); });
+  window.pvPlaceBars = loop;
 })();

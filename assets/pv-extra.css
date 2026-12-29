@@ -601,35 +601,29 @@ body.pv-hasbar .pv-bar{display:none!important}
 
 
 /* =========================================================
-   FIX · طبقة واحدة بس: شرايط الصفحة بتقعد جوه الهيدر على الموبايل
-   (مفيش أي بار ثابت بيتحسب فوق هيدر تاني — عشان مايحصلش تراكب أبدًا)
+   FIX · طبقة واحدة بس: شرايط الصفحة ثابتة تحت الهيدر بالظبط (top محسوب لايف)
    ========================================================= */
 @media (max-width:899px){
-  .hd .pv-inhd{
-    position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
-    width:100%!important;max-width:100%!important;min-width:0!important;transform:none!important;
-    background:transparent!important;border:0!important;box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:auto!important;
-    margin:0!important;padding:0!important;
+  .pv-fixbar{
+    position:fixed!important;inset-inline:0!important;left:0!important;right:0!important;
+    width:100%!important;max-width:100%!important;z-index:42!important;
+    background:rgba(14,5,9,.94)!important;border-bottom:1px solid rgba(233,178,73,.22)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+    margin:0!important;
   }
-  .hd .pv-inhd .pv-bar-in{display:none!important}
-  .hd .pv-inhd .pv-bar-strip{
+  .pv-fixbar .pv-bar-in{display:none!important}
+  .pv-fixbar .pv-bar-strip,.pv-fixbar .pv-gbar-in,.pv-fixbar .pv-types-in{
     display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
     justify-content:flex-start!important;align-items:center!important;
-    gap:.32rem!important;padding:.05rem 12px .34rem!important;scrollbar-width:none;
+    gap:.32rem!important;padding:.24rem 12px .3rem!important;scrollbar-width:none;
     -webkit-overflow-scrolling:touch;
   }
-  .hd .pv-inhd .pv-bar-strip::-webkit-scrollbar{display:none}
-  .hd .pv-inhd .pv-gbar-in,.hd .pv-inhd .pv-types-in{
-    flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;
-    padding:.05rem 12px .34rem!important;gap:.32rem!important;scrollbar-width:none;
-  }
-  .hd .pv-inhd .pv-gtab,.hd .pv-inhd .pv-type,.hd .pv-inhd .pv-q,.hd .pv-inhd .pv-sib{
+  .pv-fixbar .pv-bar-strip::-webkit-scrollbar,.pv-fixbar .pv-gbar-in::-webkit-scrollbar,
+  .pv-fixbar .pv-types-in::-webkit-scrollbar{display:none}
+  .pv-fixbar .pv-gtab,.pv-fixbar .pv-type,.pv-fixbar .pv-q,.pv-fixbar .pv-sib{
     flex:0 0 auto!important;white-space:nowrap!important;font-size:.7rem!important;padding:.3rem .58rem!important;
   }
-  /* زرار الحجز الذهبي المكرر: واحدة بس (البيضاء اللي في الهيدر) */
   .pv-bar-cta{display:none!important}
-  /* الناف بار: كل العناصر — ومعرض الصور — تبان في البار على ٣٢٠–٤١٤ */
   .hd .nav{gap:.3rem!important;overflow-x:auto!important}
   .hd .nav a{font-size:.73rem!important;letter-spacing:-.012em!important;padding-inline:.06rem!important}
 }
