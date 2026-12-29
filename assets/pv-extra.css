@@ -786,3 +786,20 @@ body.journey-page .jr-t h3::after{
   html body .hd .nav{gap:.1rem!important}
   html body .hd .nav a{font-size:.58rem!important;letter-spacing:-.03em!important;padding-inline:0!important}
 }
+
+/* الاسم العربي يفضل ظاهر مع اللوجو في نفس سطر عناصر البار على ٣٦٠ */
+@media (max-width:519px){
+  html body .hd .brand-txt{display:block!important;min-width:0!important;overflow:hidden!important}
+  html body .hd .brand{gap:.2rem!important;max-width:none!important;overflow:visible!important}
+  html body .hd .brand-mark{width:26px!important;height:26px!important;padding:3px!important;top:0!important}
+  html body .hd .brand-name{font-size:.58rem!important;max-width:none!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;line-height:1.2!important}
+  html body .hd .brand-sub{font-size:.48rem!important;line-height:1.1!important}
+  html body .hd .hd-in{column-gap:.22rem!important}
+  html body .hd .hd-act{gap:.24rem!important}
+  html body .hd .hd-act .btn-cream{font-size:.58rem!important;padding:.32em .62em!important}
+  html body .hd .hd-act .lang{font-size:.58rem!important}
+  html body .hd .hd-act .hd-home{font-size:.56rem!important;padding:.26em .46em!important;gap:.2rem!important}
+  html body .hd .hd-act .hd-home svg{width:10px!important;height:10px!important}
+  html body .hd .hd-act .sbtn{width:20px!important;height:20px!important}
+}
