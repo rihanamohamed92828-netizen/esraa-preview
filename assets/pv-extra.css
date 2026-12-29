@@ -585,5 +585,16 @@ body.pv-hasbar .pv-bar{display:none!important}
 /* البار المكرر بتاع الموقع مش محتاجينه — بار الأقسام بتاعنا هو الظاهر */
 .subnav,.subnav.open{display:none!important}
 
+/* ---------- بار الخدمات (أنواع الخدمات) سطر واحد بيتحرك بالعرض ---------- */
+.pv-types-in{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  overflow-y:hidden!important;align-items:center;gap:.3rem!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%!important}
+.pv-types-in::-webkit-scrollbar{display:none}
+.pv-type{flex:0 0 auto!important;white-space:nowrap!important}
+@media (max-width:899px){
+  .pv-types-in{padding:.3rem 12px .35rem!important}
+  .pv-type{font-size:.74rem!important;padding:.3rem .55rem!important}
+}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}

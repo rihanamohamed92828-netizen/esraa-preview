@@ -621,7 +621,7 @@
   if (!box) return;
   var hd = document.querySelector('header.hd') || document.querySelector('.hd');
   box.innerHTML = MAP[key].map(function (it) { return '<a href="' + it[0] + '">' + it[1] + '</a>'; }).join('');
-  bar.classList.add('open', 'pv-autoopen');
+  /* بار واحد بس: بار الأنواع اللي جوه الصفحة هو الظاهر */
   function place() {
     var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
     bar.style.setProperty('top', h + 'px', 'important');
