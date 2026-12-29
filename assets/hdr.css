@@ -4,7 +4,7 @@
 .hd.scrolled{background:rgba(12,5,7,.55)}
 .hd-in{height:100%;display:flex;align-items:center;gap:.6rem;padding:0 12px;max-width:1440px;margin:0 auto}
 .hd a.brand{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;text-decoration:none;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
-.hd .hd-in a.brand img.brand-mark,.hd a.brand img.brand-mark,.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark{width:1.32em!important;height:1.32em!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 auto;background:#2b2b30!important;padding:0!important;border:0!important;box-shadow:none!important;transform:none!important;animation:none!important}
+.hd .hd-in a.brand img.brand-mark,.hd a.brand img.brand-mark,.hd .hd-in a.brand .brand-mark,.hd a.brand .brand-mark{width:1.32em!important;height:1.32em!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 auto;background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;transform:none!important;animation:none!important}
 .hd a.brand .brand-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;line-height:1.12;margin:0!important;padding:0!important}
 .hd a.brand .brand-ring{display:inline-flex;align-items:center;gap:.42em;border:1px solid rgba(246,237,234,.15);background:rgba(246,237,234,.045);border-radius:999px;padding:.14em .5em;line-height:1.15}
 .hd a.brand .brand-name{font-size:13.76px!important;font-weight:700;color:#f6edea;white-space:nowrap;display:inline-block;border:0!important;background:none!important;border-radius:0!important;padding:0!important;line-height:1.5}
