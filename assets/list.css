@@ -1117,3 +1117,51 @@ section[id],main [id],.sec,.jr-step[id],.sec-hd[id]{scroll-margin-top:calc(var(-
   color:#f7efe7;background:rgba(18,7,10,.72);border:1px solid rgba(233,178,73,.35);border-radius:999px;padding:.1rem .45rem}
 .gal-tag-b{color:#2a1017;background:linear-gradient(180deg,#f7dc9f,#e6b665);border-color:transparent}
 @media (min-width:900px){.gal-pair{grid-template-columns:1fr 1fr}}
+/* ===== home page blocks ===== */
+.sec{padding:1.1rem 0}
+.sec-in{max-width:1080px;margin-inline:auto;padding-inline:1rem}
+.sec-in-narrow{max-width:760px}
+.sec-hd h2{font-family:"El Messiri",serif;font-size:1.28rem;margin:.2rem 0 .8rem;text-align:right}
+.faq{display:grid;gap:.5rem}
+.qa{background:rgba(255,255,255,.028);border:1px solid rgba(233,178,73,.18);border-radius:14px;padding:.15rem .8rem}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;cursor:pointer;list-style:none;padding:.7rem 0;font-size:.88rem;font-weight:600;color:#f7efe7}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{width:10px;height:10px;border-inline-end:2px solid #e9b249;border-block-end:2px solid #e9b249;transform:rotate(45deg);transition:transform .2s;flex:0 0 auto}
+.qa[open] summary i{transform:rotate(-135deg)}
+.qa-b p{margin:0 0 .7rem;font-size:.82rem;line-height:1.7;color:rgba(246,237,234,.72);text-align:right}
+.gal-cine{padding:1rem 0 1.4rem;overflow:hidden;max-width:100%}
+.gal-cine-link{display:block;text-decoration:none;max-width:100%;overflow:hidden}
+.gal-cine-track-wrap{overflow-x:auto;max-width:100%;scrollbar-width:none}
+.gal-cine-track-wrap::-webkit-scrollbar{display:none}
+.gal-cine-track{display:flex;gap:.5rem;padding:0 1rem;width:max-content}
+.gc-pair{display:flex;gap:.35rem}
+.gc-img{position:relative;width:120px;height:90px;border-radius:12px;overflow:hidden;background:#1a0a10;flex:0 0 auto}
+.gc-img img{width:100%;height:100%;object-fit:cover}
+.gc-img em{position:absolute;inset-inline-start:.3rem;top:.3rem;font-size:.58rem;font-style:normal;font-weight:700;color:#f7efe7;background:rgba(18,7,10,.75);border:1px solid rgba(233,178,73,.35);border-radius:999px;padding:.05rem .4rem}
+@media (min-width:900px){.gc-img{width:210px;height:150px}}
+
+/* booking block: same shape as the live form, submits nowhere on the preview */
+.sec-book .sec-hd h2{text-align:right}
+.book{display:grid;gap:.7rem;background:linear-gradient(158deg,rgba(233,195,196,.055),rgba(233,195,196,.012) 60%,rgba(0,0,0,.18));
+  border:1px solid rgba(226,192,140,.20);border-radius:18px;padding:.9rem .8rem}
+.bstep{border:0;margin:0;padding:0}
+.bstep legend{display:flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;color:#f7efe7;padding:0 0 .5rem}
+.bstep-n{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.68rem;color:#2a1017;background:linear-gradient(180deg,#f7dc9f,#e6b665)}
+.chips-days,.chips-time{display:grid;gap:.35rem}
+.chips-days{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chips-time{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:block;text-align:center;font-size:.68rem;line-height:1.35;color:rgba(246,237,234,.8);
+  border:1px solid rgba(233,178,73,.22);border-radius:11px;padding:.35rem .2rem;background:rgba(255,255,255,.03)}
+.chip span b{font-size:.82rem;color:#f7efe7}
+.chip input:checked+span{color:#2a1017;background:linear-gradient(180deg,#f7dc9f,#e6b665);border-color:transparent}
+.chip input:checked+span b{color:#2a1017}
+.fld{display:grid;gap:.25rem;margin-bottom:.45rem}
+.fld span{font-size:.72rem;color:rgba(246,237,234,.65)}
+.fld input{font:inherit;font-size:.85rem;color:#f7efe7;background:rgba(255,255,255,.04);border:1px solid rgba(233,178,73,.22);border-radius:11px;padding:.55rem .7rem;text-align:right}
+.btn-book{font:inherit;font-weight:700;font-size:.9rem;color:#2a1017;background:linear-gradient(180deg,#f7dc9f,#e6b665);border:0;border-radius:999px;padding:.75rem 1rem;cursor:pointer}
+@media (min-width:900px){.book{grid-template-columns:1fr 1fr;align-items:start}.bstep:last-of-type{grid-column:1/-1}.btn-book{grid-column:1/-1;justify-self:center;min-width:240px}}
+
+.gal-cine-h{font-family:"El Messiri",serif;font-size:1.28rem;text-align:right;padding:0 1rem;margin:.4rem 0 .2rem}
+.gal-cine-sub{font-size:.8rem;color:rgba(246,237,234,.6);text-align:right;padding:0 1rem;margin:0 0 .6rem}
