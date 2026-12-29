@@ -962,3 +962,12 @@ details.pv-gcard[open] .pv-icards{display:grid}
   border-bottom:1px solid rgba(233,178,73,.20)!important;box-shadow:0 14px 26px -22px rgba(0,0,0,.95)!important}
 @media (max-width:899px){.pv-subnav.pv-subnav{top:65px!important}}
 .pv-subnav svg,.pv-subnav .pv-glow,.pv-subnav::before,.pv-subnav::after{display:none!important;content:none!important}
+
+/* her word (8:36 PM): the name and the "أخصائية تقويم أسنان" line sit a touch
+   higher, and both stay above the fold on a normal laptop screen - nothing
+   else in the hero moves. */
+.pv-in{padding-top:calc(var(--hd-h,72px) + clamp(.1rem,.8vh,.55rem))!important}
+@media (max-height:720px){
+  .pv-in{padding-top:calc(var(--hd-h,72px) + 0px)!important}
+  .pv-feats{margin-top:.35rem!important}
+}
