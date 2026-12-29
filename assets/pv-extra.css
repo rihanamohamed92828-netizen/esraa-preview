@@ -571,5 +571,16 @@ body.pv-hasbar .pv-bar{display:none!important}
   html body .hd .brand-name{font-size:.9rem!important;max-width:44vw!important}
 }
 
+/* ---------- بار الخدمات ثابت وظاهر، سطر واحد بيتحرك بالعرض على الموبايل ---------- */
+.subnav{display:none!important}
+.subnav .subnav-in{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  overflow-y:hidden!important;align-items:center;gap:.3rem!important;padding:.35rem 14px .4rem!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;max-height:none!important}
+.subnav .subnav-in::-webkit-scrollbar{display:none}
+.subnav .subnav-in a{flex:0 0 auto!important;white-space:nowrap!important}
+@media (max-width:899px){
+  .subnav .subnav-in a{font-size:.75rem!important;padding:.32rem .6rem!important}
+}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}

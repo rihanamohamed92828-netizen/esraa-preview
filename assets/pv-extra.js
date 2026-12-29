@@ -591,6 +591,48 @@
   row.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 
+
+/* =========================================================
+   بار الخدمات: ظاهر ثابت في صفحات الخدمات، وعناصره بتنقل على طول
+   ========================================================= */
+(function () {
+  var bar = document.querySelector('.pv-subnav');
+  if (!bar) return;
+  var _a0 = document.querySelector('.hd .nav a');
+  var P = _a0 ? (_a0.getAttribute('href') || '').replace(/about\/.*$/, '') : '';
+  var MAP = {
+    '/services/': [[P + 'services/assessment/', 'الكشف والتشخيص'], [P + 'services/options/', 'أنواع التقويم'],
+                   [P + 'services/advanced/', 'التقويم المتقدم'], [P + 'services/early/', 'تقويم الأطفال'],
+                   [P + 'services/special/', 'العلاجات التخصصية'], [P + 'services/retention/', 'التثبيت بعد التقويم'],
+                   [P + 'services/care/', 'المتابعة والطوارئ']],
+    '/problems/': [[P + 'problems/alignment/', 'ترتيب الأسنان'], [P + 'problems/bite/', 'العضة والإطباق'],
+                   [P + 'problems/jaw-growth/', 'نمو الفكين'], [P + 'problems/eruption/', 'بزوغ الأسنان'],
+                   [P + 'problems/habits/', 'العادات الفموية'], [P + 'problems/smile/', 'جمال الابتسامة']],
+    '/journey/': [[P + 'journey/#s1', 'الاستشارة الأولى'], [P + 'journey/#s2', 'الفحص والتشخيص'],
+                  [P + 'journey/#s3', 'خطة العلاج'], [P + 'journey/#s4', 'التهيئة قبل التقويم'],
+                  [P + 'journey/#s5', 'تركيب التقويم'], [P + 'journey/#s6', 'المتابعة']]
+  };
+  var path = location.pathname;
+  var key = path.indexOf('/services/') === 0 ? '/services/'
+          : path.indexOf('/problems/') === 0 ? '/problems/'
+          : path.indexOf('/journey/') === 0 ? '/journey/' : null;
+  if (!key) return;
+  var box = bar.querySelector('.pv-subnav-in');
+  if (!box) return;
+  var hd = document.querySelector('header.hd') || document.querySelector('.hd');
+  box.innerHTML = MAP[key].map(function (it) { return '<a href="' + it[0] + '">' + it[1] + '</a>'; }).join('');
+  bar.classList.add('open', 'pv-autoopen');
+  function place() {
+    var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+    bar.style.setProperty('top', h + 'px', 'important');
+    document.documentElement.style.setProperty('--pv-autoh', Math.round(h + bar.getBoundingClientRect().height) + 'px');
+  }
+  place();
+  setTimeout(place, 250);
+  window.addEventListener('resize', place);
+  document.addEventListener('click', function (e) { if (!e.target.closest('.pv-subnav')) return; }, true);
+})();
+
 /* pv-langsync: bars, group cards and the gallery slider follow the page language */
 (function () {
   function apply() {
