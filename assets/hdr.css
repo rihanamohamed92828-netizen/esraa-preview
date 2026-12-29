@@ -17,6 +17,7 @@
 .hd .burger{display:none}
 body{padding-top:65px}
 
+main{padding-top:.9rem}
 .bar2{position:relative;z-index:5;background:#170a10;border-bottom:1px solid rgba(233,178,73,.18)}
 .bar2-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.28rem;padding:.32rem 10px;
   max-width:1440px;margin:0 auto}
@@ -37,6 +38,7 @@ body{padding-top:65px}
   .bar2-in a{font-size:12px;padding:.3rem .8rem}
 }
 @media (max-width:899px){
+  main{padding-top:.7rem}
   .hd .nav{display:none}
   .hd .burger{display:inline-flex;flex-direction:column;gap:3px;width:18px}
   .hd .burger span{display:block;height:1.5px;background:currentColor;border-radius:2px}
