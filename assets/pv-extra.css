@@ -913,3 +913,7 @@ body.journey-page .jr-t h3::after{
 @media (max-width:899px){
   html body .hd a.brand .brand-mark{width:22px!important;height:22px!important;padding:0!important;top:0!important}
 }
+
+/* صورة/رسمة المجموعة جوه الكارت العريض */
+.pv-gcard-img.is-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(233,178,73,.22),rgba(233,178,73,.04) 72%)}
+.pv-gcard-img.is-art img{width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
