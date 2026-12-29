@@ -582,5 +582,8 @@ body.pv-hasbar .pv-bar{display:none!important}
   .subnav .subnav-in a{font-size:.75rem!important;padding:.32rem .6rem!important}
 }
 
+/* البار المكرر بتاع الموقع مش محتاجينه — بار الأقسام بتاعنا هو الظاهر */
+.subnav,.subnav.open{display:none!important}
+
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}
