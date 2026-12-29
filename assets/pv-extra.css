@@ -934,3 +934,5 @@ body.journey-page .jr-t h3::after{
 .subnav .subnav-in a{background:rgba(233,178,73,.07)!important}
 .subnav .subnav-in a:hover,.subnav .subnav-in a.is-on{color:#2a1017!important;background:linear-gradient(180deg,#f7dc9f,#e6b665)!important;border-color:transparent!important}
 .pv-gbar,.pv-gtabs,.pv-secbar,.pv-types{background:#170a10!important;background-image:none!important}
+.subnav .subnav-in,.subnav.open .subnav-in{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;overflow:visible!important;max-width:100%!important;width:100%!important;gap:.3rem!important;transform:none!important}
+.subnav .subnav-in a,.subnav.open .subnav-in a{white-space:nowrap!important}
