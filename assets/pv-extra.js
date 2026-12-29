@@ -786,7 +786,7 @@
 (function () {
   var list = document.querySelector('.pv-list');
   if (!list) return;
-  var groups = [].slice.call(list.querySelectorAll('.pv-list-g'));
+  var groups = [].slice.call(list.querySelectorAll('.pv-list-g,.pv-gcard'));
   if (!groups.length) return;
   var bar = document.createElement('div');
   bar.className = 'pv-gbar pv-fixbar';
@@ -796,7 +796,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'pv-gtab' + (i === 0 ? ' is-on' : '');
-    var h = g.querySelector('.pv-list-h');
+    var h = g.querySelector('.pv-list-h,.pv-gcard-name');
     b.textContent = h ? h.textContent.trim() : ('#' + i);
     b.addEventListener('click', function () {
       groups.forEach(function (x) { x.classList.remove('is-open'); });
