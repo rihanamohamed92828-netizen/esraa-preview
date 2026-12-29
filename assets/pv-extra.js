@@ -470,9 +470,9 @@
     name.classList.remove('pv-brand-en');
   }
   if (sub) {
-    sub.setAttribute('data-ar', 'أخصائية تقويم أسنان');
-    sub.setAttribute('data-en', 'Orthodontist');
-    sub.textContent = (document.documentElement.getAttribute('dir') === 'ltr') ? 'Orthodontist' : 'أخصائية تقويم أسنان';
+    sub.setAttribute('data-ar', 'Esraa Sabrah');
+    sub.setAttribute('data-en', 'Esraa Sabrah');
+    sub.textContent = 'Esraa Sabrah';
   }
 
   /* البار زي اللايف بالظبط: نفس ترتيب اللايف + معرض الصور، ومفيش أي عنصر زيادة */
