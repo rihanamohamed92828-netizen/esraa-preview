@@ -751,3 +751,15 @@ body.journey-page .jr-t h3::after{
   html body .hd .hd-act{align-self:center!important;margin-block:0!important}
   html body .hd .brand-mark{position:relative!important;top:7px!important}
 }
+
+/* اسم الطبيبة في البار: ميتزاحمش مع عناصر البار على الموبايل */
+@media (max-width:519px){
+  html body .hd .brand{overflow:hidden!important;max-width:100%!important}
+  html body .hd .brand-txt{min-width:0!important;overflow:hidden!important;flex:1 1 auto!important}
+  html body .hd .brand-name{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;display:block!important}
+}
+@media (max-width:404px){
+  html body .hd .brand-txt{display:none!important}
+  html body .hd .brand{max-width:44px!important;overflow:visible!important}
+}
