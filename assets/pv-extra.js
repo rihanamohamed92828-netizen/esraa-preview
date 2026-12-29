@@ -773,9 +773,10 @@
     var h = g.querySelector('.pv-list-h,.pv-gcard-name');
     b.textContent = h ? h.textContent.trim() : ('#' + i);
     b.addEventListener('click', function () {
-      groups.forEach(function (x) { x.classList.remove('is-open'); });
+      groups.forEach(function (x) { x.classList.remove('is-open'); if (x.tagName === 'DETAILS') x.open = false; });
       chips.forEach(function (c) { c.classList.remove('is-on'); });
       g.classList.add('is-open');
+      if (g.tagName === 'DETAILS') g.open = true;
       b.classList.add('is-on');
       var top = g.getBoundingClientRect().top + window.scrollY - 150;
       window.scrollTo({ top: top, behavior: 'smooth' });
