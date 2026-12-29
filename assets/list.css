@@ -73,14 +73,14 @@ h1{font-family:"El Messiri",serif;font-weight:700;font-size:1.6rem;text-align:ce
   .bar{padding:.5rem 1.4rem}
   .bar a{font-size:.8rem;padding:.28rem .8rem}
   h1{font-size:2.1rem;margin:2.4rem 0 1.4rem}
-  .list{max-width:760px;margin-inline:auto;padding:0 1rem 4rem;gap:.75rem}
+  .list{max-width:620px;margin-inline:auto;padding:0 1rem 4rem;gap:.75rem}
   .group{padding:.8rem .95rem .9rem}
-  .group-hd{justify-content:flex-start}
-  .group-txt{flex:0 1 auto}
-  .group-arr{margin-inline-start:.5rem}
+  .group-hd{justify-content:flex-start;gap:.6rem}
+  .group-txt{flex:0 0 auto}
+  .group-arr{margin-inline-start:.35rem}
   .group-img{width:56px;height:56px}
   .group-nm{font-size:1.06rem}
-  .items{gap:.5rem}
+  .items{gap:.5rem;grid-template-columns:1fr 1fr}
   .item{padding:.7rem .9rem}
   .item-nm{font-size:.9rem}
 }
