@@ -846,3 +846,19 @@ body.journey-page .jr-t h3::after{
 .pv-secbar a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:.7rem;font-weight:600;
   padding:.3rem .58rem;border-radius:999px;color:rgba(246,237,234,.74);border:1px solid rgba(233,178,73,.22)}
 .pv-secbar a:hover{color:#ffd98a;border-color:rgba(233,178,73,.45)}
+
+/* قائمة الخدمات/المشكلات: بالطول، لينك تحت لينك */
+.pv-list{max-width:860px;margin-inline:auto;display:grid;gap:1.15rem}
+.pv-list-h{margin:0 0 .45rem;font-size:1.02rem;font-weight:800;color:#f7dc9f}
+.pv-list-ul{list-style:none;margin:0;padding:0;display:grid;gap:.32rem}
+.pv-list-ul a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.62rem .85rem;border-radius:10px;text-decoration:none;color:#f6edea;font-size:.9rem;
+  border:1px solid rgba(246,237,234,.12);background:rgba(255,255,255,.02);
+  transition:color .2s,border-color .2s,background .2s}
+.pv-list-ul a:hover{color:#ffd98a;border-color:rgba(233,178,73,.45);background:rgba(233,178,73,.07)}
+.pv-list-a{color:rgba(233,178,73,.75);font-size:.85rem}
+@media (max-width:519px){
+  .pv-list{gap:.95rem}
+  .pv-list-h{font-size:.95rem}
+  .pv-list-ul a{font-size:.84rem;padding:.55rem .7rem}
+}
