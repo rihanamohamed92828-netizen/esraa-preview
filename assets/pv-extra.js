@@ -613,9 +613,9 @@
                   [P + 'journey/#s5', 'تركيب التقويم'], [P + 'journey/#s6', 'المتابعة']]
   };
   var path = location.pathname;
-  var key = path.indexOf('/services/') === 0 ? '/services/'
-          : path.indexOf('/problems/') === 0 ? '/problems/'
-          : path.indexOf('/journey/') === 0 ? '/journey/' : null;
+  var key = path.indexOf('/services/') !== -1 ? '/services/'
+          : path.indexOf('/problems/') !== -1 ? '/problems/'
+          : path.indexOf('/journey/') !== -1 ? '/journey/' : null;
   if (!key) return;
   var box = bar.querySelector('.pv-subnav-in');
   if (!box) return;
