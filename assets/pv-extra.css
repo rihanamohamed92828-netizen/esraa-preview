@@ -977,3 +977,7 @@ details.pv-gcard[open] .pv-icards{display:grid}
 #faq svg,.sec-arc svg{filter:drop-shadow(0 0 5px rgba(233,178,73,.50)) drop-shadow(0 0 18px rgba(233,178,73,.22))!important}
 #faq [class*=glow],.sec-arc [class*=glow],#book [class*=glow]{opacity:.30!important;filter:blur(60px)!important}
 #book{background-image:linear-gradient(rgba(0,0,0,0),rgba(91,31,42,.12) 45%,rgba(0,0,0,0))!important}
+
+/* her word (8:40 PM): no second bar anywhere - the only bars are the header and
+   the sticky group bar inside services / problems / treatment types. */
+.pv-subnav,.pv-secnav{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important;pointer-events:none!important}
