@@ -5576,3 +5576,7 @@ html[dir="ltr"] .cat-grid.idx-cards .cat-card .arr::before{
     transform:translate(-30%,-50%) rotate(45deg);margin:0;
   }
 }
+
+/* active nav item: plain text, no box, single layer */
+.hd .nav-glow,.nav-glow{background:none!important;border:0!important;box-shadow:none!important;animation:none!important;text-shadow:none!important}
+.nav-glow::before,.nav-glow::after{content:none!important;display:none!important}

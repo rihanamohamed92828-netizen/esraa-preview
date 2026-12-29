@@ -227,13 +227,11 @@
 .pv-btn-2{color:#f7dc9f;background:rgba(74,3,29,.35);border:1px solid rgba(217,168,81,.7)}
 .pv-btn:hover{transform:translateY(-1px)}
 /* زرار الرئيسية في البار */
-.hd .hd-home{display:inline-flex;align-items:center;gap:.42rem;padding:.4rem .8rem;border-radius:999px;
-  border:1px solid rgba(217,168,81,.55);color:#f7dc9f;text-decoration:none;
-  font-family:"El Messiri",serif;font-weight:700;font-size:.9rem;line-height:1;white-space:nowrap}
-.hd .hd-home svg{width:17px;height:17px}
-.hd .hd-home:hover{background:rgba(217,168,81,.14)}
+
+
+
 @media (max-width:899px){
-  .hd .hd-home{display:none}
+  
 }
 
 @media (max-width:899px){
@@ -244,7 +242,7 @@
 }
 
 @media (max-width:899px){
-  .hd .nav a,.hd .brand-name,.hd .brand-sub,.hd .lang,.hd .hd-home{text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.75)}
+  .hd .nav a,.hd .brand-name,.hd .brand-sub,.hd .lang,
   .hd .brand-mark{filter:drop-shadow(0 1px 5px rgba(0,0,0,.85))}
 }
 
@@ -269,7 +267,7 @@
   .hd .lang{font-size:.7rem!important;padding:.24rem .3rem!important;gap:.1rem!important}
   .hd .sbtn{width:26px!important;height:26px!important;padding:0!important;flex:none}
   .hd .sbtn svg{width:14px!important;height:14px!important}
-  .hd .hd-home{display:none!important}
+  
   .hd .nav{grid-area:nav;width:100%!important;max-width:100%!important;display:flex!important;
     flex-wrap:nowrap!important;justify-content:center!important;overflow-x:auto!important;
     margin:0!important;padding:.08rem 0 .12rem!important;gap:0!important;background:none!important;
