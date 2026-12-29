@@ -1655,6 +1655,9 @@
   var st = document.createElement('style');
   st.textContent = [
     '@media (max-width:899px){',
+    '.hd{height:auto!important;min-height:62px!important}',
+    '.hd .hd-in{grid-template-rows:auto auto!important;row-gap:.15rem!important;',
+    'padding-block:.3rem .35rem!important}',
     '.hd .hd-in{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;',
     'grid-template-areas:"brand act" "nav nav"!important;align-items:center!important;',
     'column-gap:.4rem!important;row-gap:.1rem!important;padding-block:.25rem!important}',
