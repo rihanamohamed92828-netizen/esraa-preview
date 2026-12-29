@@ -47,3 +47,10 @@ body{padding-top:65px}
   .bar2-in{gap:.24rem;padding:.3rem 8px}
   .bar2-in a{font-size:9px;padding:.18rem .42rem}
 }
+@media (max-width:359px){
+  .hd .hd-in a.brand .brand-name{font-size:8.6px!important;padding:.04rem .2rem!important}
+  .hd .hd-in a.brand img.brand-mark,.hd a.brand .brand-mark{width:28px!important;height:28px!important}
+  .hd .hd-act{gap:.18rem!important}
+  .hd .hd-in{padding-right:6px!important}
+  .hd .hd-in a.brand{margin-inline-start:0!important}
+}
