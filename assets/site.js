@@ -63,6 +63,11 @@
     var p = s ? s.getAttribute("src") : "assets/site.js";
     return p.replace(/assets\/site\.js.*$/, "");
   })();
+  var PV_BASE = (function () {
+    var s = document.currentScript || document.querySelector('script[src*="site.js"]');
+    var p = s ? s.getAttribute("src") : "assets/site.js";
+    return p.replace(/assets\/site\.js.*$/, "");
+  })();
 
   /* ---------- language ---------- */
   /* the booking calendar re-renders on a language switch; empty until the page's form is wired */
@@ -90,6 +95,7 @@
 
     try { localStorage.setItem(KEY, ar ? "ar" : "en"); } catch (e) {}
     bookRefresh();
+    try { document.dispatchEvent(new CustomEvent("pv:lang")); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("pv:lang")); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("pv:lang")); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("pv:lang")); } catch (e) {}

@@ -770,3 +770,13 @@ body.journey-page .jr-t h3::after{
   padding:.26rem 12px .06rem!important;max-width:100%}
 .pv-gtabs::-webkit-scrollbar{display:none}
 .pv-gtabs .pv-gtab{font-size:.68rem!important;padding:.26rem .55rem!important}
+
+/* الناف بار: الستة عناصر كاملين جوه الشاشة على ٣٦٠ */
+@media (max-width:519px){
+  html body .hd .nav{gap:.22rem!important;padding-inline:0!important;overflow-x:auto!important}
+  html body .hd .nav a{font-size:.67rem!important;letter-spacing:-.02em!important;padding-inline:.02rem!important}
+}
+@media (max-width:374px){
+  html body .hd .nav a{font-size:.63rem!important}
+  html body .hd .nav{gap:.16rem!important}
+}
