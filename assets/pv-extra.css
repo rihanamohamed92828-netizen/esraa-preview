@@ -598,3 +598,64 @@ body.pv-hasbar .pv-bar{display:none!important}
 
 /* preview: the static build has no booking server */
 .pv-preview-note{margin:.7rem 0 0;font-size:.82em;line-height:1.6;color:rgba(255,235,235,.72)}
+
+
+/* =========================================================
+   FIX · طبقة واحدة بس: شرايط الصفحة بتقعد جوه الهيدر على الموبايل
+   (مفيش أي بار ثابت بيتحسب فوق هيدر تاني — عشان مايحصلش تراكب أبدًا)
+   ========================================================= */
+@media (max-width:899px){
+  .hd .pv-inhd{
+    position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;transform:none!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:auto!important;
+    margin:0!important;padding:0!important;
+  }
+  .hd .pv-inhd .pv-bar-in{display:none!important}
+  .hd .pv-inhd .pv-bar-strip{
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    justify-content:flex-start!important;align-items:center!important;
+    gap:.32rem!important;padding:.05rem 12px .34rem!important;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .hd .pv-inhd .pv-bar-strip::-webkit-scrollbar{display:none}
+  .hd .pv-inhd .pv-gbar-in,.hd .pv-inhd .pv-types-in{
+    flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;
+    padding:.05rem 12px .34rem!important;gap:.32rem!important;scrollbar-width:none;
+  }
+  .hd .pv-inhd .pv-gtab,.hd .pv-inhd .pv-type,.hd .pv-inhd .pv-q,.hd .pv-inhd .pv-sib{
+    flex:0 0 auto!important;white-space:nowrap!important;font-size:.7rem!important;padding:.3rem .58rem!important;
+  }
+  /* زرار الحجز الذهبي المكرر: واحدة بس (البيضاء اللي في الهيدر) */
+  .pv-bar-cta{display:none!important}
+  /* الناف بار: كل العناصر — ومعرض الصور — تبان في البار على ٣٢٠–٤١٤ */
+  .hd .nav{gap:.3rem!important;overflow-x:auto!important}
+  .hd .nav a{font-size:.73rem!important;letter-spacing:-.012em!important;padding-inline:.06rem!important}
+}
+@media (max-width:359px){
+  .hd .nav a{font-size:.69rem!important}
+  .hd .nav{gap:.24rem!important}
+}
+
+/* رحلة العلاج: عناوين الخطوات بارزة بخط دهبي تحتها */
+body.journey-page .jr-t h3{position:relative;display:inline-block;padding-bottom:.1em}
+body.journey-page .jr-t h3::after{
+  content:"";position:absolute;inset-inline:0;bottom:-.06em;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(233,178,73,0),#e9b249 30%,#f7dc9f 50%,#e9b249 70%,rgba(233,178,73,0));
+  opacity:.85;
+}
+@media (max-width:899px){
+  body.journey-page .jr-t h3{font-size:1.16rem!important;line-height:1.45}
+}
+
+/* حركة ظاهرة في الخدمات والمشكلات: لمعة خفيفة على شرايح المجموعات + طفو الأيقونات */
+@keyframes pvTabGlow{0%,100%{box-shadow:inset 0 -2px 0 rgba(233,178,73,0)}50%{box-shadow:inset 0 -2px 0 rgba(233,178,73,.55)}}
+.pv-gtab.is-on{animation:pvTabGlow 3.6s ease-in-out infinite}
+@keyframes pvIcoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cat-card .cat-ico,.pr-g .pr-ico,.svc-tile .st-ico{animation:pvIcoFloat 5.2s ease-in-out infinite}
+.cat-card:nth-child(2n) .cat-ico,.pr-g:nth-child(2n) .pr-ico{animation-delay:-1.8s}
+.cat-card:nth-child(3n) .cat-ico,.pr-g:nth-child(3n) .pr-ico{animation-delay:-3.2s}
+@media (prefers-reduced-motion:reduce){
+  .pv-gtab.is-on,.cat-card .cat-ico,.pr-g .pr-ico,.svc-tile .st-ico{animation:none!important}
+}

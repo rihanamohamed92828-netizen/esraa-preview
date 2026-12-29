@@ -313,6 +313,7 @@
         [].forEach.call(barIn.children, function (b, n) { b.classList.toggle('is-on', n === i); });
         if (i < 0) { drop.classList.remove('is-open'); return; }
         fill(i);
+        try { drop.style.top = Math.round(bar.getBoundingClientRect().bottom) + 'px'; } catch (e) {}
         drop.classList.add('is-open');
         measure();
       }
@@ -645,4 +646,79 @@
   }
   document.addEventListener("pv:lang", apply);
   setTimeout(apply, 0); setTimeout(apply, 400); setTimeout(apply, 1200);
+})();
+
+
+/* =========================================================
+   FIX · الهيدر والشرايط: طبقة واحدة بس على الموبايل
+   بننقل شريط الصفحة جوه الهيدر نفسه (static) بدل ما يكون ثابت فوقه،
+   فمستحيل يحصل تراكب مهما كان ارتفاع الهيدر أو مقاس الشاشة.
+   ========================================================= */
+(function () {
+  var hd = document.querySelector('.hd');
+  if (!hd) return;
+  var mq = window.matchMedia('(max-width:899px)');
+  var adopted = [];
+
+  function measure() {
+    var h = Math.round(hd.getBoundingClientRect().height);
+    if (!h) return;
+    document.documentElement.style.setProperty('--pv-hdtop', h + 'px');
+    document.documentElement.style.setProperty('--hd-h', h + 'px');
+    document.documentElement.style.setProperty('--pv-bars', '0px');
+    document.body.style.paddingTop = h + 'px';
+  }
+
+  function adopt(el) {
+    if (!el || el.__pvHome || el.__pvSkip) return;
+    if (!mq.matches) { el.__pvSkip = true; setTimeout(function(){ if(el) el.__pvSkip = false; }, 1200); return; }
+    el.__pvHome = { parent: el.parentNode, next: el.nextSibling };
+    el.classList.add('pv-inhd');
+    hd.appendChild(el);
+    adopted.push(el);
+    measure();
+    setTimeout(measure, 160);
+    setTimeout(measure, 700);
+  }
+
+  function release(el) {
+    if (!el || !el.__pvHome) return;
+    var h = el.__pvHome;
+    el.__pvHome = null;
+    el.classList.remove('pv-inhd');
+    if (h.next && h.next.parentNode === h.parent) h.parent.insertBefore(el, h.next);
+    else h.parent.appendChild(el);
+    adopted = adopted.filter(function (x) { return x !== el; });
+    measure();
+  }
+
+  window.pvAdoptBar = adopt;
+  window.pvMeasureHeader = measure;
+
+  function scan() {
+    var list = document.querySelectorAll('.pv-bar,.pv-types,.pv-gbar');
+    for (var i = 0; i < list.length; i++) adopt(list[i]);
+  }
+
+  scan();
+  setTimeout(scan, 350);
+  setTimeout(scan, 1200);
+  setTimeout(scan, 2400);
+
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { scan(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function onSize() {
+    if (!mq.matches) { adopted.slice().forEach(release); }
+    else { scan(); }
+    measure();
+  }
+  window.addEventListener('resize', onSize);
+  if (mq.addEventListener) mq.addEventListener('change', onSize);
+  if (window.ResizeObserver) { new ResizeObserver(measure).observe(hd); }
+  window.addEventListener('load', measure);
+  document.addEventListener('pv:lang', function () { setTimeout(measure, 120); });
+  [0, 80, 240, 600, 1400, 2600].forEach(function (t) { setTimeout(measure, t); });
 })();
