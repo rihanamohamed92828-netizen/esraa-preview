@@ -109,7 +109,7 @@ fetch('../assets/img-overrides.json',{cache:'no-store'}).then(function(r){return
    Object.keys(all).forEach(function(k){
      if(k.indexOf('group:')!==0) return;
      var id=k.slice(6), el=document.querySelector('#'+id+' .group-img');
-     if(el&&all[k]) el.style.backgroundImage='url("'+all[k]+'")';
+     if(el&&all[k]){var u=String(all[k]); if(u.indexOf('//')<0&&u.charAt(0)!=='/'&&u.indexOf('../')!==0) u='../'+u; el.style.backgroundImage='url("'+u+'")';}
    });
  });
 })();</script>
