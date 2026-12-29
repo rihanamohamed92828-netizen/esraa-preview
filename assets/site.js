@@ -1305,9 +1305,14 @@
     if (!key || !secs[key]) return;
     a.setAttribute('aria-expanded','false');
     a.addEventListener('click', function(e){
-      /* her word at 19:33: a tap on any chip of the main bar opens the second
-         bar under it with what is inside that section; the chip itself never
-         jumps away. The section page is the first chip of the second bar. */
+      /* her word: one tap on a menu chip takes her to that page; the second bar
+         then shows that page's own sections once, and she picks from it. */
+      var herePath;
+      try { herePath = new URL(location.href).pathname; } catch(err){ herePath = location.pathname; }
+      if (PVROOT && herePath.indexOf(PVROOT) === 0) herePath = '/' + herePath.slice(PVROOT.length);
+      herePath = herePath.replace(/index\.html$/, '');
+      if (herePath === '') herePath = '/';
+      if (herePath !== key) return;   /* not this page yet: let the link go there */
       e.preventDefault();
       e.stopPropagation();
       var wasOpen = openKey === key;
